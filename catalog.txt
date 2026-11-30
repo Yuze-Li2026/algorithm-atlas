@@ -1,0 +1,161 @@
+@code|编程基础|01|terminal
+units|单位换算*|时间单位 毫秒 单位转换|math/number-theory/basic~数论基础：整数除法与取余|P8748~时间显示
+dates|日期问题*|闰年 日期枚举 回文日期|https://docs.python.org/zh-cn/3/library/datetime.html#datetime.date~Python 官方文档：日期类型与闰年规则|P8651~日期问题;P8716~回文日期
+syntax|编程语法*|输入输出 循环 条件 C++ Python Java|lang~OI Wiki：语言基础|P1421~小玉买文具;CSES:1068~Weird Algorithm
+@basic|基础算法|02|layers
+enumerate|枚举*|暴力 穷举|basic/enumerate~枚举|P1618~三连击（升级版）;P1157~组合的输出
+simulate|模拟*|规则模拟|basic/simulate~模拟|P1328~[NOIP] 生活大爆炸版石头剪刀布
+prefix|前缀和*|区间求和 二维前缀和|basic/prefix-sum~前缀和与差分|P8218~【深进1.例1】求区间和;P1719~最大加权矩形
+difference|差分*|区间加 区间修改|basic/prefix-sum#差分~前缀和与差分：差分|P2367~语文成绩;P3397~地毯
+binary-search|二分*|二分查找 二分答案 lower_bound|basic/binary~二分|P2249~【深基13.例1】查找;P1873~[COCI] 砍树
+radix-convert|进制转换*|二进制 十六进制 负进制|math/numeral-sys/base~进位制|P1017~[NOIP] 进制转换
+greedy|贪心*|区间调度|basic/greedy~贪心|P1803~凌乱的 yyy / 线段覆盖;CSES:1629~Movie Festival
+bitwise|位运算*|位操作 异或 lowbit|math/bit~位操作|LC:single-number~136. 只出现一次的数字;CSES:1650~Range Xor Queries
+two-pointer|双指针*|滑动窗口 two pointers|misc/two-pointer~双指针|CSES:1640~Sum of Two Values;CSES:1141~Playlist
+@sorting|排序算法|03|sort
+bubble-sort|冒泡排序*|冒泡 bubble sort|basic/bubble-sort~冒泡排序|AOJ:ALDS1_2_A~Bubble Sort
+selection-sort|选择排序*|selection sort|basic/selection-sort~选择排序|AOJ:ALDS1_2_B~Selection Sort
+merge-sort|归并排序|逆序对 merge sort|basic/merge-sort~归并排序|AOJ:ALDS1_5_B~Merge Sort;P1908~逆序对
+quick-sort|快速排序*|快排 quicksort|basic/quick-sort~快速排序|P1177~【模板】排序;AOJ:ALDS1_6_C~Quick Sort
+bucket-sort|桶排序|分桶 bucket sort|basic/bucket-sort~桶排序|LC:maximum-gap~164. 最大间距
+@search|搜索|04|search
+dfs|DFS*|深度优先 回溯|search/dfs~DFS（搜索）|P1706~全排列问题;P1238~走迷宫
+bfs|BFS*|广度优先 网格最短路|search/bfs~BFS（搜索）|CSES:1193~Labyrinth;P1443~马的遍历
+pruning|剪枝*|搜索优化 回溯|search/opt~搜索优化|P1120~小木棍;CSES:1625~Grid Path Description
+@dp|动态规划|05|branch
+%背包问题
+knapsack|背包问题|背包DP 容量 状态设计|dp/knapsack/basic~背包 DP 基础|AT:dp:dp_d~D - Knapsack 1
+knapsack-01|01背包*|0-1背包 01 knapsack|dp/knapsack/basic#0-1-背包~0-1 背包|P1048~[NOIP] 采药;AT:dp:dp_e~E - Knapsack 2
+knapsack-complete|完全背包*|无限背包 零钱兑换|dp/knapsack/basic#完全背包~完全背包|P1616~疯狂的采药;CSES:1634~Minimizing Coins
+knapsack-multiple|多重背包|有界背包 二进制拆分|dp/knapsack/basic#多重背包~多重背包|P1776~宝物筛选
+knapsack-mixed|混合背包|混合三类背包|dp/knapsack/advanced~背包 DP 进阶|P1833~樱花
+knapsack-group|分组背包|每组至多取一件|dp/knapsack/basic~背包 DP 基础|P1757~通天之分组背包
+%基础
+recurrence|递推*|递归 斐波那契 台阶|basic/divide-and-conquer~递归与分治;dp/basic~动态规划基础|P1255~数楼梯;AT:dp:dp_a~A - Frog 1
+memo|记忆化搜索*|记搜 记忆化 DFS|dp/memo~记忆化搜索|P1434~[SHOI] 滑雪
+lcs|最长公共子序列-LCS*|LCS 序列DP 子序列|dp/basic~动态规划基础;https://en.wikipedia.org/wiki/Longest_common_subsequence~Wikipedia：最长公共子序列|AT:dp:dp_f~F - LCS;LC:longest-common-subsequence~1143. 最长公共子序列
+lis|最长上升子序列-LIS*|LIS 最长递增子序列|dp/basic~动态规划基础;https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html~CP-Algorithms：LIS|CSES:1145~Increasing Subsequence;P1020~[NOIP] 导弹拦截
+%提高
+tree-dp|树形DP*|树形动态规划|dp/tree~树形 DP|P1352~没有上司的舞会
+reroot|换根DP|换根 树上距离和|dp/tree#换根-dp~换根 DP|CSES:1133~Tree Distances II;AT:dp:dp_v~V - Subtree
+tree-knapsack|树上背包|依赖背包 树形背包|dp/tree#树上背包~树上背包;dp/knapsack/advanced~背包 DP 进阶|P2014~[CTSC] 选课;P3177~[HAOI] 树上染色
+interval-dp|区间DP|区间合并|dp/interval~区间 DP|P1880~[NOI] 石子合并;AT:dp:dp_n~N - Slimes
+state-dp|状压DP*|状态压缩 子集DP bitmask|dp/state~状压 DP|P1879~[USACO] Corn Fields G;AT:dp:dp_o~O - Matching
+digit-dp|数位DP*|数字计数|dp/number~数位 DP|P2657~[SCOI] windy 数;AT:dp:dp_s~S - Digit Sum
+@ds|数据结构|06|box
+%基础
+linked-list|链表|单链表 双向链表|ds/linked-list~链表|P1160~队列安排
+stack|栈|后进先出 括号栈|ds/stack~栈|P1449~后缀表达式;P1739~表达式括号匹配
+queue|队列|先进先出 FIFO|ds/queue~队列|AOJ:ALDS1_3_B~Queue
+tree|树|二叉树 树的遍历|graph/tree-basic~树基础|AOJ:ALDS1_7_C~Tree Walk;P1030~[NOIP] 求先序排列
+heap|堆|优先队列 二叉堆|ds/binary-heap~二叉堆|P3378~【模板】堆;P1090~[NOIP] 合并果子
+hash-table|哈希表|散列表 散列|ds/hash~哈希表|LC:design-hashmap~706. 设计哈希映射;AOJ:ALDS1_4_C~Dictionary
+%提高
+mo|莫队算法|离线区间 根号分治|misc/mo-algo~普通莫队算法|P1494~[国家集训队] 小 Z 的袜子
+blocks|分块|块状数组 根号分治|ds/decompose~分块思想;ds/block-array~块状数组|LOJ:6277~数列分块入门 1
+monotonic-stack|单调栈*|下一个更大元素|ds/monotonic-stack~单调栈|P5788~【模板】单调栈;CSES:1645~Nearest Smaller Values
+monotonic-queue|单调队列*|滑动窗口 双端队列|ds/monotonic-queue~单调队列|P1886~滑动窗口 /【模板】单调队列
+segment-tree|线段树*|区间更新 懒标记|ds/seg~线段树基础|P3372~【模板】线段树 1;P3373~【模板】线段树 2
+fenwick|树状数组*|BIT Fenwick|ds/fenwick~树状数组|P3374~【模板】树状数组 1;P3368~【模板】树状数组 2
+sparse-table|ST表*|稀疏表 RMQ|ds/sparse-table~ST 表|P3865~【模板】ST 表
+dsu|并查集*|DSU 路径压缩|ds/dsu~并查集|P3367~【模板】并查集
+weighted-dsu|带权并查集|势能并查集 前缀关系|topic/dsu-app~并查集应用|AT:abc087:arc090_b~D - People on a Line;AT:abc328:abc328_f~F - Good Set Query
+relational-dsu|种类并查集|扩展域并查集|topic/dsu-app~并查集应用|P2024~[NOI] 食物链;P1525~[NOIP] 关押罪犯
+persistent-dsu|可持久化并查集|版本并查集|ds/persistent~可持久化数据结构;ds/dsu~并查集|P3402~【模板】可持久化并查集
+%进阶
+hld|树链剖分|重链剖分 HLD|graph/hld~树链剖分|P3384~【模板】重链剖分
+fenwick-2d|二维树状数组|2D BIT 矩形和|ds/fenwick~树状数组|P4514~上帝造题的七分钟;CSES:1739~Forest Queries II
+segment-tree-2d|二维线段树|线段树套线段树|ds/seg-in-seg~线段树套线段树|P3437~[POI] TET-Tetris 3D
+segment-divide|线段树分治|动态连通性 可撤销并查集|topic/segment-tree-offline~线段树与离线询问|P5787~二分图 /【模板】线段树分治
+dsu-on-tree|树上启发式合并|DSU on tree|graph/dsu-on-tree~树上启发式合并|CF:600:E~Lomsat gelral
+lct|动态树LCT|Link Cut Tree 动态树|ds/lct~Link Cut Tree|P3690~【模板】动态树
+balanced-tree|平衡树|Treap Splay 有序集合|ds/bst~二叉搜索树与平衡树|P3369~【模板】普通平衡树;P3391~【模板】文艺平衡树
+virtual-tree|虚树|关键点压缩|graph/virtual-tree~虚树|P2495~[SDOI] 消耗战
+tree-of-trees|树套树|线段树套平衡树|ds/balanced-in-seg~线段树套平衡树|P3380~【模板】树套树
+@graph|图论|07|network
+%基础
+shortest-path|最短路问题|单源最短路 全源最短路|graph/shortest-path~最短路|P4779~【模板】单源最短路径（标准版）;CSES:1672~Shortest Routes II
+dijkstra|Dijkstra*|迪杰斯特拉 堆优化 非负权|graph/shortest-path#dijkstra-算法~最短路：Dijkstra|P4779~【模板】单源最短路径（标准版）
+spfa|SPFA*|负权 判负环 队列 Bellman-Ford|graph/shortest-path#队列优化spfa~最短路：SPFA|P3385~【模板】负环
+floyd|Floyd*|弗洛伊德 全源最短路|graph/shortest-path#floyd-算法~最短路：Floyd|CSES:1672~Shortest Routes II
+mst|最小生成树|MST 最小生成树|graph/mst~最小生成树|P3366~【模板】最小生成树
+kruskal|Kruskal*|克鲁斯卡尔 并查集|graph/mst#kruskal-算法~最小生成树：Kruskal|P3366~【模板】最小生成树;CSES:1675~Road Reparation
+prim|Prim*|普里姆 稠密图|graph/mst#prim-算法~最小生成树：Prim|P3366~【模板】最小生成树;P1265~公路修建
+components|连通块*|连通分量 Flood Fill|graph/connectivity~图的连通性;graph/dfs~DFS（图论）|CSES:1192~Counting Rooms;CSES:1666~Building Roads
+topological|拓扑排序|拓扑序 DAG|graph/topo~拓扑排序|CSES:1679~Course Schedule;P1113~杂务
+dfs-order|DFS序*|时间戳 子树区间 Euler Tour|graph/dfs~DFS（图论）;graph/tree-basic~树基础|CSES:1137~Subtree Queries
+lca|LCA|最近公共祖先 倍增|graph/lca~最近公共祖先|P3379~【模板】最近公共祖先（LCA）
+%提高
+bipartite|二分图|二部图 染色|graph/bi-graph~二分图|CSES:1668~Building Teams
+bipartite-match|最大匹配|二分图匹配 匈牙利算法|graph/graph-matching/bigraph-match~二分图最大匹配|P3386~【模板】二分图最大匹配
+bipartite-weight|最大权匹配|二分图匹配 KM|graph/graph-matching/bigraph-weight-match~二分图最大权匹配|P6577~【模板】二分图最大权完美匹配
+euler-tour|欧拉回路|欧拉路径 Hierholzer|graph/euler~欧拉图|P7771~【模板】欧拉路径;CSES:1691~Mail Delivery
+condensation|缩点|SCC 缩点 DAG|graph/scc~强连通分量|P3387~【模板】缩点
+scc|强连通分量|SCC 强连通|graph/scc~强连通分量|YC:scc~Strongly Connected Components;CSES:1683~Planets and Kingdoms
+tarjan|Tarjan|塔扬 lowlink 强连通|graph/scc~强连通分量：Tarjan;graph/cut~割点和桥|P2863~[USACO] The Cow Prom S;P3388~【模板】割点（割顶）
+cut-vertex|割点|割顶 桥 lowlink|graph/cut~割点和桥|P3388~【模板】割点（割顶）
+difference-constraints|差分约束|不等式 SPFA|graph/diff-constraints~差分约束|P5960~【模板】差分约束算法
+%进阶
+max-flow|网络流|最大流 最小割 Dinic|graph/flow/max-flow~最大流|P3376~【模板】网络最大流;P2740~[USACO] Drainage Ditches
+mincost-flow|费用流|最小费用最大流 MCMF|graph/flow/min-cost~费用流|P3381~【模板】最小费用最大流
+general-match|一般图匹配|带花树 Blossom|graph/graph-matching/general-match~一般图最大匹配|P6113~【模板】一般图最大匹配
+@strings|字符串|08|type
+%提高
+string-hash|字符串哈希*|滚动哈希 polynomial hash|string/hash~字符串哈希|P3370~【模板】字符串哈希
+kmp|KMP|前缀函数 next 数组|string/kmp~前缀函数与 KMP 算法|P3375~【模板】KMP
+manacher|Manacher|马拉车 最长回文子串|string/manacher~Manacher|P3805~【模板】Manacher
+minimal-rotation|最小表示法|最小循环移位 字典序|string/minimal-string~最小表示法|P1368~工艺（最小表示法）
+trie|字典树*|Trie 前缀树|string/trie~字典树（Trie）|P8306~【模板】字典树
+%进阶
+aho-corasick|AC自动机|Aho-Corasick 多模式匹配|string/ac-automaton~AC 自动机|P3808~【模板】AC 自动机（简单版）;P5357~【模板】AC 自动机
+suffix-array|后缀数组|SA LCP|string/sa~后缀数组简介|P3809~【模板】后缀排序
+suffix-automaton|后缀自动机|SAM|string/sam~后缀自动机（SAM）|P3804~【模板】后缀自动机（SAM）
+palindrome-tree|回文自动机|PAM Eertree 回文树|string/pam~回文树|P5496~【模板】回文自动机（PAM）
+@geometry|计算几何|09|shape
+geometry-basics|基础计算和基本位置关系判定*|向量 点线 线段相交|geometry/2d~二维计算几何基础|CSES:2190~Line Segment Intersection;CSES:2192~Point in Polygon
+sweep-line|扫描线|矩形面积并|geometry/scanning~扫描线|P5490~【模板】扫描线
+cross-product|叉积|外积 方向判断|geometry/2d~二维计算几何基础;math/linear-algebra/product~内积和外积|CSES:2189~Point Location Test;CSES:2191~Polygon Area
+convex-hull|凸包|Andrew Graham|geometry/convex-hull~凸包|P2742~[USACO] 圈奶牛 /【模板】二维凸包
+@combi|排列组合|10|grid
+combinations|排列组合基础计算*|组合数 二项式系数|math/combinatorics/combination~排列组合|CSES:1079~Binomial Coefficients;P2822~[NOIP] 组合数问题
+inclusion-exclusion|容斥*|包含排除 子集枚举|math/combinatorics/inclusion-exclusion-principle~容斥原理|CSES:2185~Prime Multiples;P1450~[HAOI] 硬币购物
+binomial|二项式定理|二项展开 二项式系数|math/combinatorics/combination~排列组合|P1313~[NOIP] 计算系数
+lucas|卢卡斯定理|Lucas 组合数取模|math/number-theory/lucas~卢卡斯定理|P3807~【模板】卢卡斯定理
+derangement|错位排列|错排 derangement|math/combinatorics/derangement~错位排列|P1595~信封问题;CSES:1717~Christmas Party
+cantor|康托展开|全排列排名 Cantor|math/permutation~置换和排列;https://zh.wikipedia.org/wiki/康托展开~Wikipedia：康托展开|P5367~【模板】康托展开
+inverse-cantor|逆康托展开|第k个排列 阶乘进制|math/permutation~置换和排列;https://zh.wikipedia.org/wiki/康托展开~Wikipedia：康托展开与逆展开|LC:permutation-sequence~60. 排列序列
+@math|数学|11|sigma
+%基础
+gcd|GCD*|最大公约数 欧几里得 辗转相除|math/number-theory/gcd~最大公约数|LC:find-greatest-common-divisor-of-array~1979. 找出数组的最大公约数;P1029~[NOIP] 最大公约数和最小公倍数问题
+lcm|LCM*|最小公倍数|math/number-theory/gcd~最大公约数与最小公倍数|P1029~[NOIP] 最大公约数和最小公倍数问题
+primes|质数*|素数 质数判定|math/number-theory/prime~素数|AOJ:ALDS1_1_C~Prime Numbers;P3383~【模板】线性筛
+factorization|质因子分解*|质因数分解 试除法 Pollard Rho|math/number-theory/prime~素数;math/number-theory/pollard-rho~分解质因数|AOJ:NTL_1_A~Prime Factorize;YC:factorize~Factorize
+unique-factorization|唯一分解定理*|算术基本定理 约数个数|math/number-theory/basic~数论基础|CSES:1713~Counting Divisors;CSES:2182~Divisor Analysis
+fast-power|快速幂*|二进制幂 模幂|math/binary-exponentiation~快速幂|P1226~【模板】快速幂
+fermat|费马小定理*|Fermat 素模 逆元|math/number-theory/fermat~费马小定理与欧拉定理|CSES:1712~Exponentiation II;P3811~【模板】模意义下的乘法逆元
+inverse|逆元*|模逆元 费马 exgcd|math/number-theory/inverse~模逆元|P3811~【模板】模意义下的乘法逆元;P1082~[NOIP] 同余方程
+eratosthenes|埃氏筛*|埃拉托斯特尼筛 筛法|math/number-theory/sieve~筛法：埃氏筛|LC:count-primes~204. 计数质数
+linear-sieve|线性筛*|欧拉筛 筛法|math/number-theory/sieve~筛法：线性筛|P3383~【模板】线性筛
+counting|计数问题*|计数原理 方案数|math/combinatorics/combination~排列组合;dp/count~计数 DP|CSES:1716~Distributing Apples;CSES:1079~Binomial Coefficients
+%提高
+euler-theorem|欧拉定理|Euler 拓展欧拉定理|math/number-theory/fermat~费马小定理与欧拉定理|P5091~【模板】扩展欧拉定理
+totient|欧拉函数|Euler phi 互质计数|math/number-theory/euler-totient~欧拉函数|AOJ:NTL_1_D~Euler's Phi Function;P2158~[SDOI] 仪仗队
+exponent-reduction|欧拉降幂|扩展欧拉定理 幂塔|math/number-theory/fermat~费马小定理与欧拉定理|P5091~【模板】扩展欧拉定理;P4139~上帝与集合的正确用法
+gaussian|高斯消元|线性方程组 Gaussian|math/numerical/gauss~高斯消元|P3389~【模板】高斯消元法
+matrix-power|矩阵快速幂|线性递推 矩阵乘法|math/binary-exponentiation~快速幂;math/linear-algebra/matrix~矩阵|P3390~【模板】矩阵快速幂;P1962~斐波那契数列
+crt|中国剩余定理|CRT 孙子定理|math/number-theory/crt~中国剩余定理|P1495~【模板】中国剩余定理（CRT）/ 曹冲养猪
+floor-blocks|整除分块|数论分块 向下取整|math/number-theory/sqrt-decomposition~数论分块|P2261~[CQOI] 余数求和
+%进阶
+generating-function|生成函数|母函数 OGF EGF|math/poly/ogf~普通生成函数;math/poly/egf~指数生成函数|P4389~付公主的背包
+mobius|莫比乌斯反演|Möbius 莫比乌斯函数|math/number-theory/mobius~莫比乌斯反演|P2257~YY 的 GCD;P3455~[POI] ZAP-Queries
+fft|FFT|快速傅里叶变换 多项式乘法|math/poly/fft~快速傅里叶变换|P3803~【模板】多项式乘法（FFT）
+ntt|NTT|快速数论变换 多项式乘法|math/poly/ntt~快速数论变换|YC:convolution_mod~Convolution（998244353）;P3803~【模板】多项式乘法
+fwt|FWT|快速沃尔什变换 按位卷积|math/poly/fwt~快速沃尔什变换|P4717~【模板】快速沃尔什变换
+polya|Burnside 和 Pólya|burnside和polya 波利亚 置换群|math/combinatorics/polya~Pólya 计数|P4980~【模板】Pólya 定理;CSES:2209~Counting Necklaces
+@games|博弈论|12|game
+game|博弈*|公平组合游戏 胜负态|math/game-theory/intro~博弈论简介;math/game-theory/impartial-game~公平组合游戏|AT:dp:dp_k~K - Stones;AT:dp:dp_l~L - Deque
+nim|尼姆博弈|Nim 异或 拈|math/game-theory/impartial-game~公平组合游戏：Nim|P2197~【模板】Nim 游戏;P1247~取火柴游戏
+bash-game|巴什博弈|Bash 取石子|math/game-theory/impartial-game~公平组合游戏;https://www.luogu.com.cn/article/078jjew8~洛谷专栏：巴什博弈|HDU:2149~Public Sale;CSES:1729~Stick Game（取数集合的推广）
+wythoff|威佐夫博弈|Wythoff 黄金分割|math/game-theory/impartial-game~公平组合游戏;https://www.luogu.com.cn/article/078jjew8~洛谷专栏：威佐夫博弈|P2252~取石子游戏
+fibonacci-nim|斐波那契博弈|裴波那契博弈 Fibonacci Nim Zeckendorf|https://arxiv.org/abs/1410.0332~Larsson 与 Rubinstein-Salzedo：Fibonacci Nim|HDU:2516~取石子游戏
+sg|SG定理|Sprague-Grundy SG函数 mex|math/game-theory/impartial-game~公平组合游戏：SG 定理|CSES:2207~Grundy's Game;HDU:1848~Fibonacci again and again

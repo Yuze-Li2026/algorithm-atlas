@@ -1,0 +1,20 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const output = resolve(process.argv[2] || 'out');
+const read = file => readFileSync('docs/' + file, 'utf8');
+const scriptTag = file => '<script>\n' + read(file)
+  .replace(/^\/\/# sourceMappingURL=.*$/gm, '')
+  .replace(/<\/script/gi, '<\\/script') + '\n</script>';
+const license = read('marked-LICENSE.md');
+const icon = 'data:image/svg+xml,' + encodeURIComponent(read('icon.svg').trim());
+
+const html = read('index.html')
+  .replace('href="icon.svg"', () => 'href="' + icon + '"')
+  .replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' + read('styles.css') + '</style>')
+  .replace(/\n  <script defer src="(?:marked|data|app)\.js"><\/script>/g, '')
+  .replace('</body>', () => '<!-- Marked license\n' + license + '\n-->\n' +
+    ['marked.js', 'data.js', 'app.js'].map(scriptTag).join('\n') + '\n</body>');
+
+mkdirSync(output, { recursive: true });
+writeFileSync(resolve(output, '算法知识图谱.html'), html);

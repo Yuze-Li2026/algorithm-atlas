@@ -1,0 +1,107 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const catalog = readFileSync('catalog.txt', 'utf8');
+const categories = [];
+const topics = [];
+const referenceBase = 'https://oi-wiki.org/';
+const seen = new Set();
+let category;
+let group = '';
+
+function splitLink(value) {
+  const separator = value.indexOf('~');
+  if (separator < 1 || !value.slice(separator + 1)) throw new Error('Missing link label: ' + value);
+  return [value.slice(0, separator), value.slice(separator + 1)];
+}
+
+function reference(value) {
+  const [path, title] = splitLink(value);
+  const [page, section] = path.split('#');
+  const url = path.startsWith('https:') ? path : referenceBase + page + '/' + (section ? '#' + section : '');
+  return { title, url, source: path.startsWith('https:') ? new URL(url).hostname : 'OI Wiki' };
+}
+
+function problem(value) {
+  const [key, title] = splitLink(value);
+  const [provider, first, second] = key.split(':');
+  const destinations = {
+    CSES: ['CSES', 'https://cses.fi/problemset/task/' + first, first],
+    AOJ: ['Aizu OJ', 'https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=' + first, first],
+    AT: ['AtCoder', 'https://atcoder.jp/contests/' + first + '/tasks/' + second, second],
+    CF: ['Codeforces', 'https://codeforces.com/problemset/problem/' + first + '/' + second, first + second],
+    LC: ['LeetCode', 'https://leetcode.cn/problems/' + first + '/', title.split('.')[0]],
+    LOJ: ['LibreOJ', 'https://loj.ac/p/' + first, first],
+    YC: ['Library Checker', 'https://judge.yosupo.jp/problem/' + first, ''],
+    HDU: ['HDU · VJudge', 'https://vjudge.net/problem/HDU-' + first, first],
+  };
+  const result = /^P\d+$/.test(key) ? ['洛谷', 'https://www.luogu.com.cn/problem/' + key, key] : destinations[provider];
+  if (!result) throw new Error('Unknown judge: ' + key);
+  return { title, source: result[0], url: result[1], code: result[2] };
+}
+
+function parseTopic(line) {
+  const [id, rawName, keywords, references, problems, extra] = line.split('|');
+  if (!/^[a-z][a-z0-9-]+$/.test(id) || seen.has(id) || !category || !problems || extra) {
+    throw new Error('Invalid knowledge point: ' + line);
+  }
+  seen.add(id);
+  const name = rawName.replace(/\*$/, '');
+  const safeName = name.replace(/[\\/:*?"<>|]/g, ' ');
+  const file = category.number + ' ' + category.name + '/' + safeName + '.md';
+  topics.push({
+    id, category: category.id, group, name, keywords, file,
+    marked: rawName.endsWith('*'),
+    references: references.split(';').map(reference),
+    problems: problems.split(';').map(problem),
+  });
+}
+
+for (const raw of catalog.split(/\r?\n/)) {
+  const line = raw.trim();
+  if (!line) continue;
+  if (line.startsWith('@')) {
+    const [id, name, number, icon] = line.slice(1).split('|');
+    category = { id, name, number, icon };
+    categories.push(category);
+    group = '';
+  } else if (line.startsWith('%')) {
+    group = line.slice(1);
+  } else {
+    parseTopic(line);
+  }
+}
+
+const parentGroups = {
+  knapsack: ['knapsack-01', 'knapsack-complete', 'knapsack-multiple', 'knapsack-mixed', 'knapsack-group'],
+  'shortest-path': ['dijkstra', 'spfa', 'floyd'],
+  mst: ['kruskal', 'prim'],
+  bipartite: ['bipartite-match', 'bipartite-weight'],
+};
+for (const [parent, children] of Object.entries(parentGroups)) {
+  if (!seen.has(parent)) throw new Error('Missing parent: ' + parent);
+  for (const child of children) {
+    const topic = topics.find(item => item.id === child);
+    if (!topic) throw new Error('Missing child: ' + child);
+    topic.parent = parent;
+  }
+}
+
+const noteSections = ['参考资料', '我的笔记', '我的代码', '经典练习', '易错点与复盘'];
+
+function markdown(topic) {
+  const links = items => items.map(item => '- [' + item.title.replace(/[\[\]]/g, '\\$&') + '](' + item.url + ')').join('\n');
+  const contents = { '参考资料': links(topic.references), '经典练习': links(topic.problems) };
+  const sections = noteSections.map(title => '## ' + title + (contents[title] ? '\n\n' + contents[title] : ''));
+  return ['# ' + topic.name, ...sections, ''].join('\n\n');
+}
+
+mkdirSync('docs', { recursive: true });
+for (const topic of topics) {
+  topic.template = markdown(topic);
+  const target = join('notes', topic.file);
+  mkdirSync(join('notes', topic.file.split('/')[0]), { recursive: true });
+  if (!existsSync(target) || process.argv.includes('--refresh-templates')) writeFileSync(target, topic.template);
+}
+writeFileSync('docs/data.js', 'window.ATLAS = ' + JSON.stringify({ categories, topics, noteSections }, null, 2) + ';\n');
+console.log(JSON.stringify({ categories: categories.map(c => [c.name, topics.filter(t => t.category === c.id).length]), topics: topics.length, marked: topics.filter(t => t.marked).length, references: topics.reduce((sum, t) => sum + t.references.length, 0), problems: topics.reduce((sum, t) => sum + t.problems.length, 0) }));

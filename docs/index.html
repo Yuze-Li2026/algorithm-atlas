@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fc">
+  <meta name="description" content="可交互的算法知识图谱，包含 Markdown 笔记、参考资料和经典题。">
+  <title>算法知识图谱</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="marked.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="算法知识图谱首页">
+      <span class="brand-mark" data-icon="network"></span>
+      <span class="brand-text"><strong>算法知识图谱</strong><small>学习与练习</small></span>
+    </a>
+    <div class="top-tools">
+      <form class="searchbox" role="search">
+        <span data-icon="search"></span>
+        <input id="search-input" type="search" autocomplete="off" aria-label="搜索知识点" placeholder="搜索知识点或题号">
+        <kbd>/</kbd>
+      </form>
+      <button id="backup-button" class="button plain" type="button"><span data-icon="archive"></span> <span>笔记备份</span></button>
+    </div>
+  </header>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="知识图谱导航">
+      <button type="button" class="mobile-toggle" id="mobile-nav" aria-expanded="false" aria-controls="navigation"><span data-icon="layers"></span> 浏览分类 <span data-icon="chevron"></span></button>
+      <nav id="navigation"></nav>
+      <div id="progress" class="sidebar-progress"></div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <dialog id="backup-dialog" class="backup-dialog">
+    <div class="dialog-heading">
+      <h2>笔记备份</h2>
+      <form method="dialog"><button class="icon-button" aria-label="关闭"><span data-icon="x"></span></button></form>
+    </div>
+    <p>笔记和学习状态保存在当前浏览器。导出备份后，可以在另一台设备或浏览器恢复。</p>
+    <div class="dialog-actions">
+      <button class="button primary" id="export-backup" type="button"><span data-icon="download"></span> 导出备份</button>
+      <button class="button plain" id="import-backup" type="button"><span data-icon="upload"></span> 导入备份</button>
+    </div>
+    <p class="dialog-feedback" aria-live="polite" id="backup-feedback"></p>
+  </dialog>
+  <input type="file" id="backup-file" accept=".json,application/json" hidden>
+  <input type="file" id="markdown-file" accept=".md,.markdown,text/markdown,text/plain" hidden>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <noscript>请启用 JavaScript 以查看知识图谱和编辑笔记。</noscript>
+</body>
+</html>
