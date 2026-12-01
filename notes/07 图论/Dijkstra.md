@@ -12,6 +12,7 @@
 
 - [【模板】单源最短路径（标准版）](https://www.luogu.com.cn/problem/P4779)
 - [Flight Discount](https://cses.fi/problemset/task/1195)
+- [Investigation（最短路计数）](https://cses.fi/problemset/task/1202)
 
 ## 易错点与复盘
 

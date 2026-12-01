@@ -312,9 +312,15 @@ window.ATLAS = {
           "source": "洛谷",
           "url": "https://www.luogu.com.cn/problem/P1873",
           "code": "P1873"
+        },
+        {
+          "title": "数列分段 Section II",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P1182",
+          "code": "P1182"
         }
       ],
-      "template": "# 二分\n\n## 参考资料\n\n- [二分](https://oi-wiki.org/basic/binary/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【深基13.例1】查找](https://www.luogu.com.cn/problem/P2249)\n- [\\[COCI\\] 砍树](https://www.luogu.com.cn/problem/P1873)\n\n## 易错点与复盘\n\n"
+      "template": "# 二分\n\n## 参考资料\n\n- [二分](https://oi-wiki.org/basic/binary/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【深基13.例1】查找](https://www.luogu.com.cn/problem/P2249)\n- [\\[COCI\\] 砍树](https://www.luogu.com.cn/problem/P1873)\n- [数列分段 Section II](https://www.luogu.com.cn/problem/P1182)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "radix-convert",
@@ -604,9 +610,15 @@ window.ATLAS = {
           "source": "洛谷",
           "url": "https://www.luogu.com.cn/problem/P1238",
           "code": "P1238"
+        },
+        {
+          "title": "[USACO] 八皇后 Checker Challenge",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P1219",
+          "code": "P1219"
         }
       ],
-      "template": "# DFS\n\n## 参考资料\n\n- [DFS（搜索）](https://oi-wiki.org/search/dfs/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [全排列问题](https://www.luogu.com.cn/problem/P1706)\n- [走迷宫](https://www.luogu.com.cn/problem/P1238)\n\n## 易错点与复盘\n\n"
+      "template": "# DFS\n\n## 参考资料\n\n- [DFS（搜索）](https://oi-wiki.org/search/dfs/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [全排列问题](https://www.luogu.com.cn/problem/P1706)\n- [走迷宫](https://www.luogu.com.cn/problem/P1238)\n- [\\[USACO\\] 八皇后 Checker Challenge](https://www.luogu.com.cn/problem/P1219)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "bfs",
@@ -760,10 +772,16 @@ window.ATLAS = {
           "source": "CSES",
           "url": "https://cses.fi/problemset/task/1634",
           "code": "1634"
+        },
+        {
+          "title": "Coin Combinations II",
+          "source": "CSES",
+          "url": "https://cses.fi/problemset/task/1636",
+          "code": "1636"
         }
       ],
       "parent": "knapsack",
-      "template": "# 完全背包\n\n## 参考资料\n\n- [完全背包](https://oi-wiki.org/dp/knapsack/basic/#完全背包)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [疯狂的采药](https://www.luogu.com.cn/problem/P1616)\n- [Minimizing Coins](https://cses.fi/problemset/task/1634)\n\n## 易错点与复盘\n\n"
+      "template": "# 完全背包\n\n## 参考资料\n\n- [完全背包](https://oi-wiki.org/dp/knapsack/basic/#完全背包)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [疯狂的采药](https://www.luogu.com.cn/problem/P1616)\n- [Minimizing Coins](https://cses.fi/problemset/task/1634)\n- [Coin Combinations II](https://cses.fi/problemset/task/1636)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "knapsack-multiple",
@@ -875,9 +893,15 @@ window.ATLAS = {
           "source": "AtCoder",
           "url": "https://atcoder.jp/contests/dp/tasks/dp_a",
           "code": "dp_a"
+        },
+        {
+          "title": "[NOIP] 过河卒",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P1002",
+          "code": "P1002"
         }
       ],
-      "template": "# 递推\n\n## 参考资料\n\n- [递归与分治](https://oi-wiki.org/basic/divide-and-conquer/)\n- [动态规划基础](https://oi-wiki.org/dp/basic/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [数楼梯](https://www.luogu.com.cn/problem/P1255)\n- [A - Frog 1](https://atcoder.jp/contests/dp/tasks/dp_a)\n\n## 易错点与复盘\n\n"
+      "template": "# 递推\n\n## 参考资料\n\n- [递归与分治](https://oi-wiki.org/basic/divide-and-conquer/)\n- [动态规划基础](https://oi-wiki.org/dp/basic/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [数楼梯](https://www.luogu.com.cn/problem/P1255)\n- [A - Frog 1](https://atcoder.jp/contests/dp/tasks/dp_a)\n- [\\[NOIP\\] 过河卒](https://www.luogu.com.cn/problem/P1002)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "memo",
@@ -936,9 +960,15 @@ window.ATLAS = {
           "source": "LeetCode",
           "url": "https://leetcode.cn/problems/longest-common-subsequence/",
           "code": "1143"
+        },
+        {
+          "title": "Edit Distance（编辑距离，序列 DP 拓展）",
+          "source": "CSES",
+          "url": "https://cses.fi/problemset/task/1639",
+          "code": "1639"
         }
       ],
-      "template": "# 最长公共子序列-LCS\n\n## 参考资料\n\n- [动态规划基础](https://oi-wiki.org/dp/basic/)\n- [Wikipedia：最长公共子序列](https://en.wikipedia.org/wiki/Longest_common_subsequence)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [F - LCS](https://atcoder.jp/contests/dp/tasks/dp_f)\n- [1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/)\n\n## 易错点与复盘\n\n"
+      "template": "# 最长公共子序列-LCS\n\n## 参考资料\n\n- [动态规划基础](https://oi-wiki.org/dp/basic/)\n- [Wikipedia：最长公共子序列](https://en.wikipedia.org/wiki/Longest_common_subsequence)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [F - LCS](https://atcoder.jp/contests/dp/tasks/dp_f)\n- [1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/)\n- [Edit Distance（编辑距离，序列 DP 拓展）](https://cses.fi/problemset/task/1639)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "lis",
@@ -1101,9 +1131,15 @@ window.ATLAS = {
           "source": "AtCoder",
           "url": "https://atcoder.jp/contests/dp/tasks/dp_n",
           "code": "dp_n"
+        },
+        {
+          "title": "[CQOI] 涂色",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P4170",
+          "code": "P4170"
         }
       ],
-      "template": "# 区间DP\n\n## 参考资料\n\n- [区间 DP](https://oi-wiki.org/dp/interval/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [\\[NOI\\] 石子合并](https://www.luogu.com.cn/problem/P1880)\n- [N - Slimes](https://atcoder.jp/contests/dp/tasks/dp_n)\n\n## 易错点与复盘\n\n"
+      "template": "# 区间DP\n\n## 参考资料\n\n- [区间 DP](https://oi-wiki.org/dp/interval/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [\\[NOI\\] 石子合并](https://www.luogu.com.cn/problem/P1880)\n- [N - Slimes](https://atcoder.jp/contests/dp/tasks/dp_n)\n- [\\[CQOI\\] 涂色](https://www.luogu.com.cn/problem/P4170)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "state-dp",
@@ -1281,9 +1317,15 @@ window.ATLAS = {
           "source": "洛谷",
           "url": "https://www.luogu.com.cn/problem/P1030",
           "code": "P1030"
+        },
+        {
+          "title": "Tree Diameter",
+          "source": "CSES",
+          "url": "https://cses.fi/problemset/task/1131",
+          "code": "1131"
         }
       ],
-      "template": "# 树\n\n## 参考资料\n\n- [树基础](https://oi-wiki.org/graph/tree-basic/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [Tree Walk](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_7_C)\n- [\\[NOIP\\] 求先序排列](https://www.luogu.com.cn/problem/P1030)\n\n## 易错点与复盘\n\n"
+      "template": "# 树\n\n## 参考资料\n\n- [树基础](https://oi-wiki.org/graph/tree-basic/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [Tree Walk](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_7_C)\n- [\\[NOIP\\] 求先序排列](https://www.luogu.com.cn/problem/P1030)\n- [Tree Diameter](https://cses.fi/problemset/task/1131)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "heap",
@@ -1993,10 +2035,16 @@ window.ATLAS = {
           "source": "CSES",
           "url": "https://cses.fi/problemset/task/1195",
           "code": "1195"
+        },
+        {
+          "title": "Investigation（最短路计数）",
+          "source": "CSES",
+          "url": "https://cses.fi/problemset/task/1202",
+          "code": "1202"
         }
       ],
       "parent": "shortest-path",
-      "template": "# Dijkstra\n\n## 参考资料\n\n- [最短路：Dijkstra](https://oi-wiki.org/graph/shortest-path/#dijkstra-算法)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】单源最短路径（标准版）](https://www.luogu.com.cn/problem/P4779)\n- [Flight Discount](https://cses.fi/problemset/task/1195)\n\n## 易错点与复盘\n\n"
+      "template": "# Dijkstra\n\n## 参考资料\n\n- [最短路：Dijkstra](https://oi-wiki.org/graph/shortest-path/#dijkstra-算法)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】单源最短路径（标准版）](https://www.luogu.com.cn/problem/P4779)\n- [Flight Discount](https://cses.fi/problemset/task/1195)\n- [Investigation（最短路计数）](https://cses.fi/problemset/task/1202)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "spfa",
@@ -2202,9 +2250,15 @@ window.ATLAS = {
           "source": "洛谷",
           "url": "https://www.luogu.com.cn/problem/P1113",
           "code": "P1113"
+        },
+        {
+          "title": "[NOIP] 车站分级",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P1983",
+          "code": "P1983"
         }
       ],
-      "template": "# 拓扑排序\n\n## 参考资料\n\n- [拓扑排序](https://oi-wiki.org/graph/topo/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [Course Schedule](https://cses.fi/problemset/task/1679)\n- [杂务](https://www.luogu.com.cn/problem/P1113)\n\n## 易错点与复盘\n\n"
+      "template": "# 拓扑排序\n\n## 参考资料\n\n- [拓扑排序](https://oi-wiki.org/graph/topo/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [Course Schedule](https://cses.fi/problemset/task/1679)\n- [杂务](https://www.luogu.com.cn/problem/P1113)\n- [\\[NOIP\\] 车站分级](https://www.luogu.com.cn/problem/P1983)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "dfs-order",
@@ -2232,9 +2286,15 @@ window.ATLAS = {
           "source": "CSES",
           "url": "https://cses.fi/problemset/task/1137",
           "code": "1137"
+        },
+        {
+          "title": "Path Queries",
+          "source": "CSES",
+          "url": "https://cses.fi/problemset/task/1138",
+          "code": "1138"
         }
       ],
-      "template": "# DFS序\n\n## 参考资料\n\n- [DFS（图论）](https://oi-wiki.org/graph/dfs/)\n- [树基础](https://oi-wiki.org/graph/tree-basic/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [Subtree Queries](https://cses.fi/problemset/task/1137)\n\n## 易错点与复盘\n\n"
+      "template": "# DFS序\n\n## 参考资料\n\n- [DFS（图论）](https://oi-wiki.org/graph/dfs/)\n- [树基础](https://oi-wiki.org/graph/tree-basic/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [Subtree Queries](https://cses.fi/problemset/task/1137)\n- [Path Queries](https://cses.fi/problemset/task/1138)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "lca",
@@ -2755,9 +2815,15 @@ window.ATLAS = {
           "source": "LeetCode",
           "url": "https://leetcode.cn/problems/maximum-xor-of-two-numbers-in-an-array/",
           "code": "421"
+        },
+        {
+          "title": "Word Combinations",
+          "source": "CSES",
+          "url": "https://cses.fi/problemset/task/1731",
+          "code": "1731"
         }
       ],
-      "template": "# 字典树\n\n## 参考资料\n\n- [字典树（Trie）](https://oi-wiki.org/string/trie/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】字典树](https://www.luogu.com.cn/problem/P8306)\n- [421. 数组中两个数的最大异或值](https://leetcode.cn/problems/maximum-xor-of-two-numbers-in-an-array/)\n\n## 易错点与复盘\n\n"
+      "template": "# 字典树\n\n## 参考资料\n\n- [字典树（Trie）](https://oi-wiki.org/string/trie/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】字典树](https://www.luogu.com.cn/problem/P8306)\n- [421. 数组中两个数的最大异或值](https://leetcode.cn/problems/maximum-xor-of-two-numbers-in-an-array/)\n- [Word Combinations](https://cses.fi/problemset/task/1731)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "aho-corasick",
@@ -2978,9 +3044,15 @@ window.ATLAS = {
           "source": "洛谷",
           "url": "https://www.luogu.com.cn/problem/P2742",
           "code": "P2742"
+        },
+        {
+          "title": "[USACO] Beauty Contest G（凸包直径）",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P1452",
+          "code": "P1452"
         }
       ],
-      "template": "# 凸包\n\n## 参考资料\n\n- [凸包](https://oi-wiki.org/geometry/convex-hull/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [\\[USACO\\] 圈奶牛 /【模板】二维凸包](https://www.luogu.com.cn/problem/P2742)\n\n## 易错点与复盘\n\n"
+      "template": "# 凸包\n\n## 参考资料\n\n- [凸包](https://oi-wiki.org/geometry/convex-hull/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [\\[USACO\\] 圈奶牛 /【模板】二维凸包](https://www.luogu.com.cn/problem/P2742)\n- [\\[USACO\\] Beauty Contest G（凸包直径）](https://www.luogu.com.cn/problem/P1452)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "combinations",
@@ -3687,9 +3759,15 @@ window.ATLAS = {
           "source": "洛谷",
           "url": "https://www.luogu.com.cn/problem/P1495",
           "code": "P1495"
+        },
+        {
+          "title": "【模板】扩展中国剩余定理（EXCRT）",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P4777",
+          "code": "P4777"
         }
       ],
-      "template": "# 中国剩余定理\n\n## 参考资料\n\n- [中国剩余定理](https://oi-wiki.org/math/number-theory/crt/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】中国剩余定理（CRT）/ 曹冲养猪](https://www.luogu.com.cn/problem/P1495)\n\n## 易错点与复盘\n\n"
+      "template": "# 中国剩余定理\n\n## 参考资料\n\n- [中国剩余定理](https://oi-wiki.org/math/number-theory/crt/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】中国剩余定理（CRT）/ 曹冲养猪](https://www.luogu.com.cn/problem/P1495)\n- [【模板】扩展中国剩余定理（EXCRT）](https://www.luogu.com.cn/problem/P4777)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "floor-blocks",

@@ -12,6 +12,7 @@
 
 - [全排列问题](https://www.luogu.com.cn/problem/P1706)
 - [走迷宫](https://www.luogu.com.cn/problem/P1238)
+- [\[USACO\] 八皇后 Checker Challenge](https://www.luogu.com.cn/problem/P1219)
 
 ## 易错点与复盘
 
