@@ -5,11 +5,11 @@ syntax|编程语法*|输入输出 循环 条件 C++ Python Java|lang~OI Wiki：�
 @basic|基础算法|02|layers
 enumerate|枚举*|暴力 穷举|basic/enumerate~枚举|P1618~三连击（升级版）;P1157~组合的输出
 simulate|模拟*|规则模拟|basic/simulate~模拟|P1328~[NOIP] 生活大爆炸版石头剪刀布
-prefix|前缀和*|区间求和 二维前缀和|basic/prefix-sum~前缀和与差分|P8218~【深进1.例1】求区间和;P1719~最大加权矩形
+prefix|前缀和*|区间求和 二维前缀和|basic/prefix-sum~前缀和与差分|P8218~【深进1.例1】求区间和;P1719~最大加权矩形;CSES:1661~Subarray Sums II
 difference|差分*|区间加 区间修改|basic/prefix-sum#差分~前缀和与差分：差分|P2367~语文成绩;P3397~地毯
 binary-search|二分*|二分查找 二分答案 lower_bound|basic/binary~二分|P2249~【深基13.例1】查找;P1873~[COCI] 砍树
 radix-convert|进制转换*|二进制 十六进制 负进制|math/numeral-sys/base~进位制|P1017~[NOIP] 进制转换
-greedy|贪心*|区间调度|basic/greedy~贪心|P1803~凌乱的 yyy / 线段覆盖;CSES:1629~Movie Festival
+greedy|贪心*|区间调度|basic/greedy~贪心|P1803~凌乱的 yyy / 线段覆盖;CSES:1629~Movie Festival;CSES:1630~Tasks and Deadlines
 bitwise|位运算*|位操作 异或 lowbit|math/bit~位操作|LC:single-number~136. 只出现一次的数字;CSES:1650~Range Xor Queries
 two-pointer|双指针*|滑动窗口 two pointers|misc/two-pointer~双指针|CSES:1640~Sum of Two Values;CSES:1141~Playlist
 @sorting|排序算法|03|sort
@@ -20,7 +20,7 @@ quick-sort|快速排序*|快排 quicksort|basic/quick-sort~快速排序|P1177~�
 bucket-sort|桶排序|分桶 bucket sort|basic/bucket-sort~桶排序|LC:maximum-gap~164. 最大间距
 @search|搜索|04|search
 dfs|DFS*|深度优先 回溯|search/dfs~DFS（搜索）|P1706~全排列问题;P1238~走迷宫
-bfs|BFS*|广度优先 网格最短路|search/bfs~BFS（搜索）|CSES:1193~Labyrinth;P1443~马的遍历
+bfs|BFS*|广度优先 网格最短路|search/bfs~BFS（搜索）|CSES:1193~Labyrinth;P1443~马的遍历;CSES:1194~Monsters
 pruning|剪枝*|搜索优化 回溯|search/opt~搜索优化|P1120~小木棍;CSES:1625~Grid Path Description
 @dp|动态规划|05|branch
 %背包问题
@@ -36,11 +36,11 @@ memo|记忆化搜索*|记搜 记忆化 DFS|dp/memo~记忆化搜索|P1434~[SHOI] 
 lcs|最长公共子序列-LCS*|LCS 序列DP 子序列|dp/basic~动态规划基础;https://en.wikipedia.org/wiki/Longest_common_subsequence~Wikipedia：最长公共子序列|AT:dp:dp_f~F - LCS;LC:longest-common-subsequence~1143. 最长公共子序列
 lis|最长上升子序列-LIS*|LIS 最长递增子序列|dp/basic~动态规划基础;https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html~CP-Algorithms：LIS|CSES:1145~Increasing Subsequence;P1020~[NOIP] 导弹拦截
 %提高
-tree-dp|树形DP*|树形动态规划|dp/tree~树形 DP|P1352~没有上司的舞会
+tree-dp|树形DP*|树形动态规划|dp/tree~树形 DP|P1352~没有上司的舞会;CSES:1130~Tree Matching
 reroot|换根DP|换根 树上距离和|dp/tree#换根-dp~换根 DP|CSES:1133~Tree Distances II;AT:dp:dp_v~V - Subtree
 tree-knapsack|树上背包|依赖背包 树形背包|dp/tree#树上背包~树上背包;dp/knapsack/advanced~背包 DP 进阶|P2014~[CTSC] 选课;P3177~[HAOI] 树上染色
 interval-dp|区间DP|区间合并|dp/interval~区间 DP|P1880~[NOI] 石子合并;AT:dp:dp_n~N - Slimes
-state-dp|状压DP*|状态压缩 子集DP bitmask|dp/state~状压 DP|P1879~[USACO] Corn Fields G;AT:dp:dp_o~O - Matching
+state-dp|状压DP*|状态压缩 子集DP bitmask|dp/state~状压 DP|P1879~[USACO] Corn Fields G;AT:dp:dp_o~O - Matching;CSES:1690~Hamiltonian Flights
 digit-dp|数位DP*|数字计数|dp/number~数位 DP|P2657~[SCOI] windy 数;AT:dp:dp_s~S - Digit Sum
 @ds|数据结构|06|box
 %基础
@@ -48,17 +48,17 @@ linked-list|链表|单链表 双向链表|ds/linked-list~链表|P1160~队列安�
 stack|栈|后进先出 括号栈|ds/stack~栈|P1449~后缀表达式;P1739~表达式括号匹配
 queue|队列|先进先出 FIFO|ds/queue~队列|AOJ:ALDS1_3_B~Queue
 tree|树|二叉树 树的遍历|graph/tree-basic~树基础|AOJ:ALDS1_7_C~Tree Walk;P1030~[NOIP] 求先序排列
-heap|堆|优先队列 二叉堆|ds/binary-heap~二叉堆|P3378~【模板】堆;P1090~[NOIP] 合并果子
+heap|堆|优先队列 二叉堆|ds/binary-heap~二叉堆|P3378~【模板】堆;P1090~[NOIP] 合并果子;LC:find-median-from-data-stream~295. 数据流的中位数
 hash-table|哈希表|散列表 散列|ds/hash~哈希表|LC:design-hashmap~706. 设计哈希映射;AOJ:ALDS1_4_C~Dictionary
 %提高
 mo|莫队算法|离线区间 根号分治|misc/mo-algo~普通莫队算法|P1494~[国家集训队] 小 Z 的袜子
 blocks|分块|块状数组 根号分治|ds/decompose~分块思想;ds/block-array~块状数组|LOJ:6277~数列分块入门 1
-monotonic-stack|单调栈*|下一个更大元素|ds/monotonic-stack~单调栈|P5788~【模板】单调栈;CSES:1645~Nearest Smaller Values
-monotonic-queue|单调队列*|滑动窗口 双端队列|ds/monotonic-queue~单调队列|P1886~滑动窗口 /【模板】单调队列
-segment-tree|线段树*|区间更新 懒标记|ds/seg~线段树基础|P3372~【模板】线段树 1;P3373~【模板】线段树 2
-fenwick|树状数组*|BIT Fenwick|ds/fenwick~树状数组|P3374~【模板】树状数组 1;P3368~【模板】树状数组 2
+monotonic-stack|单调栈*|下一个更大元素|ds/monotonic-stack~单调栈|P5788~【模板】单调栈;CSES:1645~Nearest Smaller Values;LC:largest-rectangle-in-histogram~84. 柱状图中最大的矩形
+monotonic-queue|单调队列*|滑动窗口 双端队列|ds/monotonic-queue~单调队列|P1886~滑动窗口 /【模板】单调队列;LC:shortest-subarray-with-sum-at-least-k~862. 和至少为 K 的最短子数组
+segment-tree|线段树*|区间更新 懒标记|ds/seg~线段树基础|P3372~【模板】线段树 1;P3373~【模板】线段树 2;CSES:1190~Subarray Sum Queries
+fenwick|树状数组*|BIT Fenwick|ds/fenwick~树状数组|P3374~【模板】树状数组 1;P3368~【模板】树状数组 2;CSES:1144~Salary Queries
 sparse-table|ST表*|稀疏表 RMQ|ds/sparse-table~ST 表|P3865~【模板】ST 表
-dsu|并查集*|DSU 路径压缩|ds/dsu~并查集|P3367~【模板】并查集
+dsu|并查集*|DSU 路径压缩|ds/dsu~并查集|P3367~【模板】并查集;CSES:1676~Road Construction
 weighted-dsu|带权并查集|势能并查集 前缀关系|topic/dsu-app~并查集应用|AT:abc087:arc090_b~D - People on a Line;AT:abc328:abc328_f~F - Good Set Query
 relational-dsu|种类并查集|扩展域并查集|topic/dsu-app~并查集应用|P2024~[NOI] 食物链;P1525~[NOIP] 关押罪犯
 persistent-dsu|可持久化并查集|版本并查集|ds/persistent~可持久化数据结构;ds/dsu~并查集|P3402~【模板】可持久化并查集
@@ -75,7 +75,7 @@ tree-of-trees|树套树|线段树套平衡树|ds/balanced-in-seg~线段树套平
 @graph|图论|07|network
 %基础
 shortest-path|最短路问题|单源最短路 全源最短路|graph/shortest-path~最短路|P4779~【模板】单源最短路径（标准版）;CSES:1672~Shortest Routes II
-dijkstra|Dijkstra*|迪杰斯特拉 堆优化 非负权|graph/shortest-path#dijkstra-算法~最短路：Dijkstra|P4779~【模板】单源最短路径（标准版）
+dijkstra|Dijkstra*|迪杰斯特拉 堆优化 非负权|graph/shortest-path#dijkstra-算法~最短路：Dijkstra|P4779~【模板】单源最短路径（标准版）;CSES:1195~Flight Discount
 spfa|SPFA*|负权 判负环 队列 Bellman-Ford|graph/shortest-path#队列优化spfa~最短路：SPFA|P3385~【模板】负环
 floyd|Floyd*|弗洛伊德 全源最短路|graph/shortest-path#floyd-算法~最短路：Floyd|CSES:1672~Shortest Routes II
 mst|最小生成树|MST 最小生成树|graph/mst~最小生成树|P3366~【模板】最小生成树
@@ -84,28 +84,28 @@ prim|Prim*|普里姆 稠密图|graph/mst#prim-算法~最小生成树：Prim|P336
 components|连通块*|连通分量 Flood Fill|graph/connectivity~图的连通性;graph/dfs~DFS（图论）|CSES:1192~Counting Rooms;CSES:1666~Building Roads
 topological|拓扑排序|拓扑序 DAG|graph/topo~拓扑排序|CSES:1679~Course Schedule;P1113~杂务
 dfs-order|DFS序*|时间戳 子树区间 Euler Tour|graph/dfs~DFS（图论）;graph/tree-basic~树基础|CSES:1137~Subtree Queries
-lca|LCA|最近公共祖先 倍增|graph/lca~最近公共祖先|P3379~【模板】最近公共祖先（LCA）
+lca|LCA|最近公共祖先 倍增|graph/lca~最近公共祖先|P3379~【模板】最近公共祖先（LCA）;CSES:1135~Distance Queries
 %提高
 bipartite|二分图|二部图 染色|graph/bi-graph~二分图|CSES:1668~Building Teams
-bipartite-match|最大匹配|二分图匹配 匈牙利算法|graph/graph-matching/bigraph-match~二分图最大匹配|P3386~【模板】二分图最大匹配
+bipartite-match|最大匹配|二分图匹配 匈牙利算法|graph/graph-matching/bigraph-match~二分图最大匹配|P3386~【模板】二分图最大匹配;P1129~[ZJOI] 矩阵游戏
 bipartite-weight|最大权匹配|二分图匹配 KM|graph/graph-matching/bigraph-weight-match~二分图最大权匹配|P6577~【模板】二分图最大权完美匹配
 euler-tour|欧拉回路|欧拉路径 Hierholzer|graph/euler~欧拉图|P7771~【模板】欧拉路径;CSES:1691~Mail Delivery
 condensation|缩点|SCC 缩点 DAG|graph/scc~强连通分量|P3387~【模板】缩点
 scc|强连通分量|SCC 强连通|graph/scc~强连通分量|YC:scc~Strongly Connected Components;CSES:1683~Planets and Kingdoms
 tarjan|Tarjan|塔扬 lowlink 强连通|graph/scc~强连通分量：Tarjan;graph/cut~割点和桥|P2863~[USACO] The Cow Prom S;P3388~【模板】割点（割顶）
-cut-vertex|割点|割顶 桥 lowlink|graph/cut~割点和桥|P3388~【模板】割点（割顶）
+cut-vertex|割点|割顶 桥 lowlink|graph/cut~割点和桥|P3388~【模板】割点（割顶）;P3469~[POI] BLO-Blockade
 difference-constraints|差分约束|不等式 SPFA|graph/diff-constraints~差分约束|P5960~【模板】差分约束算法
 %进阶
-max-flow|网络流|最大流 最小割 Dinic|graph/flow/max-flow~最大流|P3376~【模板】网络最大流;P2740~[USACO] Drainage Ditches
+max-flow|网络流|最大流 最小割 Dinic|graph/flow/max-flow~最大流|P3376~【模板】网络最大流;P2740~[USACO] Drainage Ditches;CSES:1711~Distinct Routes
 mincost-flow|费用流|最小费用最大流 MCMF|graph/flow/min-cost~费用流|P3381~【模板】最小费用最大流
 general-match|一般图匹配|带花树 Blossom|graph/graph-matching/general-match~一般图最大匹配|P6113~【模板】一般图最大匹配
 @strings|字符串|08|type
 %提高
-string-hash|字符串哈希*|滚动哈希 polynomial hash|string/hash~字符串哈希|P3370~【模板】字符串哈希
-kmp|KMP|前缀函数 next 数组|string/kmp~前缀函数与 KMP 算法|P3375~【模板】KMP
+string-hash|字符串哈希*|滚动哈希 polynomial hash|string/hash~字符串哈希|P3370~【模板】字符串哈希;CSES:2420~Palindrome Queries
+kmp|KMP|前缀函数 next 数组|string/kmp~前缀函数与 KMP 算法|P3375~【模板】KMP;P3435~[POI] OKR-Periods of Words
 manacher|Manacher|马拉车 最长回文子串|string/manacher~Manacher|P3805~【模板】Manacher
 minimal-rotation|最小表示法|最小循环移位 字典序|string/minimal-string~最小表示法|P1368~工艺（最小表示法）
-trie|字典树*|Trie 前缀树|string/trie~字典树（Trie）|P8306~【模板】字典树
+trie|字典树*|Trie 前缀树|string/trie~字典树（Trie）|P8306~【模板】字典树;LC:maximum-xor-of-two-numbers-in-an-array~421. 数组中两个数的最大异或值
 %进阶
 aho-corasick|AC自动机|Aho-Corasick 多模式匹配|string/ac-automaton~AC 自动机|P3808~【模板】AC 自动机（简单版）;P5357~【模板】AC 自动机
 suffix-array|后缀数组|SA LCP|string/sa~后缀数组简介|P3809~【模板】后缀排序
@@ -142,7 +142,7 @@ euler-theorem|欧拉定理|Euler 拓展欧拉定理|math/number-theory/fermat~�
 totient|欧拉函数|Euler phi 互质计数|math/number-theory/euler-totient~欧拉函数|AOJ:NTL_1_D~Euler's Phi Function;P2158~[SDOI] 仪仗队
 exponent-reduction|欧拉降幂|扩展欧拉定理 幂塔|math/number-theory/fermat~费马小定理与欧拉定理|P5091~【模板】扩展欧拉定理;P4139~上帝与集合的正确用法
 gaussian|高斯消元|线性方程组 Gaussian|math/numerical/gauss~高斯消元|P3389~【模板】高斯消元法
-matrix-power|矩阵快速幂|线性递推 矩阵乘法|math/binary-exponentiation~快速幂;math/linear-algebra/matrix~矩阵|P3390~【模板】矩阵快速幂;P1962~斐波那契数列
+matrix-power|矩阵快速幂|线性递推 矩阵乘法|math/binary-exponentiation~快速幂;math/linear-algebra/matrix~矩阵|P3390~【模板】矩阵快速幂;P1962~斐波那契数列;CSES:1723~Graph Paths I
 crt|中国剩余定理|CRT 孙子定理|math/number-theory/crt~中国剩余定理|P1495~【模板】中国剩余定理（CRT）/ 曹冲养猪
 floor-blocks|整除分块|数论分块 向下取整|math/number-theory/sqrt-decomposition~数论分块|P2261~[CQOI] 余数求和
 %进阶

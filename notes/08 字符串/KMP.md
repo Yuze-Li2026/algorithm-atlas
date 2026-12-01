@@ -11,6 +11,7 @@
 ## 经典练习
 
 - [【模板】KMP](https://www.luogu.com.cn/problem/P3375)
+- [\[POI\] OKR-Periods of Words](https://www.luogu.com.cn/problem/P3435)
 
 ## 易错点与复盘
 

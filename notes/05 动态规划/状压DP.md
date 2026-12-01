@@ -12,6 +12,7 @@
 
 - [\[USACO\] Corn Fields G](https://www.luogu.com.cn/problem/P1879)
 - [O - Matching](https://atcoder.jp/contests/dp/tasks/dp_o)
+- [Hamiltonian Flights](https://cses.fi/problemset/task/1690)
 
 ## 易错点与复盘
 
