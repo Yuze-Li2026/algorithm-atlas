@@ -63,6 +63,7 @@ const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 let searchText = '';
 let markedOnly = false;
 let statusFilter = 'all';
+const expandedCatalog = new Set();
 const legacyNoteSections = ['我的笔记', '我的代码', '易错点与复盘', '参考资料', '经典练习'];
 let noteMode = 'preview';
 let lastRoute = '';
@@ -358,12 +359,15 @@ function empty(message) {
 }
 
 function buildCatalog() {
-  return '<div class="page-heading"><div><h1>全部知识点</h1><p>按原图分支查看笔记与练习。</p></div>' + viewTabs('catalog') + '</div>' +
+  const filtered = markedOnly || statusFilter !== 'all';
+  return '<div class="page-heading"><div><h1>全部知识点</h1><p>按知识分类查看笔记与练习。</p></div>' + viewTabs('catalog') + '</div>' +
     filterControls(filterTopics(topics).length) +
     (categories.map(category => {
       const list = filterTopics(topicsByCategory.get(category.id));
       if (!list.length) return '';
-      return '<details class="section-card"' + (markedOnly || statusFilter !== 'all' ? ' open' : '') + '><summary>' +
+      const remember = filtered ? '' : ' data-catalog-category="' + category.id + '"';
+      const open = filtered || expandedCatalog.has(category.id) ? ' open' : '';
+      return '<details class="section-card"' + remember + open + '><summary>' +
         icon('chevron') + icon(category.icon) + category.name + '<span class="count">' + countText(list.length) +
         '</span></summary><div class="group-content">' + groupListing(list) + '</div></details>';
     }).join('') || empty('没有符合筛选条件的知识点。'));
@@ -515,6 +519,10 @@ function closeMobileNav() {
 }
 
 function render(options = {}) {
+  for (const section of main.querySelectorAll('details[data-catalog-category]')) {
+    if (section.open) expandedCatalog.add(section.dataset.catalogCategory);
+    else expandedCatalog.delete(section.dataset.catalogCategory);
+  }
   const route = readRoute();
   const routeKey = route.type + (route.id || '');
   if (routeKey !== lastRoute) {
@@ -661,10 +669,17 @@ byId('markdown-file').addEventListener('change', async event => {
   }
 });
 window.addEventListener('storage', event => {
-  if (event.key === storageKey) {
-    study = loadStudy();
-    render();
+  if (event.key !== storageKey) return;
+  const field = byId('note-field');
+  const activeTopic = field && document.activeElement === field ? topicById.get(readRoute().id) : null;
+  const previousText = activeTopic ? noteText(activeTopic) : null;
+  study = loadStudy();
+  if (activeTopic && noteText(activeTopic) === previousText) {
+    byId('topic-state').value = currentStatus(activeTopic);
+    updateProgress();
+    return;
   }
+  render();
 });
 
 render();
