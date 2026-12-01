@@ -240,19 +240,19 @@ window.ATLAS = {
           "code": "P8218"
         },
         {
-          "title": "最大加权矩形",
-          "source": "洛谷",
-          "url": "https://www.luogu.com.cn/problem/P1719",
-          "code": "P1719"
-        },
-        {
           "title": "Subarray Sums II",
           "source": "CSES",
           "url": "https://cses.fi/problemset/task/1661",
           "code": "1661"
+        },
+        {
+          "title": "最大加权矩形",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P1719",
+          "code": "P1719"
         }
       ],
-      "template": "# 前缀和\n\n## 参考资料\n\n- [前缀和与差分](https://oi-wiki.org/basic/prefix-sum/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【深进1.例1】求区间和](https://www.luogu.com.cn/problem/P8218)\n- [最大加权矩形](https://www.luogu.com.cn/problem/P1719)\n- [Subarray Sums II](https://cses.fi/problemset/task/1661)\n\n## 易错点与复盘\n\n"
+      "template": "# 前缀和\n\n## 参考资料\n\n- [前缀和与差分](https://oi-wiki.org/basic/prefix-sum/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【深进1.例1】求区间和](https://www.luogu.com.cn/problem/P8218)\n- [Subarray Sums II](https://cses.fi/problemset/task/1661)\n- [最大加权矩形](https://www.luogu.com.cn/problem/P1719)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "difference",
@@ -370,19 +370,19 @@ window.ATLAS = {
           "code": "P1803"
         },
         {
-          "title": "Movie Festival",
-          "source": "CSES",
-          "url": "https://cses.fi/problemset/task/1629",
-          "code": "1629"
-        },
-        {
           "title": "Tasks and Deadlines",
           "source": "CSES",
           "url": "https://cses.fi/problemset/task/1630",
           "code": "1630"
+        },
+        {
+          "title": "Movie Festival",
+          "source": "CSES",
+          "url": "https://cses.fi/problemset/task/1629",
+          "code": "1629"
         }
       ],
-      "template": "# 贪心\n\n## 参考资料\n\n- [贪心](https://oi-wiki.org/basic/greedy/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [凌乱的 yyy / 线段覆盖](https://www.luogu.com.cn/problem/P1803)\n- [Movie Festival](https://cses.fi/problemset/task/1629)\n- [Tasks and Deadlines](https://cses.fi/problemset/task/1630)\n\n## 易错点与复盘\n\n"
+      "template": "# 贪心\n\n## 参考资料\n\n- [贪心](https://oi-wiki.org/basic/greedy/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [凌乱的 yyy / 线段覆盖](https://www.luogu.com.cn/problem/P1803)\n- [Tasks and Deadlines](https://cses.fi/problemset/task/1630)\n- [Movie Festival](https://cses.fi/problemset/task/1629)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "bitwise",
@@ -637,16 +637,16 @@ window.ATLAS = {
       ],
       "problems": [
         {
-          "title": "Labyrinth",
-          "source": "CSES",
-          "url": "https://cses.fi/problemset/task/1193",
-          "code": "1193"
-        },
-        {
           "title": "马的遍历",
           "source": "洛谷",
           "url": "https://www.luogu.com.cn/problem/P1443",
           "code": "P1443"
+        },
+        {
+          "title": "Labyrinth",
+          "source": "CSES",
+          "url": "https://cses.fi/problemset/task/1193",
+          "code": "1193"
         },
         {
           "title": "Monsters",
@@ -655,7 +655,7 @@ window.ATLAS = {
           "code": "1194"
         }
       ],
-      "template": "# BFS\n\n## 参考资料\n\n- [BFS（搜索）](https://oi-wiki.org/search/bfs/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [Labyrinth](https://cses.fi/problemset/task/1193)\n- [马的遍历](https://www.luogu.com.cn/problem/P1443)\n- [Monsters](https://cses.fi/problemset/task/1194)\n\n## 易错点与复盘\n\n"
+      "template": "# BFS\n\n## 参考资料\n\n- [BFS（搜索）](https://oi-wiki.org/search/bfs/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [马的遍历](https://www.luogu.com.cn/problem/P1443)\n- [Labyrinth](https://cses.fi/problemset/task/1193)\n- [Monsters](https://cses.fi/problemset/task/1194)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "pruning",
@@ -950,16 +950,16 @@ window.ATLAS = {
       ],
       "problems": [
         {
-          "title": "F - LCS",
-          "source": "AtCoder",
-          "url": "https://atcoder.jp/contests/dp/tasks/dp_f",
-          "code": "dp_f"
-        },
-        {
           "title": "1143. 最长公共子序列",
           "source": "LeetCode",
           "url": "https://leetcode.cn/problems/longest-common-subsequence/",
           "code": "1143"
+        },
+        {
+          "title": "F - LCS",
+          "source": "AtCoder",
+          "url": "https://atcoder.jp/contests/dp/tasks/dp_f",
+          "code": "dp_f"
         },
         {
           "title": "Edit Distance（编辑距离，序列 DP 拓展）",
@@ -968,7 +968,7 @@ window.ATLAS = {
           "code": "1639"
         }
       ],
-      "template": "# 最长公共子序列-LCS\n\n## 参考资料\n\n- [动态规划基础](https://oi-wiki.org/dp/basic/)\n- [Wikipedia：最长公共子序列](https://en.wikipedia.org/wiki/Longest_common_subsequence)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [F - LCS](https://atcoder.jp/contests/dp/tasks/dp_f)\n- [1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/)\n- [Edit Distance（编辑距离，序列 DP 拓展）](https://cses.fi/problemset/task/1639)\n\n## 易错点与复盘\n\n"
+      "template": "# 最长公共子序列-LCS\n\n## 参考资料\n\n- [动态规划基础](https://oi-wiki.org/dp/basic/)\n- [Wikipedia：最长公共子序列](https://en.wikipedia.org/wiki/Longest_common_subsequence)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/)\n- [F - LCS](https://atcoder.jp/contests/dp/tasks/dp_f)\n- [Edit Distance（编辑距离，序列 DP 拓展）](https://cses.fi/problemset/task/1639)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "lis",
@@ -1158,16 +1158,16 @@ window.ATLAS = {
       ],
       "problems": [
         {
-          "title": "[USACO] Corn Fields G",
-          "source": "洛谷",
-          "url": "https://www.luogu.com.cn/problem/P1879",
-          "code": "P1879"
-        },
-        {
           "title": "O - Matching",
           "source": "AtCoder",
           "url": "https://atcoder.jp/contests/dp/tasks/dp_o",
           "code": "dp_o"
+        },
+        {
+          "title": "[USACO] Corn Fields G",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P1879",
+          "code": "P1879"
         },
         {
           "title": "Hamiltonian Flights",
@@ -1176,7 +1176,7 @@ window.ATLAS = {
           "code": "1690"
         }
       ],
-      "template": "# 状压DP\n\n## 参考资料\n\n- [状压 DP](https://oi-wiki.org/dp/state/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [\\[USACO\\] Corn Fields G](https://www.luogu.com.cn/problem/P1879)\n- [O - Matching](https://atcoder.jp/contests/dp/tasks/dp_o)\n- [Hamiltonian Flights](https://cses.fi/problemset/task/1690)\n\n## 易错点与复盘\n\n"
+      "template": "# 状压DP\n\n## 参考资料\n\n- [状压 DP](https://oi-wiki.org/dp/state/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [O - Matching](https://atcoder.jp/contests/dp/tasks/dp_o)\n- [\\[USACO\\] Corn Fields G](https://www.luogu.com.cn/problem/P1879)\n- [Hamiltonian Flights](https://cses.fi/problemset/task/1690)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "digit-dp",
@@ -2031,20 +2031,20 @@ window.ATLAS = {
           "code": "P4779"
         },
         {
-          "title": "Flight Discount",
-          "source": "CSES",
-          "url": "https://cses.fi/problemset/task/1195",
-          "code": "1195"
-        },
-        {
           "title": "Investigation（最短路计数）",
           "source": "CSES",
           "url": "https://cses.fi/problemset/task/1202",
           "code": "1202"
+        },
+        {
+          "title": "Flight Discount",
+          "source": "CSES",
+          "url": "https://cses.fi/problemset/task/1195",
+          "code": "1195"
         }
       ],
       "parent": "shortest-path",
-      "template": "# Dijkstra\n\n## 参考资料\n\n- [最短路：Dijkstra](https://oi-wiki.org/graph/shortest-path/#dijkstra-算法)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】单源最短路径（标准版）](https://www.luogu.com.cn/problem/P4779)\n- [Flight Discount](https://cses.fi/problemset/task/1195)\n- [Investigation（最短路计数）](https://cses.fi/problemset/task/1202)\n\n## 易错点与复盘\n\n"
+      "template": "# Dijkstra\n\n## 参考资料\n\n- [最短路：Dijkstra](https://oi-wiki.org/graph/shortest-path/#dijkstra-算法)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】单源最短路径（标准版）](https://www.luogu.com.cn/problem/P4779)\n- [Investigation（最短路计数）](https://cses.fi/problemset/task/1202)\n- [Flight Discount](https://cses.fi/problemset/task/1195)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "spfa",
@@ -2427,19 +2427,19 @@ window.ATLAS = {
       ],
       "problems": [
         {
-          "title": "【模板】欧拉路径",
-          "source": "洛谷",
-          "url": "https://www.luogu.com.cn/problem/P7771",
-          "code": "P7771"
-        },
-        {
           "title": "Mail Delivery",
           "source": "CSES",
           "url": "https://cses.fi/problemset/task/1691",
           "code": "1691"
+        },
+        {
+          "title": "【模板】欧拉路径",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P7771",
+          "code": "P7771"
         }
       ],
-      "template": "# 欧拉回路\n\n## 参考资料\n\n- [欧拉图](https://oi-wiki.org/graph/euler/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】欧拉路径](https://www.luogu.com.cn/problem/P7771)\n- [Mail Delivery](https://cses.fi/problemset/task/1691)\n\n## 易错点与复盘\n\n"
+      "template": "# 欧拉回路\n\n## 参考资料\n\n- [欧拉图](https://oi-wiki.org/graph/euler/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [Mail Delivery](https://cses.fi/problemset/task/1691)\n- [【模板】欧拉路径](https://www.luogu.com.cn/problem/P7771)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "condensation",
@@ -2483,19 +2483,19 @@ window.ATLAS = {
       ],
       "problems": [
         {
-          "title": "Strongly Connected Components",
-          "source": "Library Checker",
-          "url": "https://judge.yosupo.jp/problem/scc",
-          "code": ""
-        },
-        {
           "title": "Planets and Kingdoms",
           "source": "CSES",
           "url": "https://cses.fi/problemset/task/1683",
           "code": "1683"
+        },
+        {
+          "title": "Strongly Connected Components",
+          "source": "Library Checker",
+          "url": "https://judge.yosupo.jp/problem/scc",
+          "code": ""
         }
       ],
-      "template": "# 强连通分量\n\n## 参考资料\n\n- [强连通分量](https://oi-wiki.org/graph/scc/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [Strongly Connected Components](https://judge.yosupo.jp/problem/scc)\n- [Planets and Kingdoms](https://cses.fi/problemset/task/1683)\n\n## 易错点与复盘\n\n"
+      "template": "# 强连通分量\n\n## 参考资料\n\n- [强连通分量](https://oi-wiki.org/graph/scc/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [Planets and Kingdoms](https://cses.fi/problemset/task/1683)\n- [Strongly Connected Components](https://judge.yosupo.jp/problem/scc)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "tarjan",
@@ -2612,19 +2612,19 @@ window.ATLAS = {
           "code": "P3376"
         },
         {
-          "title": "[USACO] Drainage Ditches",
-          "source": "洛谷",
-          "url": "https://www.luogu.com.cn/problem/P2740",
-          "code": "P2740"
-        },
-        {
           "title": "Distinct Routes",
           "source": "CSES",
           "url": "https://cses.fi/problemset/task/1711",
           "code": "1711"
+        },
+        {
+          "title": "[USACO] Drainage Ditches",
+          "source": "洛谷",
+          "url": "https://www.luogu.com.cn/problem/P2740",
+          "code": "P2740"
         }
       ],
-      "template": "# 网络流\n\n## 参考资料\n\n- [最大流](https://oi-wiki.org/graph/flow/max-flow/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】网络最大流](https://www.luogu.com.cn/problem/P3376)\n- [\\[USACO\\] Drainage Ditches](https://www.luogu.com.cn/problem/P2740)\n- [Distinct Routes](https://cses.fi/problemset/task/1711)\n\n## 易错点与复盘\n\n"
+      "template": "# 网络流\n\n## 参考资料\n\n- [最大流](https://oi-wiki.org/graph/flow/max-flow/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】网络最大流](https://www.luogu.com.cn/problem/P3376)\n- [Distinct Routes](https://cses.fi/problemset/task/1711)\n- [\\[USACO\\] Drainage Ditches](https://www.luogu.com.cn/problem/P2740)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "mincost-flow",
@@ -2811,19 +2811,19 @@ window.ATLAS = {
           "code": "P8306"
         },
         {
-          "title": "421. 数组中两个数的最大异或值",
-          "source": "LeetCode",
-          "url": "https://leetcode.cn/problems/maximum-xor-of-two-numbers-in-an-array/",
-          "code": "421"
-        },
-        {
           "title": "Word Combinations",
           "source": "CSES",
           "url": "https://cses.fi/problemset/task/1731",
           "code": "1731"
+        },
+        {
+          "title": "421. 数组中两个数的最大异或值",
+          "source": "LeetCode",
+          "url": "https://leetcode.cn/problems/maximum-xor-of-two-numbers-in-an-array/",
+          "code": "421"
         }
       ],
-      "template": "# 字典树\n\n## 参考资料\n\n- [字典树（Trie）](https://oi-wiki.org/string/trie/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】字典树](https://www.luogu.com.cn/problem/P8306)\n- [421. 数组中两个数的最大异或值](https://leetcode.cn/problems/maximum-xor-of-two-numbers-in-an-array/)\n- [Word Combinations](https://cses.fi/problemset/task/1731)\n\n## 易错点与复盘\n\n"
+      "template": "# 字典树\n\n## 参考资料\n\n- [字典树（Trie）](https://oi-wiki.org/string/trie/)\n\n## 我的笔记\n\n## 我的代码\n\n## 经典练习\n\n- [【模板】字典树](https://www.luogu.com.cn/problem/P8306)\n- [Word Combinations](https://cses.fi/problemset/task/1731)\n- [421. 数组中两个数的最大异或值](https://leetcode.cn/problems/maximum-xor-of-two-numbers-in-an-array/)\n\n## 易错点与复盘\n\n"
     },
     {
       "id": "aho-corasick",

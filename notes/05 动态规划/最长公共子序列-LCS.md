@@ -11,8 +11,8 @@
 
 ## 经典练习
 
-- [F - LCS](https://atcoder.jp/contests/dp/tasks/dp_f)
 - [1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/)
+- [F - LCS](https://atcoder.jp/contests/dp/tasks/dp_f)
 - [Edit Distance（编辑距离，序列 DP 拓展）](https://cses.fi/problemset/task/1639)
 
 ## 易错点与复盘
