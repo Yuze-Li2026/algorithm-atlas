@@ -104,11 +104,24 @@ for (const topic of topics) {
   mkdirSync(join('notes', topic.file.split('/')[0]), { recursive: true });
   if (!existsSync(target) || process.argv.includes('--refresh-templates')) writeFileSync(target, topic.template);
 }
-writeFileSync('docs/data.js', 'window.ATLAS = ' + JSON.stringify({ categories, topics, noteSections }, null, 2) + ';\n');
+const tree = JSON.parse(readFileSync('tree-layout.json', 'utf8'));
+const anchors = new Set();
+if (Object.keys(tree).length !== topics.length) throw new Error('学习树的位置数量与知识点数量不符');
+for (const { id } of topics) {
+  const point = tree[id];
+  if (!Array.isArray(point) || point.length !== 3 || !point.every(Number.isInteger) ||
+      point[0] <= 0 || point[0] >= 768 || point[1] <= 0 || point[1] >= 1024 || Math.abs(point[2]) > 90) {
+    throw new Error('学习树位置无效：' + id);
+  }
+  const anchor = point.slice(0, 2).join(',');
+  if (anchors.has(anchor)) throw new Error('学习树位置重复：' + id);
+  anchors.add(anchor);
+}
+writeFileSync('docs/data.js', 'window.ATLAS = ' + JSON.stringify({ categories, topics, noteSections, tree }, null, 2) + ';\n');
 
 const manifest = JSON.parse(readFileSync('docs/manifest.webmanifest', 'utf8'));
 const shellFiles = [
-  'index.html', 'styles.css', 'app.js', 'data.js', 'marked.js', 'pwa.js', 'icon.svg', 'manifest.webmanifest',
+  'index.html', 'styles.css', 'app.js', 'data.js', 'tree.js', 'learning-tree.png', 'marked.js', 'pwa.js', 'icon.svg', 'manifest.webmanifest',
   ...manifest.icons.map(icon => icon.src),
 ];
 const worker = readFileSync('pwa-worker.js', 'utf8');

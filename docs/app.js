@@ -31,6 +31,7 @@ const palette = {
 };
 const iconPaths = {
   network: '<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/>',
+  tree: '<path d="M12 22V8m0 8c0-5-3-7-7-7 0 4 2 7 7 7Zm0-3c0-4 3-6 7-6 0 4-2 6-7 6Zm0-5c-2-2-2-4 0-6 2 2 2 4 0 6Z"/>',
   terminal: '<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>',
   sort: '<path d="M5 5h14M5 10h10M5 15h7M5 20h4"/>',
@@ -274,6 +275,10 @@ function readRoute() {
   if (type === 'topic' && topicById.has(id)) return { type, id };
   if (type === 'catalog') return { type };
   if (type === 'review') return { type };
+  if (type === 'tree') {
+    const topic = topicById.get(id);
+    return { type, topic, branch: topic?.category || (categoryById.has(id) ? id : '') };
+  }
   return { type: 'map' };
 }
 
@@ -284,6 +289,7 @@ function buildNavigation(route) {
   else reviewLink.removeAttribute('aria-current');
   navigation.innerHTML =
     '<a class="nav-item" href="#"' + (route.type === 'map' && !searchText ? ' aria-current="page"' : '') + '>' + icon('home') + '图谱总览</a>' +
+    '<a class="nav-item" href="#tree"' + (route.type === 'tree' && !searchText ? ' aria-current="page"' : '') + '>' + icon('tree') + '学习树</a>' +
     '<a class="nav-item" href="#catalog"' + (route.type === 'catalog' && !searchText ? ' aria-current="page"' : '') + '>' + icon('list') + '全部知识点</a>' +
     '<div class="nav-heading">知识分类</div>' +
     categories.map(category =>
@@ -305,6 +311,7 @@ function updateProgress() {
 function viewTabs(current) {
   return '<div class="view-tabs" aria-label="总览显示方式">' +
     '<a href="#"' + (current === 'map' ? ' aria-current="page"' : '') + '>' + icon('network') + ' 图谱</a>' +
+    '<a href="#tree"' + (current === 'tree' ? ' aria-current="page"' : '') + '>' + icon('tree') + ' 学习树</a>' +
     '<a href="#catalog"' + (current === 'catalog' ? ' aria-current="page"' : '') + '>' + icon('list') + ' 目录</a></div>';
 }
 
@@ -443,9 +450,9 @@ function filterTopics(list) {
   return list.filter(topic => (!markedOnly || topic.marked) && (statusFilter === 'all' || currentStatus(topic) === statusFilter));
 }
 
-function topicRow(topic, includePath = false) {
+function topicRow(topic, includePath = false, destination = 'topic') {
   const status = currentStatus(topic);
-  return '<a class="topic-row' + (topic.parent ? ' child' : '') + '" href="' + routeFor('topic', topic.id) + '"><span class="row-icon">' +
+  return '<a class="topic-row' + (topic.parent ? ' child' : '') + '" href="' + routeFor(destination, topic.id) + '"><span class="row-icon">' +
     icon(topic.parent ? 'child' : 'file') + '</span><span class="item-name">' + encode(topic.name) + '</span>' +
     (includePath ? '<span class="item-path">' + categoryById.get(topic.category).name + (topic.group ? ' / ' + topic.group : '') + '</span>' : '') +
     '<span class="row-status"></span>' +
@@ -511,12 +518,13 @@ function lookup(query) {
     .map(item => item.topic);
 }
 
-function buildResults() {
+function buildResults(route) {
   const matches = lookup(searchText);
   const list = filterTopics(matches);
+  const destination = route.type === 'tree' ? 'tree' : 'topic';
   return '<div class="page-heading"><div><h1>搜索结果</h1><p>“' + encode(searchText) + '” 匹配 ' + countText(matches.length) + '</p></div>' +
     '<button class="button plain" type="button" id="clear-search">' + icon('x') + ' 清除搜索</button></div>' + filterControls(list.length) +
-    (list.length ? '<div class="topic-list">' + list.map(topic => topicRow(topic, true)).join('') + '</div>' : empty('没有找到匹配的知识点。可以试试算法简称或题号。'));
+    (list.length ? '<div class="topic-list">' + list.map(topic => topicRow(topic, true, destination)).join('') + '</div>' : empty('没有找到匹配的知识点。可以试试算法简称或题号。'));
 }
 
 function noteText(topic) {
@@ -617,7 +625,8 @@ function buildTopic(topic) {
   return breadcrumb(path) + '<header class="topic-heading"><div><div class="topic-title"><h1>' + encode(topic.name) + '</h1>' +
     (topic.marked ? '<span class="chip marked">红标</span>' : '') + '</div><p>' +
     encode([category.name, topic.group].filter(Boolean).join(' · ')) + '</p></div>' +
-    '<label class="filter">学习状态 ' + stateSelect('topic-state', currentStatus(topic), stateNames, '学习状态') + '</label></header>' +
+    '<div class="topic-controls"><a class="button plain" href="' + routeFor('tree', topic.id) + '">' + icon('tree') +
+    ' 在学习树中查看</a><label class="filter">学习状态 ' + stateSelect('topic-state', currentStatus(topic), stateNames, '学习状态') + '</label></div></header>' +
     '<div class="topic-area"><section class="paper"><div class="paper-head"><h2>' + icon('file') +
     'Markdown 笔记</h2><div class="editor-tabs" aria-label="笔记视图"><button type="button" id="edit-note">编辑</button>' +
     '<button type="button" id="preview-note">预览</button></div></div><textarea class="note-field" id="note-field" aria-label="' +
@@ -733,7 +742,7 @@ function render(options = {}) {
   resizeWatcher?.disconnect();
   buildNavigation(route);
   if (searchText) {
-    main.innerHTML = buildResults();
+    main.innerHTML = buildResults(route);
   } else if (route.type === 'topic') {
     const topic = topicById.get(route.id);
     main.innerHTML = buildTopic(topic);
@@ -742,6 +751,9 @@ function render(options = {}) {
     main.innerHTML = buildCategory(route.id);
   } else if (route.type === 'catalog') {
     main.innerHTML = buildCatalog();
+  } else if (route.type === 'tree') {
+    main.innerHTML = buildTree(route);
+    wireTree(route);
   } else if (route.type === 'review') {
     main.innerHTML = buildReview();
     wireReview();
@@ -750,7 +762,8 @@ function render(options = {}) {
     activateMap();
   }
   const title = searchText ? '搜索' : route.type === 'topic' ? topicById.get(route.id).name :
-    route.type === 'category' ? categoryById.get(route.id).name : route.type === 'review' ? '复习' : '';
+    route.type === 'category' ? categoryById.get(route.id).name : route.type === 'review' ? '复习' :
+    route.type === 'tree' ? '学习树' : '';
   document.title = title ? title + ' · DivCon' : 'DivCon';
   if (options.top) window.scrollTo(0, 0);
   if (options.focus) main.focus({ preventScroll: true });
@@ -792,6 +805,7 @@ document.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('click', event => {
+  if (event.defaultPrevented) return;
   if (event.target.closest('#clear-search')) {
     clearSearch();
     render({ top: true });
@@ -808,9 +822,11 @@ document.addEventListener('click', event => {
   }
 });
 window.addEventListener('hashchange', () => {
+  const control = treeFocusControl;
+  treeFocusControl = undefined;
   clearSearch();
   closeMobileNav();
-  render({ top: true, focus: true });
+  render({ top: !control, focus: !control, control });
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') refreshDueReviews();
