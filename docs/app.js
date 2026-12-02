@@ -21,7 +21,8 @@ const stateNames = { todo: '未开始', learning: '学习中', done: '已掌握'
 const reviewIntervals = [1, 3, 7, 14, 30];
 const dayInMilliseconds = 24 * 60 * 60 * 1000;
 const reviewDateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric' });
-const backupFields = ['notes', 'state', 'reviews'];
+const sharedFields = ['notes', 'state'];
+const backupFields = [...sharedFields, 'reviews'];
 const palette = {
   code: ['#6545bd', '#f1ebff'], basic: ['#3159af', '#ebf1ff'], sorting: ['#08716c', '#e7f7f2'],
   search: ['#9f5225', '#fff0e5'], dp: ['#7645b0', '#f6ebff'], ds: ['#1d699d', '#e9f5ff'],
@@ -78,12 +79,17 @@ let toastTimer;
 let resizeWatcher;
 let markdownImportTarget;
 let pendingBackup;
+let previewConflicts;
 let backupRead = 0;
 let activeReviewId;
+let reviewTimer;
+let nextReviewDue;
 
 function newStudy() {
   return { notes: Object.create(null), state: Object.create(null), reviews: Object.create(null) };
 }
+
+const pendingChanges = newStudy();
 
 function reorderLegacyNote(note) {
   if (!window.marked || !legacyNoteSections.every(title => note.includes('\n## ' + title))) return note;
@@ -174,6 +180,12 @@ function loadStudy() {
   } catch {
     // A blocked or damaged review store must not hide the notes.
   }
+  for (const field of backupFields) {
+    for (const [id, value] of Object.entries(pendingChanges[field])) {
+      if (value === undefined) delete result[field][id];
+      else result[field][id] = value;
+    }
+  }
   return result;
 }
 
@@ -209,6 +221,32 @@ function saveImportedStudy(value, changed) {
     return false;
   }
   return false;
+}
+
+function warnUnsaved(event) {
+  event.preventDefault();
+  event.returnValue = '';
+}
+
+function updateUnsavedWarning() {
+  if (backupFields.some(field => Object.keys(pendingChanges[field]).length)) {
+    window.addEventListener('beforeunload', warnUnsaved);
+  } else {
+    window.removeEventListener('beforeunload', warnUnsaved);
+  }
+}
+
+function saveChange(field, id, value) {
+  pendingChanges[field][id] = value;
+  study = loadStudy();
+  const saved = field === 'reviews' ? saveReviews() : saveStudy();
+  if (saved) {
+    for (const savedField of field === 'reviews' ? ['reviews'] : sharedFields) {
+      pendingChanges[savedField] = Object.create(null);
+    }
+  }
+  updateUnsavedWarning();
+  return saved;
 }
 
 function showToast(message) {
@@ -302,6 +340,7 @@ function canvasContext(canvas) {
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
   const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
   ctx.scale(ratio, ratio);
   return { ctx, width, height };
 }
@@ -497,6 +536,9 @@ function reviewQueues() {
 function buildReview() {
   const { due, later } = reviewQueues();
   const topic = due.find(item => item.id === activeReviewId) || due[0];
+  activeReviewId = topic?.id;
+  nextReviewDue = later.length ? study.reviews[later[0].id].due : undefined;
+  scheduleReviewRefresh();
   const card = topic ? buildReviewCard(topic) : '<div class="section-card review-empty"><span class="review-symbol">' + icon('review') +
     '</span><h2>' + (later.length ? '已完成当前复习' : '还没有复习内容') + '</h2><p>' +
     (later.length ? '下次复习 ' + reviewDateFormat.format(study.reviews[later[0].id].due) : '写过笔记或标记为学习中、已掌握的知识点会自动加入。') +
@@ -510,6 +552,34 @@ function buildReview() {
   return '<section class="review-view" aria-labelledby="review-title"><header class="review-header"><div><h1 id="review-title" tabindex="-1">复习</h1>' +
     '<p>先回想思路，再翻开笔记对照。</p></div><div class="review-totals"><span><strong>' + due.length +
     '</strong> 待复习</span><span><strong>' + later.length + '</strong> 已排期</span></div></header>' + card + more + laterList + '</section>';
+}
+
+function scheduleReviewRefresh() {
+  if (nextReviewDue === undefined) return;
+  reviewTimer = setTimeout(refreshDueReviews, Math.min(2147483647, Math.max(0, nextReviewDue - Date.now())));
+}
+
+function refreshDueReviews() {
+  clearTimeout(reviewTimer);
+  if (nextReviewDue === undefined) return;
+  if (nextReviewDue > Date.now()) {
+    scheduleReviewRefresh();
+    return;
+  }
+  const focused = document.activeElement;
+  const previousId = activeReviewId;
+  const noteOpen = main.querySelector('.review-note')?.open;
+  render();
+  const note = main.querySelector('.review-note');
+  if (noteOpen && previousId === activeReviewId && note) note.open = true;
+  if (focused && !focused.isConnected && document.activeElement === document.body) {
+    let selector;
+    if (focused.dataset.reviewGrade) selector = '[data-review-grade="' + focused.dataset.reviewGrade + '"]';
+    else if (focused.matches('.review-note summary')) selector = '.review-note summary';
+    else if (focused.matches('.review-topic-link')) selector = '.review-topic-link';
+    const target = (selector && main.querySelector(selector)) || byId('review-topic') || byId('review-title');
+    target?.focus({ preventScroll: true });
+  }
 }
 
 function buildReviewCard(topic) {
@@ -613,21 +683,19 @@ function showNoteMode(topic) {
 }
 
 function saveTopicText(topic, value) {
-  if (value === topic.template) delete study.notes[topic.id];
-  else study.notes[topic.id] = value;
-  const saved = saveStudy();
-  byId('save-feedback').textContent = saved ? '已保存到此浏览器' : '无法自动保存，请下载 .md';
+  const saved = saveChange('notes', topic.id, value === topic.template ? undefined : value);
+  byId('save-feedback').textContent = saved ? '已保存到此浏览器' : '草稿尚未保存，请下载 .md';
+  return saved;
 }
 
 function wireTopic(topic) {
   const field = byId('note-field');
   field.value = noteText(topic);
+  if (own(pendingChanges.notes, topic.id)) byId('save-feedback').textContent = '草稿尚未保存，请下载 .md';
   field.addEventListener('input', () => saveTopicText(topic, field.value));
   byId('topic-state').addEventListener('change', event => {
     const status = event.target.value;
-    if (status === 'todo') delete study.state[topic.id];
-    else study.state[topic.id] = status;
-    if (!saveStudy()) showToast('无法自动保存，请导出备份。');
+    if (!saveChange('state', topic.id, status === 'todo' ? undefined : status)) showToast('无法自动保存，请导出备份。');
     updateProgress();
   });
   byId('edit-note').addEventListener('click', () => {
@@ -650,6 +718,8 @@ function closeMobileNav() {
 }
 
 function render(options = {}) {
+  clearTimeout(reviewTimer);
+  nextReviewDue = undefined;
   for (const section of main.querySelectorAll('details[data-catalog-category]')) {
     if (section.open) expandedCatalog.add(section.dataset.catalogCategory);
     else expandedCatalog.delete(section.dataset.catalogCategory);
@@ -742,6 +812,9 @@ window.addEventListener('hashchange', () => {
   closeMobileNav();
   render({ top: true, focus: true });
 });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') refreshDueReviews();
+});
 main.addEventListener('change', event => {
   if (event.target.id === 'marked-filter') {
     markedOnly = event.target.checked;
@@ -762,11 +835,15 @@ main.addEventListener('click', event => {
   const grade = event.target.closest('[data-review-grade]');
   if (!grade) return;
   const id = grade.dataset.topic;
+  study = loadStudy();
   const previous = study.reviews[id];
+  if (previous?.due > Date.now()) {
+    render();
+    return;
+  }
   const step = grade.dataset.reviewGrade === 'again' ? 0 : nextReviewStep(previous);
   const days = reviewIntervals[step];
-  study.reviews[id] = { step, due: Date.now() + days * dayInMilliseconds };
-  const saved = saveReviews();
+  const saved = saveChange('reviews', id, { step, due: Date.now() + days * dayInMilliseconds });
   activeReviewId = undefined;
   render({ top: true, control: reviewQueues().due.length ? 'review-topic' : 'review-title' });
   showToast(saved ? '复习已记录，下次在 ' + days + ' 天后。' : '无法保存复习记录，请导出备份。');
@@ -774,39 +851,45 @@ main.addEventListener('click', event => {
 
 const backupFeedback = byId('backup-feedback');
 const backupText = byId('backup-text');
+const backupCopyPanel = byId('backup-copy-panel');
+const backupCopyText = byId('backup-copy-text');
 const backupPreview = byId('backup-preview');
 const backupOverwrite = byId('backup-overwrite');
 
 function backupJSON() {
-  return JSON.stringify({ version: 1, ...study }, null, 2);
+  return JSON.stringify({ version: 1, ...loadStudy() }, null, 2);
 }
 
 function resetBackupPreview() {
   backupRead += 1;
   pendingBackup = undefined;
+  previewConflicts = undefined;
   backupPreview.hidden = true;
   backupOverwrite.checked = false;
   backupFeedback.textContent = '';
 }
 
-function hasBackupConflict(field, id, incoming) {
-  if (!own(study[field], id)) return false;
-  const local = study[field][id];
+function hasBackupConflict(field, id, incoming, current) {
+  if (!own(current[field], id)) return own(pendingChanges[field], id);
+  const local = current[field][id];
   return field === 'reviews' ? local.due !== incoming.due || local.step !== incoming.step : local !== incoming;
 }
 
-function countBackupConflicts(incoming) {
-  return backupFields.reduce((count, field) => count +
-    Object.entries(incoming[field]).filter(([id, value]) => hasBackupConflict(field, id, value)).length, 0);
+function backupConflicts(current) {
+  return backupFields.flatMap(field => Object.entries(pendingBackup[field])
+    .filter(([id, value]) => hasBackupConflict(field, id, value, current))
+    .map(([id]) => [field, id, current[field][id]]));
 }
 
-function showBackupPreview() {
-  const conflicts = countBackupConflicts(pendingBackup);
+function showBackupPreview(current) {
+  const conflicts = backupConflicts(current);
+  const signature = JSON.stringify(conflicts);
+  if (signature !== previewConflicts) backupOverwrite.checked = false;
+  previewConflicts = signature;
   const counts = backupFields.map(field => Object.keys(pendingBackup[field]).length);
   byId('backup-summary').textContent = counts[0] + ' 篇笔记、' + counts[1] + ' 项学习状态、' + counts[2] + ' 项复习计划。' +
-    (conflicts ? '其中 ' + conflicts + ' 项与本机记录冲突，默认保留本机记录。' : '');
-  byId('backup-conflict').hidden = !conflicts;
-  backupOverwrite.checked = false;
+    (conflicts.length ? '其中 ' + conflicts.length + ' 项与本机记录冲突，默认保留本机记录。' : '');
+  byId('backup-conflict').hidden = !conflicts.length;
   backupPreview.hidden = false;
 }
 
@@ -821,7 +904,7 @@ function stageBackup(raw) {
     }
     pendingBackup = incoming;
     backupText.closest('details').open = false;
-    showBackupPreview();
+    showBackupPreview(loadStudy());
     byId('backup-preview-title').focus();
   } catch {
     backupFeedback.textContent = '无法读取备份。请使用 DivCon 或旧版图谱导出的完整 JSON。';
@@ -832,6 +915,8 @@ byId('backup-button').addEventListener('click', () => backupDialog.showModal());
 backupDialog.addEventListener('close', () => {
   resetBackupPreview();
   backupText.value = '';
+  backupCopyText.value = '';
+  backupCopyPanel.hidden = true;
   backupText.closest('details').open = false;
 });
 byId('export-backup').addEventListener('click', () => {
@@ -839,17 +924,19 @@ byId('export-backup').addEventListener('click', () => {
   backupFeedback.textContent = '已生成 JSON 备份。请在下载中查找。';
 });
 byId('copy-backup').addEventListener('click', async () => {
-  resetBackupPreview();
   const read = backupRead;
   const content = backupJSON();
-  backupText.value = content;
+  backupCopyPanel.hidden = true;
+  backupCopyText.value = '';
   try {
     await navigator.clipboard.writeText(content);
     if (backupDialog.open && read === backupRead) backupFeedback.textContent = '备份文本已复制。';
   } catch {
     if (!backupDialog.open || read !== backupRead) return;
-    backupText.focus();
-    backupText.select();
+    backupCopyText.value = content;
+    backupCopyPanel.hidden = false;
+    backupCopyText.focus();
+    backupCopyText.select();
     backupFeedback.textContent = '请使用系统的复制功能复制已选中的文本。';
   }
 });
@@ -877,6 +964,13 @@ byId('cancel-backup').addEventListener('click', () => {
 });
 byId('apply-backup').addEventListener('click', () => {
   if (!pendingBackup) return;
+  study = loadStudy();
+  if (backupOverwrite.checked && JSON.stringify(backupConflicts(study)) !== previewConflicts) {
+    showBackupPreview(study);
+    backupFeedback.textContent = '本机记录在确认前发生了变化，请重新检查冲突。';
+    byId('backup-preview-title').focus();
+    return;
+  }
   const merged = newStudy();
   const changed = new Set();
   let retained = 0;
@@ -884,7 +978,7 @@ byId('apply-backup').addEventListener('click', () => {
   for (const field of backupFields) {
     Object.assign(merged[field], study[field]);
     for (const [id, value] of Object.entries(pendingBackup[field])) {
-      const conflict = hasBackupConflict(field, id, value);
+      const conflict = hasBackupConflict(field, id, value, study);
       if (conflict && !backupOverwrite.checked) retained += 1;
       else {
         if (conflict || !own(study[field], id)) {
@@ -899,6 +993,11 @@ byId('apply-backup').addEventListener('click', () => {
     backupFeedback.textContent = '本机无法保存这份备份。请保留备份原文件。';
     return;
   }
+  if (changed.has('reviews')) pendingChanges.reviews = Object.create(null);
+  if (sharedFields.some(field => changed.has(field))) {
+    for (const field of sharedFields) pendingChanges[field] = Object.create(null);
+  }
+  updateUnsavedWarning();
   study = merged;
   resetBackupPreview();
   render();
@@ -915,11 +1014,12 @@ byId('markdown-file').addEventListener('change', async event => {
     const value = reorderLegacyNote(await file.text());
     const route = readRoute();
     if (route.type !== 'topic' || route.id !== topic.id || searchText) return;
-    if (own(study.notes, topic.id) && study.notes[topic.id] !== value && !confirm('用导入的 Markdown 覆盖这篇笔记？')) return;
+    study = loadStudy();
+    if (hasBackupConflict('notes', topic.id, value, study) && !confirm('用导入的 Markdown 覆盖这篇笔记？')) return;
     byId('note-field').value = value;
-    saveTopicText(topic, value);
+    const saved = saveTopicText(topic, value);
     showNoteMode(topic);
-    showToast('已导入 Markdown');
+    showToast(saved ? '已导入 Markdown' : 'Markdown 已打开，请下载以保留草稿。');
   } catch {
     showToast('无法读取 Markdown 文件。');
   }
@@ -930,7 +1030,7 @@ window.addEventListener('storage', event => {
   const activeTopic = field && document.activeElement === field ? topicById.get(readRoute().id) : null;
   const previousText = activeTopic ? noteText(activeTopic) : null;
   study = loadStudy();
-  if (pendingBackup) showBackupPreview();
+  if (pendingBackup) showBackupPreview(study);
   if (activeTopic && noteText(activeTopic) === previousText) {
     byId('topic-state').value = currentStatus(activeTopic);
     updateProgress();

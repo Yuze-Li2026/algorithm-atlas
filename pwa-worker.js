@@ -3,14 +3,20 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'algorithm-atlas:' + scope.href + ':';
 const cacheName = cachePrefix + '__ATLAS_CACHE_VERSION__';
-const shell = __ATLAS_SHELL_FILES__.map(file => new URL(file, scope).href);
-const assets = new Set(shell);
+const shell = new Map(Object.entries(__ATLAS_SHELL_INTEGRITY__)
+  .map(([file, integrity]) => [new URL(file, scope).href, integrity]));
 const indexUrl = new URL('index.html', scope).href;
+const shellRequest = url => new Request(url, { cache: 'reload', integrity: shell.get(url) });
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll(shell.map(url => new Request(url, { cache: 'reload' })));
+    try {
+      await cache.addAll(Array.from(shell.keys(), shellRequest));
+    } catch (error) {
+      await caches.delete(cacheName);
+      throw error;
+    }
   })());
 });
 
@@ -35,15 +41,18 @@ self.addEventListener('fetch', event => {
   url.hash = '';
   const isHome = request.mode === 'navigate' && (url.href === scope.href || url.href === indexUrl);
   const cacheKey = isHome ? indexUrl : url.href;
-  if (!assets.has(cacheKey)) return;
+  if (!shell.has(cacheKey)) return;
 
   event.respondWith((async () => {
     const cached = await caches.match(cacheKey, { cacheName });
     if (cached) return cached;
-    const response = await fetch(request);
-    if (response.ok) {
+    try {
+      const response = await fetch(shellRequest(cacheKey));
+      if (!response.ok) return response;
       await caches.open(cacheName).then(cache => cache.put(cacheKey, response.clone())).catch(() => {});
+      return response;
+    } catch {
+      return fetch(request);
     }
-    return response;
   })());
 });

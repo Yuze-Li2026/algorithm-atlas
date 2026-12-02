@@ -216,6 +216,7 @@ details.section-card summary .count { margin-left: auto; color: var(--faint); fo
 .backup-options p, .backup-preview p { margin: 4px 0 11px; }
 .backup-options label { font-size: .875rem; }
 .backup-options textarea { display: block; width: 100%; margin: 5px 0 10px; padding: 9px; resize: vertical; background: #fafaff; border: 1px solid var(--line); border-radius: 8px; font-family: ui-monospace, monospace; }
+#backup-copy-panel { margin-top: 11px; }
 .backup-preview h3 { margin: 0; }
 #backup-conflict { display: flex; align-items: center; gap: 7px; min-height: 44px; margin-bottom: 7px; }
 #backup-conflict input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }

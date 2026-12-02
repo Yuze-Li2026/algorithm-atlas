@@ -64,6 +64,10 @@
         <button class="button plain" id="copy-backup" type="button">复制当前备份</button>
         <button class="button plain" id="preview-backup-text" type="button">检查粘贴的备份</button>
       </div>
+      <div id="backup-copy-panel" hidden>
+        <label for="backup-copy-text">当前备份文本</label>
+        <textarea id="backup-copy-text" rows="3" readonly></textarea>
+      </div>
     </details>
     <section id="backup-preview" class="backup-preview" aria-labelledby="backup-preview-title" hidden>
       <h3 id="backup-preview-title" tabindex="-1">确认导入</h3>

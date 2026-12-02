@@ -113,13 +113,14 @@ const shellFiles = [
 ];
 const worker = readFileSync('pwa-worker.js', 'utf8');
 const hash = createHash('sha256').update(worker.replace(/\r\n/g, '\n'));
-for (const file of shellFiles) {
+const shellIntegrity = Object.fromEntries(shellFiles.map(file => {
   const content = readFileSync(join('docs', file));
-  hash.update(file);
-  hash.update(file.endsWith('.png') ? content : content.toString('utf8').replace(/\r\n/g, '\n'));
-}
+  const bytes = file.endsWith('.png') ? content : content.toString('utf8').replace(/\r\n/g, '\n');
+  return [file, 'sha256-' + createHash('sha256').update(bytes).digest('base64')];
+}));
+hash.update(JSON.stringify(shellIntegrity));
 const cacheVersion = hash.digest('hex').slice(0, 16);
 writeFileSync('docs/sw.js', worker.replace(/\r\n/g, '\n')
   .replace('__ATLAS_CACHE_VERSION__', cacheVersion)
-  .replace('__ATLAS_SHELL_FILES__', JSON.stringify(shellFiles)));
+  .replace('__ATLAS_SHELL_INTEGRITY__', JSON.stringify(shellIntegrity)));
 console.log(JSON.stringify({ categories: categories.map(c => [c.name, topics.filter(t => t.category === c.id).length]), topics: topics.length, marked: topics.filter(t => t.marked).length, references: topics.reduce((sum, t) => sum + t.references.length, 0), problems: topics.reduce((sum, t) => sum + t.problems.length, 0) }));
