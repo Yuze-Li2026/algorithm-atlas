@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
 const catalog = readFileSync('catalog.txt', 'utf8');
@@ -104,4 +105,21 @@ for (const topic of topics) {
   if (!existsSync(target) || process.argv.includes('--refresh-templates')) writeFileSync(target, topic.template);
 }
 writeFileSync('docs/data.js', 'window.ATLAS = ' + JSON.stringify({ categories, topics, noteSections }, null, 2) + ';\n');
+
+const manifest = JSON.parse(readFileSync('docs/manifest.webmanifest', 'utf8'));
+const shellFiles = [
+  'index.html', 'styles.css', 'app.js', 'data.js', 'marked.js', 'pwa.js', 'icon.svg', 'manifest.webmanifest',
+  ...manifest.icons.map(icon => icon.src),
+];
+const worker = readFileSync('pwa-worker.js', 'utf8');
+const hash = createHash('sha256').update(worker.replace(/\r\n/g, '\n'));
+for (const file of shellFiles) {
+  const content = readFileSync(join('docs', file));
+  hash.update(file);
+  hash.update(file.endsWith('.png') ? content : content.toString('utf8').replace(/\r\n/g, '\n'));
+}
+const cacheVersion = hash.digest('hex').slice(0, 16);
+writeFileSync('docs/sw.js', worker.replace(/\r\n/g, '\n')
+  .replace('__ATLAS_CACHE_VERSION__', cacheVersion)
+  .replace('__ATLAS_SHELL_FILES__', JSON.stringify(shellFiles)));
 console.log(JSON.stringify({ categories: categories.map(c => [c.name, topics.filter(t => t.category === c.id).length]), topics: topics.length, marked: topics.filter(t => t.marked).length, references: topics.reduce((sum, t) => sum + t.references.length, 0), problems: topics.reduce((sum, t) => sum + t.problems.length, 0) }));

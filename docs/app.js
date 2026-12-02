@@ -215,7 +215,9 @@ function buildMap() {
     '<p class="intro">查知识点、练经典题，写下自己的 Markdown 笔记。</p>' +
     '<div class="hero-totals"><div><strong>' + categories.length + '</strong><span>个分支</span></div><div><strong>' +
     topics.length + '</strong><span>个知识点</span></div><div><strong>' + markedCount + '</strong><span>个红标知识点</span></div></div></section>' +
-    '<div class="page-heading"><div><h2>知识地图</h2><p>选择一个分支，展开下属知识点。</p></div>' + viewTabs('map') + '</div>' +
+    '<div class="page-heading"><div><h2>知识地图</h2><p>选择一个分支，展开下属知识点。</p></div>' +
+    '<div class="home-actions">' + viewTabs('map') +
+    '<button class="button plain app-install" type="button" data-install-app>' + icon('download') + ' 安装应用</button></div></div>' +
     '<section class="map" aria-label="十二个知识分支"><canvas aria-hidden="true"></canvas><div class="map-side">' + west.map(mapCard).join('') +
     '</div><a class="map-core" href="#catalog">' + icon('network') + '<strong>算法知识</strong><small>查看全部</small></a>' +
     '<div class="map-side">' + east.map(mapCard).join('') + '</div></section>' +

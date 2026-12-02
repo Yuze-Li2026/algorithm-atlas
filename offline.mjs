@@ -11,8 +11,9 @@ const icon = 'data:image/svg+xml,' + encodeURIComponent(read('icon.svg').trim())
 
 const html = read('index.html')
   .replace('href="icon.svg"', () => 'href="' + icon + '"')
+  .replace(/\r?\n  <link rel="(?:manifest|apple-touch-icon)"[^>]+>/g, '')
   .replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' + read('styles.css') + '</style>')
-  .replace(/\n  <script defer src="(?:marked|data|app)\.js"><\/script>/g, '')
+  .replace(/\r?\n  <script defer src="(?:marked|data|app|pwa)\.js"><\/script>/g, '')
   .replace('</body>', () => '<!-- Marked license\n' + license + '\n-->\n' +
     ['marked.js', 'data.js', 'app.js'].map(scriptTag).join('\n') + '\n</body>');
 

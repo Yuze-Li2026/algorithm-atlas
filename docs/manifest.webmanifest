@@ -1,0 +1,16 @@
+{
+  "name": "算法知识图谱",
+  "short_name": "算法图谱",
+  "description": "浏览算法知识点、写 Markdown 笔记并练习经典题。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f6f7fc",
+  "background_color": "#f6f7fc",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

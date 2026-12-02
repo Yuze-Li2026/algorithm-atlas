@@ -9,13 +9,19 @@
 - 笔记和学习状态保存在当前浏览器。电脑与手机之间可通过「笔记备份」导出和导入。
 - [浏览 135 篇 Markdown 模板](notes)，可以用任意文本编辑器或 Markdown 编辑器填写。
 
+## 手机安装与离线使用
+
+- iPhone 或 iPad 用 Safari 打开网页版，点「分享」→「添加到主屏幕」。看到「作为网页 App 打开」时将其开启。
+- Android 用 Chrome 打开网页版，在菜单中选择「安装应用」或「添加到主屏幕」。首页「安装应用」也可打开浏览器的安装入口。
+- 首次联网打开并缓存后，图谱、搜索和 Markdown 笔记可离线使用。访问外部题库和参考资料需要联网。已有笔记可通过「笔记备份」按需迁移到手机应用。
+
 ## 本地运行
 
 双击 `docs/index.html` 即可使用。图谱和笔记可离线打开，外部资料和题目需要联网。
 
 编辑 `catalog.txt` 后，在仓库根目录运行 `node build.mjs`。脚本更新网站数据，并生成本地缺少的模板。运行 `node offline.mjs` 可生成单文件离线版 `out/算法知识图谱.html`。
 
-GitHub Pages 从 `main` 分支的 `docs/` 发布。项目使用静态 HTML、CSS 和 JavaScript。
+GitHub Pages 从 `main` 分支的 `docs/` 发布。修改网站文件后，运行 `node build.mjs` 生成带新缓存版本的 `docs/sw.js`，并将它和网站文件一起提交。
 
 ## 许可证
 
