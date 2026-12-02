@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="DivCon" Language="1033" Version="$(var.DivConVersion)"
+    Manufacturer="DivCon" UpgradeCode="{28023C95-DBE6-4E1B-A3E7-0868059812B7}">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64"/>
+    <MediaTemplate EmbedCab="yes"/>
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer version of DivCon is already installed."/>
+    <Icon Id="DivConIcon" SourceFile="$(var.Bundle)\DivCon.exe"/>
+    <Property Id="ARPPRODUCTICON" Value="DivConIcon"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="LocalPrograms" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="DivCon">
+            <Component Id="ProgramFiles" Guid="{1FE28D53-5286-4F31-BD00-5F8464DCB33A}" Win64="yes">
+              <File Id="DivConExecutable" Source="$(var.Bundle)\DivCon.exe"/>
+              <File Source="$(var.Bundle)\Microsoft.Web.WebView2.Core.dll"/>
+              <File Source="$(var.Bundle)\Microsoft.Web.WebView2.WinForms.dll"/>
+              <File Source="$(var.Bundle)\WebView2Loader.dll"/>
+              <File Source="$(var.Bundle)\LICENSE"/>
+              <File Source="$(var.Bundle)\WEBVIEW2-LICENSE.txt"/>
+              <RemoveFolder Id="RemoveAppDirectory" On="uninstall"/>
+              <RemoveFolder Id="RemoveEmptyProgramsDirectory" Directory="LocalPrograms" On="uninstall"/>
+              <RegistryValue Root="HKCU" Key="Software\DivCon\Installer" Name="Executable" Value="[#DivConExecutable]" Type="string" KeyPath="yes"/>
+            </Component>
+            <Directory Id="AssetsFolder" Name="assets">
+              <Component Id="WebAssets" Guid="{32500BC6-C514-4E8E-8427-42577F170FC8}" Win64="yes">
+                <File Source="$(var.Bundle)\assets\index.html"/>
+                <File Source="$(var.Bundle)\assets\styles.css"/>
+                <File Source="$(var.Bundle)\assets\app.js"/>
+                <File Source="$(var.Bundle)\assets\data.js"/>
+                <File Source="$(var.Bundle)\assets\tree.js"/>
+                <File Source="$(var.Bundle)\assets\pwa.js"/>
+                <File Source="$(var.Bundle)\assets\marked.js"/>
+                <File Source="$(var.Bundle)\assets\marked-LICENSE.md"/>
+                <File Source="$(var.Bundle)\assets\learning-tree.png"/>
+                <File Source="$(var.Bundle)\assets\icon.svg"/>
+                <File Source="$(var.Bundle)\assets\icon-192.png"/>
+                <File Source="$(var.Bundle)\assets\icon-512.png"/>
+                <File Source="$(var.Bundle)\assets\icon-maskable-512.png"/>
+                <File Source="$(var.Bundle)\assets\manifest.webmanifest"/>
+                <RemoveFolder Id="RemoveAssetsDirectory" On="uninstall"/>
+                <RegistryValue Root="HKCU" Key="Software\DivCon\Installer" Name="Assets" Value="1" Type="integer" KeyPath="yes"/>
+              </Component>
+            </Directory>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="DivConMenu" Name="DivCon">
+          <Component Id="MenuEntry" Guid="{B33D2916-0815-4F38-98BE-C1DAABB2A597}" Win64="yes">
+            <Shortcut Id="MenuDivCon" Name="DivCon" Target="[INSTALLFOLDER]DivCon.exe" WorkingDirectory="INSTALLFOLDER" Icon="DivConIcon"/>
+            <RemoveFolder Id="RemoveDivConMenu" On="uninstall"/>
+            <RegistryValue Root="HKCU" Key="Software\DivCon\Installer" Name="Menu" Value="1" Type="integer" KeyPath="yes"/>
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="DesktopFolder">
+        <Component Id="DesktopEntry" Guid="{6836472D-F115-4A23-935C-DD1F32C0693C}" Win64="yes">
+          <Shortcut Id="DesktopDivCon" Name="DivCon Desktop" Target="[INSTALLFOLDER]DivCon.exe" WorkingDirectory="INSTALLFOLDER" Icon="DivConIcon"/>
+          <RegistryValue Root="HKCU" Key="Software\DivCon\Installer" Name="Desktop" Value="1" Type="integer" KeyPath="yes"/>
+        </Component>
+      </Directory>
+    </Directory>
+    <Feature Id="Full" Title="DivCon" Level="1">
+      <ComponentRef Id="ProgramFiles"/>
+      <ComponentRef Id="WebAssets"/>
+      <ComponentRef Id="MenuEntry"/>
+      <ComponentRef Id="DesktopEntry"/>
+    </Feature>
+  </Product>
+</Wix>

@@ -77,6 +77,7 @@ const legacyNoteSections = ['我的笔记', '我的代码', '易错点与复盘'
 let noteMode = 'preview';
 let lastRoute = '';
 let toastTimer;
+let pendingFileExport;
 let resizeWatcher;
 let markdownImportTarget;
 let pendingBackup;
@@ -259,6 +260,20 @@ function showToast(message) {
 }
 
 function download(name, content, type) {
+  const android = window.DivConAndroid;
+  const windows = window.chrome?.webview;
+  if (android || windows) {
+    if (pendingFileExport) return Promise.resolve('busy');
+    return new Promise(resolve => {
+      pendingFileExport = resolve;
+      try {
+        if (android) android.saveFile(name, type, content);
+        else windows.postMessage({ action: 'save', name, content });
+      } catch {
+        completeFileExport('error');
+      }
+    });
+  }
   const url = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement('a');
   link.href = url;
@@ -267,7 +282,25 @@ function download(name, content, type) {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return Promise.resolve('download');
 }
+
+function completeFileExport(result) {
+  const settle = pendingFileExport;
+  pendingFileExport = undefined;
+  settle?.(result);
+}
+
+function exportMessage(result) {
+  return {
+    saved: '文件已保存。',
+    cancelled: '已取消保存。',
+    error: '无法保存文件，请重试。',
+    busy: '请先完成正在进行的保存。',
+  }[result];
+}
+
+window.addEventListener('divcon-save-result', event => completeFileExport(event.detail));
 
 function readRoute() {
   const [type, id] = window.location.hash.slice(1).split('/');
@@ -713,7 +746,10 @@ function wireTopic(topic) {
     field.focus({ preventScroll: true });
   });
   byId('preview-note').addEventListener('click', () => { noteMode = 'preview'; showNoteMode(topic); });
-  byId('download-md').addEventListener('click', () => download(topic.file.split('/').pop(), noteText(topic), 'text/markdown;charset=utf-8'));
+  byId('download-md').addEventListener('click', async () => {
+    const result = await download(topic.file.split('/').pop(), noteText(topic), 'text/markdown;charset=utf-8');
+    if (result !== 'download') showToast(exportMessage(result));
+  });
   byId('import-md').addEventListener('click', () => {
     markdownImportTarget = topic.id;
     byId('markdown-file').click();
@@ -935,9 +971,11 @@ backupDialog.addEventListener('close', () => {
   backupCopyPanel.hidden = true;
   backupText.closest('details').open = false;
 });
-byId('export-backup').addEventListener('click', () => {
-  download('DivCon-笔记备份.json', backupJSON(), 'application/json');
-  backupFeedback.textContent = '已生成 JSON 备份。请在下载中查找。';
+byId('export-backup').addEventListener('click', async () => {
+  const result = await download('DivCon-笔记备份.json', backupJSON(), 'application/json');
+  const message = result === 'download' ? '已生成 JSON 备份。请在下载中查找。' : exportMessage(result);
+  if (backupDialog.open) backupFeedback.textContent = message;
+  else showToast(message);
 });
 byId('copy-backup').addEventListener('click', async () => {
   const read = backupRead;

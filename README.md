@@ -2,6 +2,8 @@
 
 [打开网页版](https://yuze-li2026.github.io/algorithm-atlas/)
 
+[下载 Android APK 和 Windows 安装包](https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest)
+
 可交互的算法学习图谱，覆盖 12 个分支和 135 个知识点。每个知识点有一篇 Markdown 笔记模板、专题参考资料及 1–3 道经典练习。
 
 - 按知识点、算法简称或题号搜索，可筛选红标与学习状态。
@@ -12,6 +14,13 @@
 - 导入支持旧版图谱的 JSON，写入前会显示记录数量和冲突。默认保留有冲突的本机记录，确认勾选后可覆盖。
 - 浏览器暂时无法写入时，未保存的草稿仍可在当前标签页编辑。关闭或刷新前，可下载该篇 `.md` 或导出整份备份。
 - [浏览 135 篇 Markdown 模板](notes)，可以用任意文本编辑器或 Markdown 编辑器填写。
+
+## 安装客户端
+
+- **Android** 使用签名 APK，支持 Android 8.0 及以上和兼容的 Android System WebView。
+- **Windows** 使用 x64 MSI，按当前用户安装。应用在独立窗口打开，使用系统的 Microsoft Edge WebView2 Runtime。
+- 客户端自带图谱、学习树、搜索和笔记所用的资源，首次启动即可离线使用。网页版和客户端各自保存数据，可通过「笔记备份」导出和导入同一格式的 JSON。
+- [客户端构建说明](native/README.md)
 
 ## 手机安装与离线使用
 

@@ -1,6 +1,8 @@
 'use strict';
 
-if (location.protocol === 'https:' || location.protocol === 'http:') {
+const isNativeApp = Boolean(window.DivConAndroid || window.chrome?.webview);
+
+if (!isNativeApp && (location.protocol === 'https:' || location.protocol === 'http:')) {
   const dialog = document.getElementById('install-dialog');
   const displayMode = window.matchMedia('(display-mode: standalone)');
   let installPrompt;
@@ -37,7 +39,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
   });
 }
 
-if (window.isSecureContext && location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+if (!isNativeApp && window.isSecureContext && location.protocol !== 'file:' && 'serviceWorker' in navigator) {
   const serviceWorker = navigator.serviceWorker;
   const offlineStatus = document.getElementById('offline-status');
   const updateNotice = document.getElementById('app-update');
