@@ -15,7 +15,13 @@ const searchIndex = topics.map(topic => ({
 const markedCount = topics.filter(topic => topic.marked).length;
 const storageSuffix = '-atlas:v1';
 const storageKey = 'algorithm' + storageSuffix;
+// Earlier app tabs rewrite the original key with only notes and states.
+const reviewStorageKey = storageKey + ':reviews';
 const stateNames = { todo: '未开始', learning: '学习中', done: '已掌握' };
+const reviewIntervals = [1, 3, 7, 14, 30];
+const dayInMilliseconds = 24 * 60 * 60 * 1000;
+const reviewDateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric' });
+const backupFields = ['notes', 'state', 'reviews'];
 const palette = {
   code: ['#6545bd', '#f1ebff'], basic: ['#3159af', '#ebf1ff'], sorting: ['#08716c', '#e7f7f2'],
   search: ['#9f5225', '#fff0e5'], dp: ['#7645b0', '#f6ebff'], ds: ['#1d699d', '#e9f5ff'],
@@ -39,6 +45,7 @@ const iconPaths = {
   list: '<path d="M8 5h12M8 12h12M8 19h12M3 5h.01M3 12h.01M3 19h.01"/>',
   file: '<path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6"/>',
   archive: '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8m-9 5h4"/>',
+  review: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   book: '<path d="M4 4h6a2 2 0 0 1 2 2v14a4 4 0 0 0-3-2H4V4Zm16 0h-6a2 2 0 0 0-2 2v14a4 4 0 0 1 3-2h5V4Z"/>',
   target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
   link: '<path d="m10 14 4-4m-5 6-2 2a3 3 0 1 1-4-4l4-4a3 3 0 0 1 4 0m2 4a3 3 0 0 0 4 0l4-4a3 3 0 1 0-4-4l-2 2"/>',
@@ -70,9 +77,12 @@ let lastRoute = '';
 let toastTimer;
 let resizeWatcher;
 let markdownImportTarget;
+let pendingBackup;
+let backupRead = 0;
+let activeReviewId;
 
 function newStudy() {
-  return { notes: Object.create(null), state: Object.create(null) };
+  return { notes: Object.create(null), state: Object.create(null), reviews: Object.create(null) };
 }
 
 function reorderLegacyNote(note) {
@@ -100,22 +110,44 @@ function reorderLegacyNote(note) {
   }).join('');
 }
 
-function validateStudy(value) {
-  if (!value || Array.isArray(value) || typeof value.notes !== 'object' || !value.notes || Array.isArray(value.notes)
-      || typeof value.state !== 'object' || !value.state || Array.isArray(value.state)) {
+function isRecord(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function validateStudy(value, strict = false) {
+  if (!isRecord(value) || !isRecord(value.notes) || !isRecord(value.state) ||
+      (strict && own(value, 'reviews') && !isRecord(value.reviews))) {
     throw new Error('备份文件格式不匹配');
   }
   const result = newStudy();
   for (const [id, note] of Object.entries(value.notes)) {
-    if (topicById.has(id) && typeof note === 'string') result.notes[id] = reorderLegacyNote(note);
+    if (!topicById.has(id)) continue;
+    if (typeof note === 'string') result.notes[id] = reorderLegacyNote(note);
+    else if (strict) throw new Error('笔记内容格式不匹配');
   }
   for (const [id, status] of Object.entries(value.state)) {
-    if (topicById.has(id) && own(stateNames, status) && status !== 'todo') result.state[id] = status;
+    if (!topicById.has(id)) continue;
+    if (typeof status === 'string' && own(stateNames, status)) {
+      if (status !== 'todo') result.state[id] = status;
+    } else if (strict) throw new Error('学习状态格式不匹配');
+  }
+  result.reviews = validateReviews(value.reviews, strict);
+  return result;
+}
+
+function validateReviews(value, strict = false) {
+  const result = Object.create(null);
+  for (const [id, record] of Object.entries(isRecord(value) ? value : {})) {
+    if (!topicById.has(id)) continue;
+    if (isRecord(record) && Number.isInteger(record.step) && record.step >= 0 && record.step < reviewIntervals.length &&
+        Number.isSafeInteger(record.due) && record.due > 0 && record.due <= 8.64e15) {
+      result[id] = { step: record.step, due: record.due };
+    } else if (strict) throw new Error('复习计划格式不匹配');
   }
   return result;
 }
 
-function loadStudy() {
+function loadNotesAndState() {
   try {
     const stored = localStorage.getItem(storageKey);
     if (stored !== null) return validateStudy(JSON.parse(stored));
@@ -134,15 +166,49 @@ function loadStudy() {
   }
 }
 
+function loadStudy() {
+  const result = loadNotesAndState();
+  try {
+    const stored = localStorage.getItem(reviewStorageKey);
+    if (stored !== null) result.reviews = validateReviews(JSON.parse(stored));
+  } catch {
+    // A blocked or damaged review store must not hide the notes.
+  }
+  return result;
+}
+
 let study = loadStudy();
 
-function saveStudy() {
+function saveStudy(value = study) {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(study));
+    localStorage.setItem(storageKey, JSON.stringify({ notes: value.notes, state: value.state }));
     return true;
   } catch {
     return false;
   }
+}
+
+function saveReviews() {
+  try {
+    localStorage.setItem(reviewStorageKey, JSON.stringify(study.reviews));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function saveImportedStudy(value, changed) {
+  if (!changed.has('reviews')) return saveStudy(value);
+  try {
+    const previous = localStorage.getItem(reviewStorageKey);
+    localStorage.setItem(reviewStorageKey, JSON.stringify(value.reviews));
+    if (changed.size === 1 || saveStudy(value)) return true;
+    if (previous === null) localStorage.removeItem(reviewStorageKey);
+    else localStorage.setItem(reviewStorageKey, previous);
+  } catch {
+    return false;
+  }
+  return false;
 }
 
 function showToast(message) {
@@ -169,11 +235,15 @@ function readRoute() {
   if (type === 'category' && categoryById.has(id)) return { type, id };
   if (type === 'topic' && topicById.has(id)) return { type, id };
   if (type === 'catalog') return { type };
+  if (type === 'review') return { type };
   return { type: 'map' };
 }
 
 function buildNavigation(route) {
   const selectedCategory = route.type === 'topic' ? topicById.get(route.id).category : route.id;
+  const reviewLink = byId('review-button');
+  if (route.type === 'review' && !searchText) reviewLink.setAttribute('aria-current', 'page');
+  else reviewLink.removeAttribute('aria-current');
   navigation.innerHTML =
     '<a class="nav-item" href="#"' + (route.type === 'map' && !searchText ? ' aria-current="page"' : '') + '>' + icon('home') + '图谱总览</a>' +
     '<a class="nav-item" href="#catalog"' + (route.type === 'catalog' && !searchText ? ' aria-current="page"' : '') + '>' + icon('list') + '全部知识点</a>' +
@@ -211,8 +281,8 @@ function buildMap() {
   const west = ['games', 'math', 'combi', 'geometry', 'strings', 'graph'];
   const east = ['code', 'basic', 'sorting', 'search', 'dp', 'ds'];
   return '<section class="hero"><canvas aria-hidden="true"></canvas>' +
-    '<p class="eyebrow">算法学习</p><h1>算法知识图谱</h1>' +
-    '<p class="intro">查知识点、练经典题，写下自己的 Markdown 笔记。</p>' +
+    '<h1>DivCon</h1>' +
+    '<p class="intro">查算法、练经典题，用 Markdown 记录，再按计划复习。</p>' +
     '<div class="hero-totals"><div><strong>' + categories.length + '</strong><span>个分支</span></div><div><strong>' +
     topics.length + '</strong><span>个知识点</span></div><div><strong>' + markedCount + '</strong><span>个红标知识点</span></div></div></section>' +
     '<div class="page-heading"><div><h2>知识地图</h2><p>选择一个分支，展开下属知识点。</p></div>' +
@@ -414,6 +484,51 @@ function noteText(topic) {
   return study.notes[topic.id] ?? topic.template;
 }
 
+function reviewQueues() {
+  const now = Date.now();
+  const eligible = topics.filter(topic => study.notes[topic.id]?.trim() || study.state[topic.id] || study.reviews[topic.id]);
+  const scheduled = eligible.filter(topic => study.reviews[topic.id]).sort((a, b) => study.reviews[a.id].due - study.reviews[b.id].due);
+  return {
+    due: [...scheduled.filter(topic => study.reviews[topic.id].due <= now), ...eligible.filter(topic => !study.reviews[topic.id])],
+    later: scheduled.filter(topic => study.reviews[topic.id].due > now),
+  };
+}
+
+function buildReview() {
+  const { due, later } = reviewQueues();
+  const topic = due.find(item => item.id === activeReviewId) || due[0];
+  const card = topic ? buildReviewCard(topic) : '<div class="section-card review-empty"><span class="review-symbol">' + icon('review') +
+    '</span><h2>' + (later.length ? '已完成当前复习' : '还没有复习内容') + '</h2><p>' +
+    (later.length ? '下次复习 ' + reviewDateFormat.format(study.reviews[later[0].id].due) : '写过笔记或标记为学习中、已掌握的知识点会自动加入。') +
+    '</p><a class="button plain" href="#catalog">浏览知识目录</a></div>';
+  const more = due.length > 1 ? '<details class="review-list section-card"><summary>' + icon('chevron') + '其他待复习</summary><ul>' +
+    due.filter(item => item !== topic).map(item => '<li><button type="button" data-review-select="' + item.id + '">' +
+      encode(item.name) + icon('chevron') + '</button></li>').join('') + '</ul></details>' : '';
+  const laterList = later.length ? '<details class="review-list section-card"><summary>' + icon('chevron') + '已排期</summary><ul>' +
+    later.map(item => '<li><a href="' + routeFor('topic', item.id) + '"><span>' + encode(item.name) + '</span><span>' +
+      reviewDateFormat.format(study.reviews[item.id].due) + '</span></a></li>').join('') + '</ul></details>' : '';
+  return '<section class="review-view" aria-labelledby="review-title"><header class="review-header"><div><h1 id="review-title" tabindex="-1">复习</h1>' +
+    '<p>先回想思路，再翻开笔记对照。</p></div><div class="review-totals"><span><strong>' + due.length +
+    '</strong> 待复习</span><span><strong>' + later.length + '</strong> 已排期</span></div></header>' + card + more + laterList + '</section>';
+}
+
+function buildReviewCard(topic) {
+  const category = categoryById.get(topic.category);
+  const expectedStep = nextReviewStep(study.reviews[topic.id]);
+  return '<article class="review-card section-card"><p class="review-category">' + icon(category.icon) + ' ' + category.name + '</p>' +
+    '<h2 id="review-topic" tabindex="-1">' + encode(topic.name) + '</h2><details class="review-note"><summary>' + icon('chevron') +
+    '查看我的笔记</summary><div id="review-note-content" class="note-preview"></div></details>' +
+    '<div class="review-actions"><button class="button plain" type="button" data-review-grade="again" data-topic="' + topic.id + '">再看一次 <small>1 天后</small></button>' +
+    '<button class="button primary" type="button" data-review-grade="remembered" data-topic="' + topic.id +
+    '">记住了 <small>' + reviewIntervals[expectedStep] + ' 天后</small></button></div>' +
+    '<a class="review-topic-link" href="' + routeFor('topic', topic.id) + '">查看完整知识点 ' + icon('chevron') +
+    '</a></article>';
+}
+
+function nextReviewStep(previous) {
+  return Math.min((previous?.step ?? 0) + 1, reviewIntervals.length - 1);
+}
+
 function resourceCard(title, iconName, list, isProblem) {
   return '<section class="resource-card"><div class="resource-heading"><h2>' + icon(iconName) + encode(title) +
     '</h2>' + (isProblem ? '<span class="resource-label">' + list.length + ' 道</span>' : '') + '</div><ul class="resource-list">' +
@@ -457,6 +572,24 @@ function safeMarkdown(value) {
   return window.marked.parse(value, { renderer });
 }
 
+function renderNotePreview(preview, topic, value) {
+  preview.innerHTML = safeMarkdown(value);
+  const title = preview.firstElementChild;
+  if (title?.matches('h1') && title.textContent === topic.name) title.hidden = true;
+}
+
+function wireReview() {
+  const panel = byId('review-note-content');
+  if (!panel) return;
+  const topic = topicById.get(main.querySelector('[data-review-grade]').dataset.topic);
+  panel.parentElement.addEventListener('toggle', () => {
+    if (!panel.parentElement.open || panel.hasChildNodes()) return;
+    const note = study.notes[topic.id];
+    if (note?.trim()) renderNotePreview(panel, topic, note);
+    else panel.textContent = '这个知识点还没有个人笔记。';
+  });
+}
+
 function showTopicResources(topic, preview) {
   const resources = byId('topic-resources');
   const shown = new Set(preview.hidden ? [] : Array.from(preview.querySelectorAll('a[href]'), link => link.href));
@@ -475,11 +608,7 @@ function showNoteMode(topic) {
   byId('note-field').hidden = isPreview;
   const preview = byId('note-preview');
   preview.hidden = !isPreview;
-  if (isPreview) {
-    preview.innerHTML = safeMarkdown(noteText(topic));
-    const title = preview.firstElementChild;
-    if (title?.matches('h1') && title.textContent === topic.name) title.hidden = true;
-  }
+  if (isPreview) renderNotePreview(preview, topic, noteText(topic));
   showTopicResources(topic, preview);
 }
 
@@ -543,13 +672,16 @@ function render(options = {}) {
     main.innerHTML = buildCategory(route.id);
   } else if (route.type === 'catalog') {
     main.innerHTML = buildCatalog();
+  } else if (route.type === 'review') {
+    main.innerHTML = buildReview();
+    wireReview();
   } else {
     main.innerHTML = buildMap();
     activateMap();
   }
   const title = searchText ? '搜索' : route.type === 'topic' ? topicById.get(route.id).name :
-    route.type === 'category' ? categoryById.get(route.id).name : '';
-  document.title = title ? title + ' · 算法知识图谱' : '算法知识图谱';
+    route.type === 'category' ? categoryById.get(route.id).name : route.type === 'review' ? '复习' : '';
+  document.title = title ? title + ' · DivCon' : 'DivCon';
   if (options.top) window.scrollTo(0, 0);
   if (options.focus) main.focus({ preventScroll: true });
   if (options.control) byId(options.control)?.focus();
@@ -579,7 +711,7 @@ search.form.addEventListener('submit', event => {
   if (first) first.click();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !backupDialog.open &&
+  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !backupDialog.open && !byId('install-dialog').open &&
       !event.target.closest('input, textarea, select, [contenteditable]')) {
     event.preventDefault();
     search.focus();
@@ -620,37 +752,159 @@ main.addEventListener('change', event => {
   }
   render({ control: event.target.id });
 });
+main.addEventListener('click', event => {
+  const choose = event.target.closest('[data-review-select]');
+  if (choose) {
+    activeReviewId = choose.dataset.reviewSelect;
+    render({ top: true, control: 'review-topic' });
+    return;
+  }
+  const grade = event.target.closest('[data-review-grade]');
+  if (!grade) return;
+  const id = grade.dataset.topic;
+  const previous = study.reviews[id];
+  const step = grade.dataset.reviewGrade === 'again' ? 0 : nextReviewStep(previous);
+  const days = reviewIntervals[step];
+  study.reviews[id] = { step, due: Date.now() + days * dayInMilliseconds };
+  const saved = saveReviews();
+  activeReviewId = undefined;
+  render({ top: true, control: reviewQueues().due.length ? 'review-topic' : 'review-title' });
+  showToast(saved ? '复习已记录，下次在 ' + days + ' 天后。' : '无法保存复习记录，请导出备份。');
+});
 
-byId('backup-button').addEventListener('click', () => {
-  byId('backup-feedback').textContent = '';
-  backupDialog.showModal();
+const backupFeedback = byId('backup-feedback');
+const backupText = byId('backup-text');
+const backupPreview = byId('backup-preview');
+const backupOverwrite = byId('backup-overwrite');
+
+function backupJSON() {
+  return JSON.stringify({ version: 1, ...study }, null, 2);
+}
+
+function resetBackupPreview() {
+  backupRead += 1;
+  pendingBackup = undefined;
+  backupPreview.hidden = true;
+  backupOverwrite.checked = false;
+  backupFeedback.textContent = '';
+}
+
+function hasBackupConflict(field, id, incoming) {
+  if (!own(study[field], id)) return false;
+  const local = study[field][id];
+  return field === 'reviews' ? local.due !== incoming.due || local.step !== incoming.step : local !== incoming;
+}
+
+function countBackupConflicts(incoming) {
+  return backupFields.reduce((count, field) => count +
+    Object.entries(incoming[field]).filter(([id, value]) => hasBackupConflict(field, id, value)).length, 0);
+}
+
+function showBackupPreview() {
+  const conflicts = countBackupConflicts(pendingBackup);
+  const counts = backupFields.map(field => Object.keys(pendingBackup[field]).length);
+  byId('backup-summary').textContent = counts[0] + ' 篇笔记、' + counts[1] + ' 项学习状态、' + counts[2] + ' 项复习计划。' +
+    (conflicts ? '其中 ' + conflicts + ' 项与本机记录冲突，默认保留本机记录。' : '');
+  byId('backup-conflict').hidden = !conflicts;
+  backupOverwrite.checked = false;
+  backupPreview.hidden = false;
+}
+
+function stageBackup(raw) {
+  try {
+    const value = JSON.parse(raw.replace(/^\uFEFF/, ''));
+    if (value?.version !== 1) throw new Error('备份版本不匹配');
+    const incoming = validateStudy(value, true);
+    if (!backupFields.some(field => Object.keys(incoming[field]).length)) {
+      backupFeedback.textContent = '这份备份没有可导入的记录。';
+      return;
+    }
+    pendingBackup = incoming;
+    backupText.closest('details').open = false;
+    showBackupPreview();
+    byId('backup-preview-title').focus();
+  } catch {
+    backupFeedback.textContent = '无法读取备份。请使用 DivCon 或旧版图谱导出的完整 JSON。';
+  }
+}
+
+byId('backup-button').addEventListener('click', () => backupDialog.showModal());
+backupDialog.addEventListener('close', () => {
+  resetBackupPreview();
+  backupText.value = '';
+  backupText.closest('details').open = false;
 });
 byId('export-backup').addEventListener('click', () => {
-  download('算法知识图谱-笔记备份.json', JSON.stringify({ version: 1, ...study }, null, 2), 'application/json');
-  byId('backup-feedback').textContent = '已导出笔记和学习状态。';
+  download('DivCon-笔记备份.json', backupJSON(), 'application/json');
+  backupFeedback.textContent = '已生成 JSON 备份。请在下载中查找。';
+});
+byId('copy-backup').addEventListener('click', async () => {
+  resetBackupPreview();
+  const read = backupRead;
+  const content = backupJSON();
+  backupText.value = content;
+  try {
+    await navigator.clipboard.writeText(content);
+    if (backupDialog.open && read === backupRead) backupFeedback.textContent = '备份文本已复制。';
+  } catch {
+    if (!backupDialog.open || read !== backupRead) return;
+    backupText.focus();
+    backupText.select();
+    backupFeedback.textContent = '请使用系统的复制功能复制已选中的文本。';
+  }
+});
+byId('preview-backup-text').addEventListener('click', () => {
+  resetBackupPreview();
+  stageBackup(backupText.value);
 });
 byId('import-backup').addEventListener('click', () => byId('backup-file').click());
 byId('backup-file').addEventListener('change', async event => {
   const file = event.target.files[0];
   event.target.value = '';
   if (!file) return;
-  const feedback = byId('backup-feedback');
+  resetBackupPreview();
+  const read = backupRead;
   try {
-    const value = JSON.parse(await file.text());
-    if (value.version !== 1) throw new Error('版本不匹配');
-    const incoming = validateStudy(value);
-    const hasChanges = Object.entries(incoming.notes).some(([id, note]) => own(study.notes, id) && study.notes[id] !== note) ||
-      Object.entries(incoming.state).some(([id, state]) => own(study.state, id) && study.state[id] !== state);
-    if (hasChanges && !confirm('备份里有同一知识点的不同笔记或学习状态。用备份内容覆盖相同知识点？')) return;
-    Object.assign(study.notes, incoming.notes);
-    Object.assign(study.state, incoming.state);
-    const saved = saveStudy();
-    feedback.textContent = saved ? '已导入 ' + Object.keys(incoming.notes).length + ' 篇笔记和 ' +
-      Object.keys(incoming.state).length + ' 项学习状态。' : '已加载备份，当前浏览器无法保存。';
-    render();
+    const raw = await file.text();
+    if (backupDialog.open && read === backupRead) stageBackup(raw);
   } catch {
-    feedback.textContent = '无法读取备份。请选择图谱导出的 JSON 文件。';
+    if (backupDialog.open && read === backupRead) backupFeedback.textContent = '无法打开文件，可以试试粘贴备份文本。';
   }
+});
+byId('cancel-backup').addEventListener('click', () => {
+  resetBackupPreview();
+  byId('import-backup').focus();
+});
+byId('apply-backup').addEventListener('click', () => {
+  if (!pendingBackup) return;
+  const merged = newStudy();
+  const changed = new Set();
+  let retained = 0;
+  let added = 0;
+  for (const field of backupFields) {
+    Object.assign(merged[field], study[field]);
+    for (const [id, value] of Object.entries(pendingBackup[field])) {
+      const conflict = hasBackupConflict(field, id, value);
+      if (conflict && !backupOverwrite.checked) retained += 1;
+      else {
+        if (conflict || !own(study[field], id)) {
+          changed.add(field);
+          added += 1;
+        }
+        merged[field][id] = value;
+      }
+    }
+  }
+  if (added && !saveImportedStudy(merged, changed)) {
+    backupFeedback.textContent = '本机无法保存这份备份。请保留备份原文件。';
+    return;
+  }
+  study = merged;
+  resetBackupPreview();
+  render();
+  byId('import-backup').focus();
+  backupFeedback.textContent = (added ? '已导入 ' + added + ' 项记录。' : '没有需要更新的记录。') +
+    (retained ? '保留了 ' + retained + ' 项有冲突的本机记录。' : '');
 });
 byId('markdown-file').addEventListener('change', async event => {
   const file = event.target.files[0];
@@ -671,11 +925,12 @@ byId('markdown-file').addEventListener('change', async event => {
   }
 });
 window.addEventListener('storage', event => {
-  if (event.key !== storageKey) return;
+  if (event.key !== storageKey && event.key !== reviewStorageKey) return;
   const field = byId('note-field');
   const activeTopic = field && document.activeElement === field ? topicById.get(readRoute().id) : null;
   const previousText = activeTopic ? noteText(activeTopic) : null;
   study = loadStudy();
+  if (pendingBackup) showBackupPreview();
   if (activeTopic && noteText(activeTopic) === previousText) {
     byId('topic-state').value = currentStatus(activeTopic);
     updateProgress();

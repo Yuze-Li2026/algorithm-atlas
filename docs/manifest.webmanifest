@@ -1,7 +1,7 @@
 {
-  "name": "算法知识图谱",
-  "short_name": "算法图谱",
-  "description": "浏览算法知识点、写 Markdown 笔记并练习经典题。",
+  "name": "DivCon",
+  "short_name": "DivCon",
+  "description": "浏览算法知识点、记录 Markdown 笔记、练习经典题并按计划复习。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",

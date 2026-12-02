@@ -18,4 +18,4 @@ const html = read('index.html')
     ['marked.js', 'data.js', 'app.js'].map(scriptTag).join('\n') + '\n</body>');
 
 mkdirSync(output, { recursive: true });
-writeFileSync(resolve(output, '算法知识图谱.html'), html);
+writeFileSync(resolve(output, 'DivCon.html'), html);

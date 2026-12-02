@@ -1,33 +1,18 @@
 'use strict';
 
-if (window.isSecureContext && location.protocol !== 'file:' && 'serviceWorker' in navigator) {
-  const serviceWorker = navigator.serviceWorker;
+if (location.protocol === 'https:' || location.protocol === 'http:') {
   const dialog = document.getElementById('install-dialog');
-  const offlineStatus = document.getElementById('offline-status');
-  const updateNotice = document.getElementById('app-update');
-  const updateButton = document.getElementById('apply-app-update');
   const displayMode = window.matchMedia('(display-mode: standalone)');
   let installPrompt;
-  let registration;
-  let reloadOnUpdate = false;
 
   function showInstallControl() {
     const standalone = displayMode.matches || navigator.standalone === true;
     document.documentElement.classList.toggle('atlas-installable', !standalone);
   }
 
-  function showAppStatus() {
-    const online = navigator.onLine;
-    offlineStatus.hidden = online || !serviceWorker.controller;
-    updateNotice.hidden = !online || !registration?.waiting || !serviceWorker.controller;
-    updateButton.disabled = reloadOnUpdate;
-  }
-
   showInstallControl();
-  showAppStatus();
-  displayMode.addEventListener('change', showInstallControl);
-  window.addEventListener('online', showAppStatus);
-  window.addEventListener('offline', showAppStatus);
+  if (displayMode.addEventListener) displayMode.addEventListener('change', showInstallControl);
+  else displayMode.addListener(showInstallControl);
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     installPrompt = event;
@@ -50,7 +35,26 @@ if (window.isSecureContext && location.protocol !== 'file:' && 'serviceWorker' i
     }
     if (!dialog.open) dialog.showModal();
   });
+}
 
+if (window.isSecureContext && location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+  const serviceWorker = navigator.serviceWorker;
+  const offlineStatus = document.getElementById('offline-status');
+  const updateNotice = document.getElementById('app-update');
+  const updateButton = document.getElementById('apply-app-update');
+  let registration;
+  let reloadOnUpdate = false;
+
+  function showAppStatus() {
+    const online = navigator.onLine;
+    offlineStatus.hidden = online || !serviceWorker.controller;
+    updateNotice.hidden = !online || !registration?.waiting || !serviceWorker.controller;
+    updateButton.disabled = reloadOnUpdate;
+  }
+
+  showAppStatus();
+  window.addEventListener('online', showAppStatus);
+  window.addEventListener('offline', showAppStatus);
   updateButton.addEventListener('click', () => {
     const waiting = registration?.waiting;
     if (!waiting) {
@@ -75,5 +79,5 @@ if (window.isSecureContext && location.protocol !== 'file:' && 'serviceWorker' i
     observeWorker(registration.installing);
     registration.addEventListener('updatefound', () => observeWorker(registration.installing));
     showAppStatus();
-  }).catch(error => console.warn('Atlas offline setup failed:', error));
+  }).catch(error => console.warn('DivCon offline setup failed:', error));
 }

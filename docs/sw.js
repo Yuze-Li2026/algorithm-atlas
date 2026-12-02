@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'algorithm-atlas:' + scope.href + ':';
-const cacheName = cachePrefix + 'c6e279d1f00638b2';
+const cacheName = cachePrefix + 'eaca374501664d77';
 const shell = ["index.html","styles.css","app.js","data.js","marked.js","pwa.js","icon.svg","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png"].map(file => new URL(file, scope).href);
 const assets = new Set(shell);
 const indexUrl = new URL('index.html', scope).href;
