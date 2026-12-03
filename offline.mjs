@@ -12,7 +12,6 @@ const tree = 'data:image/png;base64,' + readFileSync('docs/learning-tree.png').t
 
 const html = read('index.html')
   .replace('href="icon.svg"', () => 'href="' + icon + '"')
-  .replace(/\r?\n  <link rel="(?:manifest|apple-touch-icon)"[^>]+>/g, '')
   .replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' +
     read('styles.css').replace('url("learning-tree.png")', 'url("' + tree + '")') + '</style>')
   .replace(/\r?\n  <script defer src="(?:marked|data|tree|app|pwa)\.js"><\/script>/g, '')

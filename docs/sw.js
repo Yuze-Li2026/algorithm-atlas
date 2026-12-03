@@ -2,8 +2,8 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'algorithm-atlas:' + scope.href + ':';
-const cacheName = cachePrefix + 'e307ec8f8313eb73';
-const shell = new Map(Object.entries({"index.html":"sha256-ev+0cH7zGq+ugkNH68jh4IYlNp3vOvNv43cCPDEzrTs=","styles.css":"sha256-vZTPG8sLN4kwSFuyf55mfSumMSWf1evwZkvGnWLOR3k=","app.js":"sha256-Amy/uGYTN/P6pM64ByDaTjCVr7C3MqhPctNAYU1VjkY=","data.js":"sha256-PHkDFkXjf8MXmfe5WYkabHTqQRxdGuhi/IkXbJuyaeo=","tree.js":"sha256-2wDfgBM2yy+P27lujObjotNyl/r+ERndIScwPulXgyM=","learning-tree.png":"sha256-B5HUd+M+ZI8vKjBNsb0AdtV8gVnPeJECPwIV9UlozA0=","marked.js":"sha256-DberyCa1rHb27RGVGuNAdLpQQ4zm6o1SiJIDd55cu60=","pwa.js":"sha256-JzzqztVBtlHha2c2SFL9YxaOdY9KfPGWUYRMsfIoE8k=","icon.svg":"sha256-+YcUzg+SaG9pJM1aWuUskwurWFwHF6HEEJHHDZOlEyA=","manifest.webmanifest":"sha256-ZKfNkc6t23U7VVGdKvj7dijVNItXD5tE0L5C6U0hDiE=","icon-192.png":"sha256-GmfWQ7ve3MOkT0/cwP8kIvQ2TYZSnwLhweQ6BBAL0hQ=","icon-512.png":"sha256-h5419nP7KJoFEY1Bx2ne1YWOITy100QA+jU4l02/aQY=","icon-maskable-512.png":"sha256-vIFeIVPyAykwgfMjP6zJcFVpQlS5MPV3cMPYmRK59BY="})
+const cacheName = cachePrefix + '735fc7dd9afe22fd';
+const shell = new Map(Object.entries({"index.html":"sha256-cuPwtAze5WqZeqFYby7uJ+OzMt0Uuvq7zidGeEd6FKw=","styles.css":"sha256-z69YVvRZA4liw+llJ7xcMf3BFSk4bW54d0rC1RFvnMc=","app.js":"sha256-6gH9rUACWwWYxRbBdG1b99hH0JIMfW5TQbhmgNjD0Vw=","data.js":"sha256-PHkDFkXjf8MXmfe5WYkabHTqQRxdGuhi/IkXbJuyaeo=","tree.js":"sha256-2wDfgBM2yy+P27lujObjotNyl/r+ERndIScwPulXgyM=","learning-tree.png":"sha256-B5HUd+M+ZI8vKjBNsb0AdtV8gVnPeJECPwIV9UlozA0=","marked.js":"sha256-DberyCa1rHb27RGVGuNAdLpQQ4zm6o1SiJIDd55cu60=","pwa.js":"sha256-VTGqbeozmnImDhZ3sXcr7s5s80NrrAw34kB+LvvxBnM=","icon.svg":"sha256-+YcUzg+SaG9pJM1aWuUskwurWFwHF6HEEJHHDZOlEyA="})
   .map(([file, integrity]) => [new URL(file, scope).href, integrity]));
 const indexUrl = new URL('index.html', scope).href;
 const shellRequest = url => new Request(url, { cache: 'reload', integrity: shell.get(url) });

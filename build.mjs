@@ -119,10 +119,8 @@ for (const { id } of topics) {
 }
 writeFileSync('docs/data.js', 'window.ATLAS = ' + JSON.stringify({ categories, topics, noteSections, tree }, null, 2) + ';\n');
 
-const manifest = JSON.parse(readFileSync('docs/manifest.webmanifest', 'utf8'));
 const shellFiles = [
-  'index.html', 'styles.css', 'app.js', 'data.js', 'tree.js', 'learning-tree.png', 'marked.js', 'pwa.js', 'icon.svg', 'manifest.webmanifest',
-  ...manifest.icons.map(icon => icon.src),
+  'index.html', 'styles.css', 'app.js', 'data.js', 'tree.js', 'learning-tree.png', 'marked.js', 'pwa.js', 'icon.svg',
 ];
 const worker = readFileSync('pwa-worker.js', 'utf8');
 const hash = createHash('sha256').update(worker.replace(/\r\n/g, '\n'));

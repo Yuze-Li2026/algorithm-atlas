@@ -7,8 +7,6 @@
   <meta name="description" content="DivCon 是面向算法学习的知识图谱，支持 Markdown 笔记、经典练习和间隔复习。">
   <title>DivCon</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-maskable-512.png">
   <link rel="stylesheet" href="styles.css">
   <script defer src="marked.js"></script>
   <script defer src="data.js"></script>
@@ -80,16 +78,20 @@
       </div>
     </section>
   </dialog>
-  <dialog id="install-dialog" class="backup-dialog" aria-labelledby="install-title">
+  <dialog id="download-dialog" class="backup-dialog" aria-labelledby="download-title">
     <div class="dialog-heading">
-      <h2 id="install-title">安装到手机</h2>
+      <h2 id="download-title">下载 DivCon 客户端</h2>
       <form method="dialog"><button class="icon-button" aria-label="关闭"><span data-icon="x"></span></button></form>
     </div>
-    <p><strong>iPhone / iPad</strong> · 用 Safari 打开，在「分享」中选「添加到主屏幕」。如果有「作为网页 App 打开」，请开启它。</p>
-    <p><strong>Android</strong> · 用 Chrome 打开，在菜单里选「安装应用」或「添加到主屏幕」。</p>
-    <p><strong>鸿蒙（HarmonyOS）</strong> · 在华为浏览器打开网页。HarmonyOS 5 及以上使用网页菜单中的「添加至桌面」，较早版本使用「添加至」→「桌面」。</p>
-    <p>浏览器支持离线缓存时，首次联网打开并完成缓存后，可离线浏览、写笔记和复习。打开手机上的 DivCon 后，在「笔记备份」导入电脑的备份。</p>
-    <p><a href="https://consumer.huawei.com/cn/support/content/zh-cn00448896/" target="_blank" rel="noopener noreferrer">华为浏览器桌面快捷方式说明</a></p>
+    <ul class="resource-list client-download-list">
+      <li><a class="resource-link" href="https://github.com/Yuze-Li2026/algorithm-atlas/releases/download/v1.0.0/DivCon-1.0.0-Windows-x64.msi">
+        <span><strong>Windows 桌面版</strong><span class="resource-source">x64 · MSI · 1.0.0</span></span><span data-icon="download" aria-hidden="true"></span>
+      </a></li>
+      <li><a class="resource-link" href="https://github.com/Yuze-Li2026/algorithm-atlas/releases/download/v1.0.0/DivCon-1.0.0-Android.apk">
+        <span><strong>Android 手机版</strong><span class="resource-source">已签名 APK · 1.0.0</span></span><span data-icon="download" aria-hidden="true"></span>
+      </a></li>
+    </ul>
+    <p><a href="https://github.com/Yuze-Li2026/algorithm-atlas/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">版本说明和 SHA-256 校验</a></p>
   </dialog>
   <input type="file" id="backup-file" accept=".json,application/json" hidden>
   <input type="file" id="markdown-file" accept=".md,.markdown,text/markdown,text/plain" hidden>

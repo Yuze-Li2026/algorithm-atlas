@@ -1,45 +1,10 @@
 'use strict';
 
 const isNativeApp = Boolean(window.DivConAndroid || window.chrome?.webview);
+const isWeb = !isNativeApp && (location.protocol === 'https:' || location.protocol === 'http:');
+document.documentElement.classList.toggle('atlas-web', isWeb);
 
-if (!isNativeApp && (location.protocol === 'https:' || location.protocol === 'http:')) {
-  const dialog = document.getElementById('install-dialog');
-  const displayMode = window.matchMedia('(display-mode: standalone)');
-  let installPrompt;
-
-  function showInstallControl() {
-    const standalone = displayMode.matches || navigator.standalone === true;
-    document.documentElement.classList.toggle('atlas-installable', !standalone);
-  }
-
-  showInstallControl();
-  if (displayMode.addEventListener) displayMode.addEventListener('change', showInstallControl);
-  else displayMode.addListener(showInstallControl);
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault();
-    installPrompt = event;
-  });
-  window.addEventListener('appinstalled', () => {
-    installPrompt = null;
-    document.documentElement.classList.remove('atlas-installable');
-  });
-  document.addEventListener('click', async event => {
-    if (!event.target.closest('[data-install-app]')) return;
-    if (installPrompt) {
-      const prompt = installPrompt;
-      installPrompt = null;
-      try {
-        await prompt.prompt();
-        return;
-      } catch {
-        // The browser menu remains available after an expired prompt.
-      }
-    }
-    if (!dialog.open) dialog.showModal();
-  });
-}
-
-if (!isNativeApp && window.isSecureContext && location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+if (isWeb && window.isSecureContext && 'serviceWorker' in navigator) {
   const serviceWorker = navigator.serviceWorker;
   const offlineStatus = document.getElementById('offline-status');
   const updateNotice = document.getElementById('app-update');

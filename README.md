@@ -17,16 +17,14 @@
 
 ## 安装客户端
 
+- 网页首页的「下载客户端」直接提供 Android APK 和 Windows x64 MSI。
 - **Android** 使用签名 APK，支持 Android 8.0 及以上和兼容的 Android System WebView。
 - **Windows** 使用 x64 MSI，按当前用户安装。应用在独立窗口打开，使用系统的 Microsoft Edge WebView2 Runtime。
 - 客户端自带图谱、学习树、搜索和笔记所用的资源，首次启动即可离线使用。网页版和客户端各自保存数据，可通过「笔记备份」导出和导入同一格式的 JSON。
 - [客户端构建说明](native/README.md)
 
-## 手机安装与离线使用
+## 网页离线使用
 
-- iPhone 或 iPad 用 Safari 打开网页版，点「分享」→「添加到主屏幕」。看到「作为网页 App 打开」时将其开启。
-- Android 用 Chrome 打开网页版，在菜单中选择「安装应用」或「添加到主屏幕」。首页「安装应用」也可打开浏览器的安装入口。
-- HarmonyOS 5 及以上用华为浏览器打开网页版，从网页菜单选择「添加至桌面」。较早的系统从「添加至」选「桌面」。也可直接在浏览器使用。 [华为官方说明](https://consumer.huawei.com/cn/support/content/zh-cn00448896/)
 - 支持离线缓存的浏览器在首次联网打开并完成缓存后，可以离线使用图谱、搜索、笔记和复习。访问外部题库和参考资料需要联网。
 
 ## 本地运行
@@ -36,6 +34,8 @@
 编辑 `catalog.txt` 后，在仓库根目录运行 `node build.mjs`。脚本更新网站数据，并生成本地缺少的模板。增删知识点时，同步更新 `tree-layout.json` 中对应的叶子位置。运行 `node offline.mjs` 可生成单文件离线版 `out/DivCon.html`。旧单文件版中的记录可通过「笔记备份」迁移。
 
 GitHub Pages 从 `main` 分支的 `docs/` 发布。修改网站文件后，运行 `node build.mjs` 生成带新缓存版本的 `docs/sw.js`，并将它和网站文件一起提交。
+
+发布新版客户端时，同步更新 `docs/index.html` 下载窗口里的版本、两个安装包直链和发行页链接。
 
 ## 许可证
 

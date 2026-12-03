@@ -365,7 +365,7 @@ function buildMap() {
     topics.length + '</strong><span>个知识点</span></div><div><strong>' + markedCount + '</strong><span>个红标知识点</span></div></div></section>' +
     '<div class="page-heading"><div><h2>知识地图</h2><p>选择一个分支，展开下属知识点。</p></div>' +
     '<div class="home-actions">' + viewTabs('map') +
-    '<button class="button plain app-install" type="button" data-install-app>' + icon('download') + ' 安装应用</button></div></div>' +
+    '<button class="button plain client-download" id="download-clients" type="button" aria-haspopup="dialog">' + icon('download') + ' 下载客户端</button></div></div>' +
     '<section class="map" aria-label="十二个知识分支"><canvas aria-hidden="true"></canvas><div class="map-side">' + west.map(mapCard).join('') +
     '</div><a class="map-core" href="#catalog">' + icon('network') + '<strong>算法知识</strong><small>查看全部</small></a>' +
     '<div class="map-side">' + east.map(mapCard).join('') + '</div></section>' +
@@ -830,7 +830,7 @@ search.form.addEventListener('submit', event => {
   if (first) first.click();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !backupDialog.open && !byId('install-dialog').open &&
+  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !backupDialog.open && !byId('download-dialog').open &&
       !event.target.closest('input, textarea, select, [contenteditable]')) {
     event.preventDefault();
     search.focus();
@@ -842,6 +842,10 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('click', event => {
   if (event.defaultPrevented) return;
+  if (event.target.closest('#download-clients')) {
+    byId('download-dialog').showModal();
+    return;
+  }
   if (event.target.closest('#clear-search')) {
     clearSearch();
     render({ top: true });

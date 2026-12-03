@@ -90,8 +90,10 @@ main { width: min(100%, 1450px); padding: 26px clamp(18px, 3vw, 47px) 36px; marg
 .page-heading h1, .page-heading h2 { font-size: 22px; margin: 0; line-height: 1.3; }
 .page-heading p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.button.app-install { display: none; min-height: 44px; }
-.atlas-installable .button.app-install { display: inline-flex; }
+.button.client-download { display: none; min-height: 44px; }
+.atlas-web .button.client-download { display: inline-flex; }
+.backup-dialog .client-download-list { margin-top: 14px; }
+.client-download-list .resource-link { min-height: 60px; justify-content: space-between; padding: 9px 12px; text-decoration: none; }
 .app-banner { margin: 0; padding: 8px 15px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--accent-deep); background: var(--wash); font-size: 14px; }
 .app-banner .button { min-height: 44px; }
 .view-tabs, .editor-tabs { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid #e9e8f2; background: #f0f0f8; border-radius: 9px; }
