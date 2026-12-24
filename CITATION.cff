@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use DivCon (algorithm-atlas) in your coursework or study workflow, please cite it as below."
+type: software
+title: "DivCon (algorithm-atlas): Interactive Data Structures & Algorithms Knowledge Graph"
+authors:
+  - family-names: Li
+    given-names: Yuze
+repository-code: "https://github.com/Yuze-Li2026/algorithm-atlas"
+url: "https://yuze-li2026.github.io/algorithm-atlas/"
+license: MIT
+keywords:
+  - algorithms
+  - data-structures
+  - competitive-programming
+  - knowledge-graph
+  - spaced-repetition
+  - pwa

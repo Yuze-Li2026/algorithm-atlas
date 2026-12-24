@@ -1,10 +1,11 @@
 # DivCon · 算法与数据结构交互知识图谱
 
-> **中文** · [English](README.en.md) · [在线网页版 (GitHub Pages)](https://yuze-li2026.github.io/algorithm-atlas/)
+> **中文** · [English](README.en.md) · [在线网页版 (GitHub Pages)](https://yuze-li2026.github.io/algorithm-atlas/) · [下载客户端 (Release)](https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest)
 
-[打开网页版](https://yuze-li2026.github.io/algorithm-atlas/)
-
-[下载 Android APK 和 Windows 安装包](https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest)
+[![Live PWA](https://img.shields.io/badge/Live%20PWA-GitHub%20Pages-0f766e.svg)](https://yuze-li2026.github.io/algorithm-atlas/)
+[![CI](https://github.com/Yuze-Li2026/algorithm-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/algorithm-atlas/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Yuze-Li2026/algorithm-atlas?color=9a3412)](https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1b3b6f.svg)](LICENSE)
 
 可交互的算法学习图谱，覆盖 12 个分支和 135 个知识点。每个知识点有一篇 Markdown 笔记模板、专题参考资料及 1–3 道经典练习。
 

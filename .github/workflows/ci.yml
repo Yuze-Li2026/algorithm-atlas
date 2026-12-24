@@ -1,0 +1,31 @@
+name: CI — Catalog, Tree Layout, Notes & PWA Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Validate catalog, tree-layout, notes & regenerate PWA integrity hashes
+        run: node build.mjs
+
+      - name: Ensure committed docs/data.js & docs/sw.js match build output
+        run: git diff --exit-code docs/data.js docs/sw.js
+
+      - name: Verify single-file offline HTML bundle builds cleanly
+        run: |
+          node offline.mjs out-ci
+          node -e "import('node:fs').then(fs => { const s = fs.statSync('out-ci/DivCon.html'); if (s.size < 100000) process.exit(1); console.log('Offline bundle OK:', s.size, 'bytes'); })"

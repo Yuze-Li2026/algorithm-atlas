@@ -2,6 +2,11 @@
 
 > [中文 README](README.md) · **English** · [Open Live Web App (GitHub Pages)](https://yuze-li2026.github.io/algorithm-atlas/) · [Download Android APK & Windows MSI](https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest)
 
+[![Live PWA](https://img.shields.io/badge/Live%20PWA-GitHub%20Pages-0f766e.svg)](https://yuze-li2026.github.io/algorithm-atlas/)
+[![CI](https://github.com/Yuze-Li2026/algorithm-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/algorithm-atlas/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Yuze-Li2026/algorithm-atlas?color=9a3412)](https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1b3b6f.svg)](LICENSE)
+
 An offline-capable interactive **Data Structures & Algorithms** knowledge graph covering **12 branches and 135 topics**, combining structured Markdown note templates, curated classic practice problems (Luogu, CSES, LeetCode, AOJ), an interactive skill-tree view, and built-in **spaced repetition** (1 / 3 / 7 / 14 / 30 day review intervals).
 
 ![DivCon 12-Branch 135-Topic Algorithm Atlas](assets/divcon-12-branches.svg)

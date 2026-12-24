@@ -2,8 +2,8 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'algorithm-atlas:' + scope.href + ':';
-const cacheName = cachePrefix + '735fc7dd9afe22fd';
-const shell = new Map(Object.entries({"index.html":"sha256-cuPwtAze5WqZeqFYby7uJ+OzMt0Uuvq7zidGeEd6FKw=","styles.css":"sha256-z69YVvRZA4liw+llJ7xcMf3BFSk4bW54d0rC1RFvnMc=","app.js":"sha256-6gH9rUACWwWYxRbBdG1b99hH0JIMfW5TQbhmgNjD0Vw=","data.js":"sha256-PHkDFkXjf8MXmfe5WYkabHTqQRxdGuhi/IkXbJuyaeo=","tree.js":"sha256-2wDfgBM2yy+P27lujObjotNyl/r+ERndIScwPulXgyM=","learning-tree.png":"sha256-B5HUd+M+ZI8vKjBNsb0AdtV8gVnPeJECPwIV9UlozA0=","marked.js":"sha256-DberyCa1rHb27RGVGuNAdLpQQ4zm6o1SiJIDd55cu60=","pwa.js":"sha256-VTGqbeozmnImDhZ3sXcr7s5s80NrrAw34kB+LvvxBnM=","icon.svg":"sha256-+YcUzg+SaG9pJM1aWuUskwurWFwHF6HEEJHHDZOlEyA="})
+const cacheName = cachePrefix + '5be517199bf32dfd';
+const shell = new Map(Object.entries({"index.html":"sha256-oDZsYRFuFyH1wPy0T0fdhR3cmcitViyRMlxkgtY5B7o=","styles.css":"sha256-z69YVvRZA4liw+llJ7xcMf3BFSk4bW54d0rC1RFvnMc=","app.js":"sha256-6gH9rUACWwWYxRbBdG1b99hH0JIMfW5TQbhmgNjD0Vw=","data.js":"sha256-PHkDFkXjf8MXmfe5WYkabHTqQRxdGuhi/IkXbJuyaeo=","tree.js":"sha256-2wDfgBM2yy+P27lujObjotNyl/r+ERndIScwPulXgyM=","learning-tree.png":"sha256-B5HUd+M+ZI8vKjBNsb0AdtV8gVnPeJECPwIV9UlozA0=","marked.js":"sha256-DberyCa1rHb27RGVGuNAdLpQQ4zm6o1SiJIDd55cu60=","pwa.js":"sha256-VTGqbeozmnImDhZ3sXcr7s5s80NrrAw34kB+LvvxBnM=","icon.svg":"sha256-+YcUzg+SaG9pJM1aWuUskwurWFwHF6HEEJHHDZOlEyA="})
   .map(([file, integrity]) => [new URL(file, scope).href, integrity]));
 const indexUrl = new URL('index.html', scope).href;
 const shellRequest = url => new Request(url, { cache: 'reload', integrity: shell.get(url) });
