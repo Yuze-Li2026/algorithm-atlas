@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f7fc">
+  <meta name="theme-color" content="#111317">
   <meta name="description" content="DivCon is an offline-capable interactive Data Structures & Algorithms knowledge graph covering 12 branches, 135 topics, Markdown notes, classic problems, and spaced repetition.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DivCon — Interactive Data Structures & Algorithms Atlas (135 Topics)">
@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://yuze-li2026.github.io/algorithm-atlas/">
   <link rel="canonical" href="https://yuze-li2026.github.io/algorithm-atlas/">
   <link rel="manifest" href="manifest.webmanifest">
-  <title>DivCon — 算法与数据结构交互知识图谱 (135 Topics)</title>
+  <title>DivCon — Algorithm Atlas (135 Topics)</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <script type="application/ld+json">
   {
@@ -36,28 +36,30 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="DivCon 首页">
+    <a class="brand" href="#" aria-label="DivCon Home">
       <span class="brand-mark" data-icon="network"></span>
-      <span class="brand-text"><strong>DivCon</strong><small>算法知识图谱</small></span>
+      <span class="brand-text"><strong>DivCon</strong><small id="brand-sub">Algorithm Atlas</small></span>
     </a>
     <div class="top-tools">
       <form class="searchbox" role="search">
         <span data-icon="search"></span>
-        <input id="search-input" type="search" autocomplete="off" aria-label="搜索知识点" placeholder="搜索知识点或题号">
+        <input id="search-input" type="search" autocomplete="off" aria-label="Search topics" placeholder="Search topic or problem ID">
         <kbd>/</kbd>
       </form>
-      <a href="#review" id="review-button" class="button plain"><span data-icon="review"></span> 复习</a>
-      <button id="backup-button" class="button plain" type="button"><span data-icon="archive"></span> <span>笔记备份</span></button>
+      <a href="#review" id="review-button" class="button plain"><span data-icon="review"></span> <span id="review-btn-text">Review</span></a>
+      <button id="backup-button" class="button plain" type="button"><span data-icon="archive"></span> <span id="backup-btn-text">Backup</span></button>
+      <button id="lang-button" class="button plain compact-btn" type="button" title="Switch language">中文</button>
+      <button id="theme-button" class="icon-button" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
     </div>
   </header>
-  <p id="offline-status" class="app-banner" role="status" hidden>离线模式 · 图谱、笔记和复习可用，外部链接需要联网。</p>
+  <p id="offline-status" class="app-banner" role="status" hidden>Offline mode · Graph, notes, and review remain available.</p>
   <div id="app-update" class="app-banner" hidden>
-    <span role="status">新版已准备好。</span>
-    <button id="apply-app-update" class="button plain" type="button">刷新更新</button>
+    <span role="status" id="update-msg">A new version is ready.</span>
+    <button id="apply-app-update" class="button plain" type="button">Reload</button>
   </div>
   <div class="shell">
-    <aside id="sidebar" class="sidebar" aria-label="知识图谱导航">
-      <button type="button" class="mobile-toggle" id="mobile-nav" aria-expanded="false" aria-controls="navigation"><span data-icon="layers"></span> 浏览分类 <span data-icon="chevron"></span></button>
+    <aside id="sidebar" class="sidebar" aria-label="Navigation">
+      <button type="button" class="mobile-toggle" id="mobile-nav" aria-expanded="false" aria-controls="navigation"><span data-icon="layers"></span> <span id="mobile-nav-text">Browse Branches</span> <span data-icon="chevron"></span></button>
       <nav id="navigation"></nav>
       <div id="progress" class="sidebar-progress"></div>
     </aside>
@@ -65,57 +67,57 @@
   </div>
   <dialog id="backup-dialog" class="backup-dialog" aria-labelledby="backup-title">
     <div class="dialog-heading">
-      <h2 id="backup-title">笔记备份</h2>
-      <form method="dialog"><button class="icon-button" aria-label="关闭"><span data-icon="x"></span></button></form>
+      <h2 id="backup-title">Note Backup</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Close"><span data-icon="x"></span></button></form>
     </div>
-    <p>在电脑导出，在手机导入。备份包含 Markdown 笔记、学习状态与复习计划，文件由你自己保管。</p>
+    <p id="backup-desc">Export on one device and import on another. Includes Markdown notes, progress status, and spaced-repetition schedules.</p>
     <div class="dialog-actions">
-      <button class="button primary" id="export-backup" type="button"><span data-icon="download"></span> 导出备份</button>
-      <button class="button plain" id="import-backup" type="button"><span data-icon="upload"></span> 导入备份</button>
+      <button class="button primary" id="export-backup" type="button"><span data-icon="download"></span> <span id="export-backup-text">Export Backup</span></button>
+      <button class="button plain" id="import-backup" type="button"><span data-icon="upload"></span> <span id="import-backup-text">Import Backup</span></button>
     </div>
     <p class="dialog-feedback" aria-live="polite" id="backup-feedback"></p>
     <details class="backup-options">
-      <summary>使用备份文本</summary>
-      <p>无法传文件时，可以复制备份文本，在另一台设备粘贴。</p>
-      <label for="backup-text">JSON 备份文本</label>
+      <summary id="backup-text-summary">Use Backup Text</summary>
+      <p id="backup-text-desc">Copy and paste JSON backup text directly if file transfer is inconvenient.</p>
+      <label for="backup-text" id="backup-text-label">JSON Backup Text</label>
       <textarea id="backup-text" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
       <div class="dialog-actions">
-        <button class="button plain" id="copy-backup" type="button">复制当前备份</button>
-        <button class="button plain" id="preview-backup-text" type="button">检查粘贴的备份</button>
+        <button class="button plain" id="copy-backup" type="button">Copy Current Backup</button>
+        <button class="button plain" id="preview-backup-text" type="button">Inspect Pasted Backup</button>
       </div>
       <div id="backup-copy-panel" hidden>
-        <label for="backup-copy-text">当前备份文本</label>
+        <label for="backup-copy-text" id="backup-copy-label">Current Backup Text</label>
         <textarea id="backup-copy-text" rows="3" readonly></textarea>
       </div>
     </details>
     <section id="backup-preview" class="backup-preview" aria-labelledby="backup-preview-title" hidden>
-      <h3 id="backup-preview-title" tabindex="-1">确认导入</h3>
+      <h3 id="backup-preview-title" tabindex="-1">Confirm Import</h3>
       <p id="backup-summary"></p>
-      <label id="backup-conflict"><input type="checkbox" id="backup-overwrite"> 覆盖冲突的本机记录</label>
+      <label id="backup-conflict"><input type="checkbox" id="backup-overwrite"> <span id="backup-overwrite-text">Overwrite conflicting local records</span></label>
       <div class="dialog-actions">
-        <button class="button primary" id="apply-backup" type="button">确认导入</button>
-        <button class="button plain" id="cancel-backup" type="button">取消导入</button>
+        <button class="button primary" id="apply-backup" type="button">Apply Import</button>
+        <button class="button plain" id="cancel-backup" type="button">Cancel</button>
       </div>
     </section>
   </dialog>
   <dialog id="download-dialog" class="backup-dialog" aria-labelledby="download-title">
     <div class="dialog-heading">
-      <h2 id="download-title">下载 DivCon 客户端</h2>
-      <form method="dialog"><button class="icon-button" aria-label="关闭"><span data-icon="x"></span></button></form>
+      <h2 id="download-title">Download DivCon Clients</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Close"><span data-icon="x"></span></button></form>
     </div>
     <ul class="resource-list client-download-list">
       <li><a class="resource-link" href="https://github.com/Yuze-Li2026/algorithm-atlas/releases/download/v1.0.0/DivCon-1.0.0-Windows-x64.msi">
-        <span><strong>Windows 桌面版</strong><span class="resource-source">x64 · MSI · 1.0.0</span></span><span data-icon="download" aria-hidden="true"></span>
+        <span><strong>Windows Desktop</strong><span class="resource-source">x64 · MSI · 1.0.0</span></span><span data-icon="download" aria-hidden="true"></span>
       </a></li>
       <li><a class="resource-link" href="https://github.com/Yuze-Li2026/algorithm-atlas/releases/download/v1.0.0/DivCon-1.0.0-Android.apk">
-        <span><strong>Android 手机版</strong><span class="resource-source">已签名 APK · 1.0.0</span></span><span data-icon="download" aria-hidden="true"></span>
+        <span><strong>Android App</strong><span class="resource-source">Signed APK · 1.0.0</span></span><span data-icon="download" aria-hidden="true"></span>
       </a></li>
     </ul>
-    <p><a href="https://github.com/Yuze-Li2026/algorithm-atlas/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">版本说明和 SHA-256 校验</a></p>
+    <p><a id="release-notes-link" href="https://github.com/Yuze-Li2026/algorithm-atlas/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 checksums</a></p>
   </dialog>
   <input type="file" id="backup-file" accept=".json,application/json" hidden>
   <input type="file" id="markdown-file" accept=".md,.markdown,text/markdown,text/plain" hidden>
   <div id="toast" role="status" class="toast" hidden></div>
-  <noscript>请启用 JavaScript 以查看知识图谱和编辑笔记。</noscript>
+  <noscript>Please enable JavaScript to use DivCon.</noscript>
 </body>
 </html>

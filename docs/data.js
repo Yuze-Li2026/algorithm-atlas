@@ -3,72 +3,84 @@ window.ATLAS = {
     {
       "id": "code",
       "name": "编程基础",
+      "nameEn": "Programming Basics",
       "number": "01",
       "icon": "terminal"
     },
     {
       "id": "basic",
       "name": "基础算法",
+      "nameEn": "Core Algorithms",
       "number": "02",
       "icon": "layers"
     },
     {
       "id": "sorting",
       "name": "排序算法",
+      "nameEn": "Sorting",
       "number": "03",
       "icon": "sort"
     },
     {
       "id": "search",
       "name": "搜索",
+      "nameEn": "Search",
       "number": "04",
       "icon": "search"
     },
     {
       "id": "dp",
       "name": "动态规划",
+      "nameEn": "Dynamic Programming",
       "number": "05",
       "icon": "branch"
     },
     {
       "id": "ds",
       "name": "数据结构",
+      "nameEn": "Data Structures",
       "number": "06",
       "icon": "box"
     },
     {
       "id": "graph",
       "name": "图论",
+      "nameEn": "Graph Theory",
       "number": "07",
       "icon": "network"
     },
     {
       "id": "strings",
       "name": "字符串",
+      "nameEn": "Strings",
       "number": "08",
       "icon": "type"
     },
     {
       "id": "geometry",
       "name": "计算几何",
+      "nameEn": "Computational Geometry",
       "number": "09",
       "icon": "shape"
     },
     {
       "id": "combi",
       "name": "排列组合",
+      "nameEn": "Combinatorics",
       "number": "10",
       "icon": "grid"
     },
     {
       "id": "math",
       "name": "数学",
+      "nameEn": "Mathematics",
       "number": "11",
       "icon": "sigma"
     },
     {
       "id": "games",
       "name": "博弈论",
+      "nameEn": "Game Theory",
       "number": "12",
       "icon": "game"
     }
@@ -78,9 +90,11 @@ window.ATLAS = {
       "id": "units",
       "category": "code",
       "group": "",
+      "groupEn": "",
       "name": "单位换算",
+      "nameEn": "Unit Conversion",
       "keywords": "时间单位 毫秒 单位转换",
-      "file": "01 编程基础/单位换算.md",
+      "file": "01-code/units.md",
       "marked": true,
       "references": [
         {
@@ -92,7 +106,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "时间显示",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P8748",
           "code": "P8748"
         }
@@ -103,9 +117,11 @@ window.ATLAS = {
       "id": "dates",
       "category": "code",
       "group": "",
+      "groupEn": "",
       "name": "日期问题",
+      "nameEn": "Date & Calendar Problems",
       "keywords": "闰年 日期枚举 回文日期",
-      "file": "01 编程基础/日期问题.md",
+      "file": "01-code/dates.md",
       "marked": true,
       "references": [
         {
@@ -117,13 +133,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "日期问题",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P8651",
           "code": "P8651"
         },
         {
           "title": "回文日期",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P8716",
           "code": "P8716"
         }
@@ -134,9 +150,11 @@ window.ATLAS = {
       "id": "syntax",
       "category": "code",
       "group": "",
+      "groupEn": "",
       "name": "编程语法",
+      "nameEn": "Programming Syntax",
       "keywords": "输入输出 循环 条件 C++ Python Java",
-      "file": "01 编程基础/编程语法.md",
+      "file": "01-code/syntax.md",
       "marked": true,
       "references": [
         {
@@ -148,7 +166,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "小玉买文具",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1421",
           "code": "P1421"
         },
@@ -165,9 +183,11 @@ window.ATLAS = {
       "id": "enumerate",
       "category": "basic",
       "group": "",
+      "groupEn": "",
       "name": "枚举",
+      "nameEn": "Brute-Force Enumeration",
       "keywords": "暴力 穷举",
-      "file": "02 基础算法/枚举.md",
+      "file": "02-basic/enumerate.md",
       "marked": true,
       "references": [
         {
@@ -179,13 +199,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "三连击（升级版）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1618",
           "code": "P1618"
         },
         {
           "title": "组合的输出",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1157",
           "code": "P1157"
         }
@@ -196,9 +216,11 @@ window.ATLAS = {
       "id": "simulate",
       "category": "basic",
       "group": "",
+      "groupEn": "",
       "name": "模拟",
+      "nameEn": "Simulation",
       "keywords": "规则模拟",
-      "file": "02 基础算法/模拟.md",
+      "file": "02-basic/simulate.md",
       "marked": true,
       "references": [
         {
@@ -210,7 +232,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[NOIP] 生活大爆炸版石头剪刀布",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1328",
           "code": "P1328"
         }
@@ -221,9 +243,11 @@ window.ATLAS = {
       "id": "prefix",
       "category": "basic",
       "group": "",
+      "groupEn": "",
       "name": "前缀和",
+      "nameEn": "Prefix Sums",
       "keywords": "区间求和 二维前缀和",
-      "file": "02 基础算法/前缀和.md",
+      "file": "02-basic/prefix.md",
       "marked": true,
       "references": [
         {
@@ -235,7 +259,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【深进1.例1】求区间和",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P8218",
           "code": "P8218"
         },
@@ -247,7 +271,7 @@ window.ATLAS = {
         },
         {
           "title": "最大加权矩形",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1719",
           "code": "P1719"
         }
@@ -258,9 +282,11 @@ window.ATLAS = {
       "id": "difference",
       "category": "basic",
       "group": "",
+      "groupEn": "",
       "name": "差分",
+      "nameEn": "Difference Arrays",
       "keywords": "区间加 区间修改",
-      "file": "02 基础算法/差分.md",
+      "file": "02-basic/difference.md",
       "marked": true,
       "references": [
         {
@@ -272,13 +298,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "语文成绩",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2367",
           "code": "P2367"
         },
         {
           "title": "地毯",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3397",
           "code": "P3397"
         }
@@ -289,9 +315,11 @@ window.ATLAS = {
       "id": "binary-search",
       "category": "basic",
       "group": "",
+      "groupEn": "",
       "name": "二分",
+      "nameEn": "Binary Search",
       "keywords": "二分查找 二分答案 lower_bound",
-      "file": "02 基础算法/二分.md",
+      "file": "02-basic/binary-search.md",
       "marked": true,
       "references": [
         {
@@ -303,19 +331,19 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【深基13.例1】查找",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2249",
           "code": "P2249"
         },
         {
           "title": "[COCI] 砍树",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1873",
           "code": "P1873"
         },
         {
           "title": "数列分段 Section II",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1182",
           "code": "P1182"
         }
@@ -326,9 +354,11 @@ window.ATLAS = {
       "id": "radix-convert",
       "category": "basic",
       "group": "",
+      "groupEn": "",
       "name": "进制转换",
+      "nameEn": "Base Conversion",
       "keywords": "二进制 十六进制 负进制",
-      "file": "02 基础算法/进制转换.md",
+      "file": "02-basic/radix-convert.md",
       "marked": true,
       "references": [
         {
@@ -340,7 +370,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[NOIP] 进制转换",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1017",
           "code": "P1017"
         }
@@ -351,9 +381,11 @@ window.ATLAS = {
       "id": "greedy",
       "category": "basic",
       "group": "",
+      "groupEn": "",
       "name": "贪心",
+      "nameEn": "Greedy Algorithms",
       "keywords": "区间调度",
-      "file": "02 基础算法/贪心.md",
+      "file": "02-basic/greedy.md",
       "marked": true,
       "references": [
         {
@@ -365,7 +397,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "凌乱的 yyy / 线段覆盖",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1803",
           "code": "P1803"
         },
@@ -388,9 +420,11 @@ window.ATLAS = {
       "id": "bitwise",
       "category": "basic",
       "group": "",
+      "groupEn": "",
       "name": "位运算",
+      "nameEn": "Bit Manipulation",
       "keywords": "位操作 异或 lowbit",
-      "file": "02 基础算法/位运算.md",
+      "file": "02-basic/bitwise.md",
       "marked": true,
       "references": [
         {
@@ -419,9 +453,11 @@ window.ATLAS = {
       "id": "two-pointer",
       "category": "basic",
       "group": "",
+      "groupEn": "",
       "name": "双指针",
+      "nameEn": "Two Pointers & Sliding Window",
       "keywords": "滑动窗口 two pointers",
-      "file": "02 基础算法/双指针.md",
+      "file": "02-basic/two-pointer.md",
       "marked": true,
       "references": [
         {
@@ -450,9 +486,11 @@ window.ATLAS = {
       "id": "bubble-sort",
       "category": "sorting",
       "group": "",
+      "groupEn": "",
       "name": "冒泡排序",
+      "nameEn": "Bubble Sort",
       "keywords": "冒泡 bubble sort",
-      "file": "03 排序算法/冒泡排序.md",
+      "file": "03-sorting/bubble-sort.md",
       "marked": true,
       "references": [
         {
@@ -475,9 +513,11 @@ window.ATLAS = {
       "id": "selection-sort",
       "category": "sorting",
       "group": "",
+      "groupEn": "",
       "name": "选择排序",
+      "nameEn": "Selection Sort",
       "keywords": "selection sort",
-      "file": "03 排序算法/选择排序.md",
+      "file": "03-sorting/selection-sort.md",
       "marked": true,
       "references": [
         {
@@ -500,9 +540,11 @@ window.ATLAS = {
       "id": "merge-sort",
       "category": "sorting",
       "group": "",
+      "groupEn": "",
       "name": "归并排序",
+      "nameEn": "Merge Sort",
       "keywords": "逆序对 merge sort",
-      "file": "03 排序算法/归并排序.md",
+      "file": "03-sorting/merge-sort.md",
       "marked": false,
       "references": [
         {
@@ -520,7 +562,7 @@ window.ATLAS = {
         },
         {
           "title": "逆序对",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1908",
           "code": "P1908"
         }
@@ -531,9 +573,11 @@ window.ATLAS = {
       "id": "quick-sort",
       "category": "sorting",
       "group": "",
+      "groupEn": "",
       "name": "快速排序",
+      "nameEn": "Quicksort",
       "keywords": "快排 quicksort",
-      "file": "03 排序算法/快速排序.md",
+      "file": "03-sorting/quick-sort.md",
       "marked": true,
       "references": [
         {
@@ -545,7 +589,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】排序",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1177",
           "code": "P1177"
         },
@@ -562,9 +606,11 @@ window.ATLAS = {
       "id": "bucket-sort",
       "category": "sorting",
       "group": "",
+      "groupEn": "",
       "name": "桶排序",
+      "nameEn": "Bucket Sort",
       "keywords": "分桶 bucket sort",
-      "file": "03 排序算法/桶排序.md",
+      "file": "03-sorting/bucket-sort.md",
       "marked": false,
       "references": [
         {
@@ -587,9 +633,11 @@ window.ATLAS = {
       "id": "dfs",
       "category": "search",
       "group": "",
+      "groupEn": "",
       "name": "DFS",
+      "nameEn": "Depth-First Search (DFS)",
       "keywords": "深度优先 回溯",
-      "file": "04 搜索/DFS.md",
+      "file": "04-search/dfs.md",
       "marked": true,
       "references": [
         {
@@ -601,19 +649,19 @@ window.ATLAS = {
       "problems": [
         {
           "title": "全排列问题",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1706",
           "code": "P1706"
         },
         {
           "title": "走迷宫",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1238",
           "code": "P1238"
         },
         {
           "title": "[USACO] 八皇后 Checker Challenge",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1219",
           "code": "P1219"
         }
@@ -624,9 +672,11 @@ window.ATLAS = {
       "id": "bfs",
       "category": "search",
       "group": "",
+      "groupEn": "",
       "name": "BFS",
+      "nameEn": "Breadth-First Search (BFS)",
       "keywords": "广度优先 网格最短路",
-      "file": "04 搜索/BFS.md",
+      "file": "04-search/bfs.md",
       "marked": true,
       "references": [
         {
@@ -638,7 +688,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "马的遍历",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1443",
           "code": "P1443"
         },
@@ -661,9 +711,11 @@ window.ATLAS = {
       "id": "pruning",
       "category": "search",
       "group": "",
+      "groupEn": "",
       "name": "剪枝",
+      "nameEn": "Search Pruning",
       "keywords": "搜索优化 回溯",
-      "file": "04 搜索/剪枝.md",
+      "file": "04-search/pruning.md",
       "marked": true,
       "references": [
         {
@@ -675,7 +727,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "小木棍",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1120",
           "code": "P1120"
         },
@@ -692,9 +744,11 @@ window.ATLAS = {
       "id": "knapsack",
       "category": "dp",
       "group": "背包问题",
+      "groupEn": "Knapsack",
       "name": "背包问题",
+      "nameEn": "Knapsack Problem",
       "keywords": "背包DP 容量 状态设计",
-      "file": "05 动态规划/背包问题.md",
+      "file": "05-dp/knapsack.md",
       "marked": false,
       "references": [
         {
@@ -717,9 +771,11 @@ window.ATLAS = {
       "id": "knapsack-01",
       "category": "dp",
       "group": "背包问题",
+      "groupEn": "Knapsack",
       "name": "01背包",
+      "nameEn": "0-1 Knapsack",
       "keywords": "0-1背包 01 knapsack",
-      "file": "05 动态规划/01背包.md",
+      "file": "05-dp/knapsack-01.md",
       "marked": true,
       "references": [
         {
@@ -731,7 +787,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[NOIP] 采药",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1048",
           "code": "P1048"
         },
@@ -749,9 +805,11 @@ window.ATLAS = {
       "id": "knapsack-complete",
       "category": "dp",
       "group": "背包问题",
+      "groupEn": "Knapsack",
       "name": "完全背包",
+      "nameEn": "Unbounded Knapsack",
       "keywords": "无限背包 零钱兑换",
-      "file": "05 动态规划/完全背包.md",
+      "file": "05-dp/knapsack-complete.md",
       "marked": true,
       "references": [
         {
@@ -763,7 +821,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "疯狂的采药",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1616",
           "code": "P1616"
         },
@@ -787,9 +845,11 @@ window.ATLAS = {
       "id": "knapsack-multiple",
       "category": "dp",
       "group": "背包问题",
+      "groupEn": "Knapsack",
       "name": "多重背包",
+      "nameEn": "Bounded Knapsack",
       "keywords": "有界背包 二进制拆分",
-      "file": "05 动态规划/多重背包.md",
+      "file": "05-dp/knapsack-multiple.md",
       "marked": false,
       "references": [
         {
@@ -801,7 +861,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "宝物筛选",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1776",
           "code": "P1776"
         }
@@ -813,9 +873,11 @@ window.ATLAS = {
       "id": "knapsack-mixed",
       "category": "dp",
       "group": "背包问题",
+      "groupEn": "Knapsack",
       "name": "混合背包",
+      "nameEn": "Mixed Knapsack",
       "keywords": "混合三类背包",
-      "file": "05 动态规划/混合背包.md",
+      "file": "05-dp/knapsack-mixed.md",
       "marked": false,
       "references": [
         {
@@ -827,7 +889,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "樱花",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1833",
           "code": "P1833"
         }
@@ -839,9 +901,11 @@ window.ATLAS = {
       "id": "knapsack-group",
       "category": "dp",
       "group": "背包问题",
+      "groupEn": "Knapsack",
       "name": "分组背包",
+      "nameEn": "Grouped Knapsack",
       "keywords": "每组至多取一件",
-      "file": "05 动态规划/分组背包.md",
+      "file": "05-dp/knapsack-group.md",
       "marked": false,
       "references": [
         {
@@ -853,7 +917,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "通天之分组背包",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1757",
           "code": "P1757"
         }
@@ -865,9 +929,11 @@ window.ATLAS = {
       "id": "recurrence",
       "category": "dp",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "递推",
+      "nameEn": "Recurrence & Linear DP",
       "keywords": "递归 斐波那契 台阶",
-      "file": "05 动态规划/递推.md",
+      "file": "05-dp/recurrence.md",
       "marked": true,
       "references": [
         {
@@ -884,7 +950,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "数楼梯",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1255",
           "code": "P1255"
         },
@@ -896,7 +962,7 @@ window.ATLAS = {
         },
         {
           "title": "[NOIP] 过河卒",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1002",
           "code": "P1002"
         }
@@ -907,9 +973,11 @@ window.ATLAS = {
       "id": "memo",
       "category": "dp",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "记忆化搜索",
+      "nameEn": "Memoized DFS",
       "keywords": "记搜 记忆化 DFS",
-      "file": "05 动态规划/记忆化搜索.md",
+      "file": "05-dp/memo.md",
       "marked": true,
       "references": [
         {
@@ -921,7 +989,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[SHOI] 滑雪",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1434",
           "code": "P1434"
         }
@@ -932,9 +1000,11 @@ window.ATLAS = {
       "id": "lcs",
       "category": "dp",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "最长公共子序列-LCS",
+      "nameEn": "Longest Common Subsequence (LCS)",
       "keywords": "LCS 序列DP 子序列",
-      "file": "05 动态规划/最长公共子序列-LCS.md",
+      "file": "05-dp/lcs.md",
       "marked": true,
       "references": [
         {
@@ -974,9 +1044,11 @@ window.ATLAS = {
       "id": "lis",
       "category": "dp",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "最长上升子序列-LIS",
+      "nameEn": "Longest Increasing Subsequence (LIS)",
       "keywords": "LIS 最长递增子序列",
-      "file": "05 动态规划/最长上升子序列-LIS.md",
+      "file": "05-dp/lis.md",
       "marked": true,
       "references": [
         {
@@ -999,7 +1071,7 @@ window.ATLAS = {
         },
         {
           "title": "[NOIP] 导弹拦截",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1020",
           "code": "P1020"
         }
@@ -1010,9 +1082,11 @@ window.ATLAS = {
       "id": "tree-dp",
       "category": "dp",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "树形DP",
+      "nameEn": "Tree DP",
       "keywords": "树形动态规划",
-      "file": "05 动态规划/树形DP.md",
+      "file": "05-dp/tree-dp.md",
       "marked": true,
       "references": [
         {
@@ -1024,7 +1098,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "没有上司的舞会",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1352",
           "code": "P1352"
         },
@@ -1041,9 +1115,11 @@ window.ATLAS = {
       "id": "reroot",
       "category": "dp",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "换根DP",
+      "nameEn": "Rerooting Tree DP",
       "keywords": "换根 树上距离和",
-      "file": "05 动态规划/换根DP.md",
+      "file": "05-dp/reroot.md",
       "marked": false,
       "references": [
         {
@@ -1072,9 +1148,11 @@ window.ATLAS = {
       "id": "tree-knapsack",
       "category": "dp",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "树上背包",
+      "nameEn": "Tree Knapsack DP",
       "keywords": "依赖背包 树形背包",
-      "file": "05 动态规划/树上背包.md",
+      "file": "05-dp/tree-knapsack.md",
       "marked": false,
       "references": [
         {
@@ -1091,13 +1169,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[CTSC] 选课",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2014",
           "code": "P2014"
         },
         {
           "title": "[HAOI] 树上染色",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3177",
           "code": "P3177"
         }
@@ -1108,9 +1186,11 @@ window.ATLAS = {
       "id": "interval-dp",
       "category": "dp",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "区间DP",
+      "nameEn": "Interval DP",
       "keywords": "区间合并",
-      "file": "05 动态规划/区间DP.md",
+      "file": "05-dp/interval-dp.md",
       "marked": false,
       "references": [
         {
@@ -1122,7 +1202,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[NOI] 石子合并",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1880",
           "code": "P1880"
         },
@@ -1134,7 +1214,7 @@ window.ATLAS = {
         },
         {
           "title": "[CQOI] 涂色",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P4170",
           "code": "P4170"
         }
@@ -1145,9 +1225,11 @@ window.ATLAS = {
       "id": "state-dp",
       "category": "dp",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "状压DP",
+      "nameEn": "Bitmask / State-Compression DP",
       "keywords": "状态压缩 子集DP bitmask",
-      "file": "05 动态规划/状压DP.md",
+      "file": "05-dp/state-dp.md",
       "marked": true,
       "references": [
         {
@@ -1165,7 +1247,7 @@ window.ATLAS = {
         },
         {
           "title": "[USACO] Corn Fields G",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1879",
           "code": "P1879"
         },
@@ -1182,9 +1264,11 @@ window.ATLAS = {
       "id": "digit-dp",
       "category": "dp",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "数位DP",
+      "nameEn": "Digit DP",
       "keywords": "数字计数",
-      "file": "05 动态规划/数位DP.md",
+      "file": "05-dp/digit-dp.md",
       "marked": true,
       "references": [
         {
@@ -1196,7 +1280,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[SCOI] windy 数",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2657",
           "code": "P2657"
         },
@@ -1213,9 +1297,11 @@ window.ATLAS = {
       "id": "linked-list",
       "category": "ds",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "链表",
+      "nameEn": "Linked List",
       "keywords": "单链表 双向链表",
-      "file": "06 数据结构/链表.md",
+      "file": "06-ds/linked-list.md",
       "marked": false,
       "references": [
         {
@@ -1227,7 +1313,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "队列安排",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1160",
           "code": "P1160"
         }
@@ -1238,9 +1324,11 @@ window.ATLAS = {
       "id": "stack",
       "category": "ds",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "栈",
+      "nameEn": "Stack",
       "keywords": "后进先出 括号栈",
-      "file": "06 数据结构/栈.md",
+      "file": "06-ds/stack.md",
       "marked": false,
       "references": [
         {
@@ -1252,13 +1340,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "后缀表达式",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1449",
           "code": "P1449"
         },
         {
           "title": "表达式括号匹配",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1739",
           "code": "P1739"
         }
@@ -1269,9 +1357,11 @@ window.ATLAS = {
       "id": "queue",
       "category": "ds",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "队列",
+      "nameEn": "Queue",
       "keywords": "先进先出 FIFO",
-      "file": "06 数据结构/队列.md",
+      "file": "06-ds/queue.md",
       "marked": false,
       "references": [
         {
@@ -1294,9 +1384,11 @@ window.ATLAS = {
       "id": "tree",
       "category": "ds",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "树",
+      "nameEn": "Trees & Traversals",
       "keywords": "二叉树 树的遍历",
-      "file": "06 数据结构/树.md",
+      "file": "06-ds/tree.md",
       "marked": false,
       "references": [
         {
@@ -1314,7 +1406,7 @@ window.ATLAS = {
         },
         {
           "title": "[NOIP] 求先序排列",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1030",
           "code": "P1030"
         },
@@ -1331,9 +1423,11 @@ window.ATLAS = {
       "id": "heap",
       "category": "ds",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "堆",
+      "nameEn": "Binary Heap & Priority Queue",
       "keywords": "优先队列 二叉堆",
-      "file": "06 数据结构/堆.md",
+      "file": "06-ds/heap.md",
       "marked": false,
       "references": [
         {
@@ -1345,13 +1439,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】堆",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3378",
           "code": "P3378"
         },
         {
           "title": "[NOIP] 合并果子",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1090",
           "code": "P1090"
         },
@@ -1368,9 +1462,11 @@ window.ATLAS = {
       "id": "hash-table",
       "category": "ds",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "哈希表",
+      "nameEn": "Hash Table",
       "keywords": "散列表 散列",
-      "file": "06 数据结构/哈希表.md",
+      "file": "06-ds/hash-table.md",
       "marked": false,
       "references": [
         {
@@ -1399,9 +1495,11 @@ window.ATLAS = {
       "id": "mo",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "莫队算法",
+      "nameEn": "Mo's Algorithm",
       "keywords": "离线区间 根号分治",
-      "file": "06 数据结构/莫队算法.md",
+      "file": "06-ds/mo.md",
       "marked": false,
       "references": [
         {
@@ -1413,7 +1511,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[国家集训队] 小 Z 的袜子",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1494",
           "code": "P1494"
         }
@@ -1424,9 +1522,11 @@ window.ATLAS = {
       "id": "blocks",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "分块",
+      "nameEn": "Square-Root Decomposition",
       "keywords": "块状数组 根号分治",
-      "file": "06 数据结构/分块.md",
+      "file": "06-ds/blocks.md",
       "marked": false,
       "references": [
         {
@@ -1454,9 +1554,11 @@ window.ATLAS = {
       "id": "monotonic-stack",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "单调栈",
+      "nameEn": "Monotonic Stack",
       "keywords": "下一个更大元素",
-      "file": "06 数据结构/单调栈.md",
+      "file": "06-ds/monotonic-stack.md",
       "marked": true,
       "references": [
         {
@@ -1468,7 +1570,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】单调栈",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P5788",
           "code": "P5788"
         },
@@ -1491,9 +1593,11 @@ window.ATLAS = {
       "id": "monotonic-queue",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "单调队列",
+      "nameEn": "Monotonic Queue",
       "keywords": "滑动窗口 双端队列",
-      "file": "06 数据结构/单调队列.md",
+      "file": "06-ds/monotonic-queue.md",
       "marked": true,
       "references": [
         {
@@ -1505,7 +1609,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "滑动窗口 /【模板】单调队列",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1886",
           "code": "P1886"
         },
@@ -1522,9 +1626,11 @@ window.ATLAS = {
       "id": "segment-tree",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "线段树",
+      "nameEn": "Segment Tree",
       "keywords": "区间更新 懒标记",
-      "file": "06 数据结构/线段树.md",
+      "file": "06-ds/segment-tree.md",
       "marked": true,
       "references": [
         {
@@ -1536,13 +1642,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】线段树 1",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3372",
           "code": "P3372"
         },
         {
           "title": "【模板】线段树 2",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3373",
           "code": "P3373"
         },
@@ -1559,9 +1665,11 @@ window.ATLAS = {
       "id": "fenwick",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "树状数组",
+      "nameEn": "Fenwick Tree (BIT)",
       "keywords": "BIT Fenwick",
-      "file": "06 数据结构/树状数组.md",
+      "file": "06-ds/fenwick.md",
       "marked": true,
       "references": [
         {
@@ -1573,13 +1681,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】树状数组 1",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3374",
           "code": "P3374"
         },
         {
           "title": "【模板】树状数组 2",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3368",
           "code": "P3368"
         },
@@ -1596,9 +1704,11 @@ window.ATLAS = {
       "id": "sparse-table",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "ST表",
+      "nameEn": "Sparse Table (RMQ)",
       "keywords": "稀疏表 RMQ",
-      "file": "06 数据结构/ST表.md",
+      "file": "06-ds/sparse-table.md",
       "marked": true,
       "references": [
         {
@@ -1610,7 +1720,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】ST 表",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3865",
           "code": "P3865"
         }
@@ -1621,9 +1731,11 @@ window.ATLAS = {
       "id": "dsu",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "并查集",
+      "nameEn": "Disjoint Set Union (DSU)",
       "keywords": "DSU 路径压缩",
-      "file": "06 数据结构/并查集.md",
+      "file": "06-ds/dsu.md",
       "marked": true,
       "references": [
         {
@@ -1635,7 +1747,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】并查集",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3367",
           "code": "P3367"
         },
@@ -1652,9 +1764,11 @@ window.ATLAS = {
       "id": "weighted-dsu",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "带权并查集",
+      "nameEn": "Weighted DSU",
       "keywords": "势能并查集 前缀关系",
-      "file": "06 数据结构/带权并查集.md",
+      "file": "06-ds/weighted-dsu.md",
       "marked": false,
       "references": [
         {
@@ -1683,9 +1797,11 @@ window.ATLAS = {
       "id": "relational-dsu",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "种类并查集",
+      "nameEn": "Relational DSU",
       "keywords": "扩展域并查集",
-      "file": "06 数据结构/种类并查集.md",
+      "file": "06-ds/relational-dsu.md",
       "marked": false,
       "references": [
         {
@@ -1697,13 +1813,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[NOI] 食物链",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2024",
           "code": "P2024"
         },
         {
           "title": "[NOIP] 关押罪犯",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1525",
           "code": "P1525"
         }
@@ -1714,9 +1830,11 @@ window.ATLAS = {
       "id": "persistent-dsu",
       "category": "ds",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "可持久化并查集",
+      "nameEn": "Persistent DSU",
       "keywords": "版本并查集",
-      "file": "06 数据结构/可持久化并查集.md",
+      "file": "06-ds/persistent-dsu.md",
       "marked": false,
       "references": [
         {
@@ -1733,7 +1851,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】可持久化并查集",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3402",
           "code": "P3402"
         }
@@ -1744,9 +1862,11 @@ window.ATLAS = {
       "id": "hld",
       "category": "ds",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "树链剖分",
+      "nameEn": "Heavy-Light Decomposition (HLD)",
       "keywords": "重链剖分 HLD",
-      "file": "06 数据结构/树链剖分.md",
+      "file": "06-ds/hld.md",
       "marked": false,
       "references": [
         {
@@ -1758,7 +1878,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】重链剖分",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3384",
           "code": "P3384"
         }
@@ -1769,9 +1889,11 @@ window.ATLAS = {
       "id": "fenwick-2d",
       "category": "ds",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "二维树状数组",
+      "nameEn": "2D Fenwick Tree",
       "keywords": "2D BIT 矩形和",
-      "file": "06 数据结构/二维树状数组.md",
+      "file": "06-ds/fenwick-2d.md",
       "marked": false,
       "references": [
         {
@@ -1783,7 +1905,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "上帝造题的七分钟",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P4514",
           "code": "P4514"
         },
@@ -1800,9 +1922,11 @@ window.ATLAS = {
       "id": "segment-tree-2d",
       "category": "ds",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "二维线段树",
+      "nameEn": "2D Segment Tree",
       "keywords": "线段树套线段树",
-      "file": "06 数据结构/二维线段树.md",
+      "file": "06-ds/segment-tree-2d.md",
       "marked": false,
       "references": [
         {
@@ -1814,7 +1938,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[POI] TET-Tetris 3D",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3437",
           "code": "P3437"
         }
@@ -1825,9 +1949,11 @@ window.ATLAS = {
       "id": "segment-divide",
       "category": "ds",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "线段树分治",
+      "nameEn": "Segment Tree Divide & Conquer",
       "keywords": "动态连通性 可撤销并查集",
-      "file": "06 数据结构/线段树分治.md",
+      "file": "06-ds/segment-divide.md",
       "marked": false,
       "references": [
         {
@@ -1839,7 +1965,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "二分图 /【模板】线段树分治",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P5787",
           "code": "P5787"
         }
@@ -1850,9 +1976,11 @@ window.ATLAS = {
       "id": "dsu-on-tree",
       "category": "ds",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "树上启发式合并",
+      "nameEn": "DSU on Tree (Sack)",
       "keywords": "DSU on tree",
-      "file": "06 数据结构/树上启发式合并.md",
+      "file": "06-ds/dsu-on-tree.md",
       "marked": false,
       "references": [
         {
@@ -1875,9 +2003,11 @@ window.ATLAS = {
       "id": "lct",
       "category": "ds",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "动态树LCT",
+      "nameEn": "Link-Cut Tree (LCT)",
       "keywords": "Link Cut Tree 动态树",
-      "file": "06 数据结构/动态树LCT.md",
+      "file": "06-ds/lct.md",
       "marked": false,
       "references": [
         {
@@ -1889,7 +2019,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】动态树",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3690",
           "code": "P3690"
         }
@@ -1900,9 +2030,11 @@ window.ATLAS = {
       "id": "balanced-tree",
       "category": "ds",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "平衡树",
+      "nameEn": "Balanced BST",
       "keywords": "Treap Splay 有序集合",
-      "file": "06 数据结构/平衡树.md",
+      "file": "06-ds/balanced-tree.md",
       "marked": false,
       "references": [
         {
@@ -1914,13 +2046,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】普通平衡树",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3369",
           "code": "P3369"
         },
         {
           "title": "【模板】文艺平衡树",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3391",
           "code": "P3391"
         }
@@ -1931,9 +2063,11 @@ window.ATLAS = {
       "id": "virtual-tree",
       "category": "ds",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "虚树",
+      "nameEn": "Virtual Tree",
       "keywords": "关键点压缩",
-      "file": "06 数据结构/虚树.md",
+      "file": "06-ds/virtual-tree.md",
       "marked": false,
       "references": [
         {
@@ -1945,7 +2079,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[SDOI] 消耗战",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2495",
           "code": "P2495"
         }
@@ -1956,9 +2090,11 @@ window.ATLAS = {
       "id": "tree-of-trees",
       "category": "ds",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "树套树",
+      "nameEn": "Nested Trees (Tree of Trees)",
       "keywords": "线段树套平衡树",
-      "file": "06 数据结构/树套树.md",
+      "file": "06-ds/tree-of-trees.md",
       "marked": false,
       "references": [
         {
@@ -1970,7 +2106,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】树套树",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3380",
           "code": "P3380"
         }
@@ -1981,9 +2117,11 @@ window.ATLAS = {
       "id": "shortest-path",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "最短路问题",
+      "nameEn": "Shortest Paths",
       "keywords": "单源最短路 全源最短路",
-      "file": "07 图论/最短路问题.md",
+      "file": "07-graph/shortest-path.md",
       "marked": false,
       "references": [
         {
@@ -1995,7 +2133,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】单源最短路径（标准版）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P4779",
           "code": "P4779"
         },
@@ -2012,9 +2150,11 @@ window.ATLAS = {
       "id": "dijkstra",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "Dijkstra",
+      "nameEn": "Dijkstra's Algorithm",
       "keywords": "迪杰斯特拉 堆优化 非负权",
-      "file": "07 图论/Dijkstra.md",
+      "file": "07-graph/dijkstra.md",
       "marked": true,
       "references": [
         {
@@ -2026,7 +2166,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】单源最短路径（标准版）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P4779",
           "code": "P4779"
         },
@@ -2050,9 +2190,11 @@ window.ATLAS = {
       "id": "spfa",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "SPFA",
+      "nameEn": "Bellman-Ford / SPFA",
       "keywords": "负权 判负环 队列 Bellman-Ford",
-      "file": "07 图论/SPFA.md",
+      "file": "07-graph/spfa.md",
       "marked": true,
       "references": [
         {
@@ -2064,7 +2206,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】负环",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3385",
           "code": "P3385"
         }
@@ -2076,9 +2218,11 @@ window.ATLAS = {
       "id": "floyd",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "Floyd",
+      "nameEn": "Floyd-Warshall",
       "keywords": "弗洛伊德 全源最短路",
-      "file": "07 图论/Floyd.md",
+      "file": "07-graph/floyd.md",
       "marked": true,
       "references": [
         {
@@ -2102,9 +2246,11 @@ window.ATLAS = {
       "id": "mst",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "最小生成树",
+      "nameEn": "Minimum Spanning Tree (MST)",
       "keywords": "MST 最小生成树",
-      "file": "07 图论/最小生成树.md",
+      "file": "07-graph/mst.md",
       "marked": false,
       "references": [
         {
@@ -2116,7 +2262,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】最小生成树",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3366",
           "code": "P3366"
         }
@@ -2127,9 +2273,11 @@ window.ATLAS = {
       "id": "kruskal",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "Kruskal",
+      "nameEn": "Kruskal's Algorithm",
       "keywords": "克鲁斯卡尔 并查集",
-      "file": "07 图论/Kruskal.md",
+      "file": "07-graph/kruskal.md",
       "marked": true,
       "references": [
         {
@@ -2141,7 +2289,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】最小生成树",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3366",
           "code": "P3366"
         },
@@ -2159,9 +2307,11 @@ window.ATLAS = {
       "id": "prim",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "Prim",
+      "nameEn": "Prim's Algorithm",
       "keywords": "普里姆 稠密图",
-      "file": "07 图论/Prim.md",
+      "file": "07-graph/prim.md",
       "marked": true,
       "references": [
         {
@@ -2173,13 +2323,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】最小生成树",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3366",
           "code": "P3366"
         },
         {
           "title": "公路修建",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1265",
           "code": "P1265"
         }
@@ -2191,9 +2341,11 @@ window.ATLAS = {
       "id": "components",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "连通块",
+      "nameEn": "Connected Components",
       "keywords": "连通分量 Flood Fill",
-      "file": "07 图论/连通块.md",
+      "file": "07-graph/components.md",
       "marked": true,
       "references": [
         {
@@ -2227,9 +2379,11 @@ window.ATLAS = {
       "id": "topological",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "拓扑排序",
+      "nameEn": "Topological Sort",
       "keywords": "拓扑序 DAG",
-      "file": "07 图论/拓扑排序.md",
+      "file": "07-graph/topological.md",
       "marked": false,
       "references": [
         {
@@ -2247,13 +2401,13 @@ window.ATLAS = {
         },
         {
           "title": "杂务",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1113",
           "code": "P1113"
         },
         {
           "title": "[NOIP] 车站分级",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1983",
           "code": "P1983"
         }
@@ -2264,9 +2418,11 @@ window.ATLAS = {
       "id": "dfs-order",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "DFS序",
+      "nameEn": "DFS Order (Euler Tour)",
       "keywords": "时间戳 子树区间 Euler Tour",
-      "file": "07 图论/DFS序.md",
+      "file": "07-graph/dfs-order.md",
       "marked": true,
       "references": [
         {
@@ -2300,9 +2456,11 @@ window.ATLAS = {
       "id": "lca",
       "category": "graph",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "LCA",
+      "nameEn": "Lowest Common Ancestor (LCA)",
       "keywords": "最近公共祖先 倍增",
-      "file": "07 图论/LCA.md",
+      "file": "07-graph/lca.md",
       "marked": false,
       "references": [
         {
@@ -2314,7 +2472,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】最近公共祖先（LCA）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3379",
           "code": "P3379"
         },
@@ -2331,9 +2489,11 @@ window.ATLAS = {
       "id": "bipartite",
       "category": "graph",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "二分图",
+      "nameEn": "Bipartite Graphs",
       "keywords": "二部图 染色",
-      "file": "07 图论/二分图.md",
+      "file": "07-graph/bipartite.md",
       "marked": false,
       "references": [
         {
@@ -2356,9 +2516,11 @@ window.ATLAS = {
       "id": "bipartite-match",
       "category": "graph",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "最大匹配",
+      "nameEn": "Maximum Bipartite Matching",
       "keywords": "二分图匹配 匈牙利算法",
-      "file": "07 图论/最大匹配.md",
+      "file": "07-graph/bipartite-match.md",
       "marked": false,
       "references": [
         {
@@ -2370,13 +2532,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】二分图最大匹配",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3386",
           "code": "P3386"
         },
         {
           "title": "[ZJOI] 矩阵游戏",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1129",
           "code": "P1129"
         }
@@ -2388,9 +2550,11 @@ window.ATLAS = {
       "id": "bipartite-weight",
       "category": "graph",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "最大权匹配",
+      "nameEn": "Maximum Weight Matching (KM)",
       "keywords": "二分图匹配 KM",
-      "file": "07 图论/最大权匹配.md",
+      "file": "07-graph/bipartite-weight.md",
       "marked": false,
       "references": [
         {
@@ -2402,7 +2566,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】二分图最大权完美匹配",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P6577",
           "code": "P6577"
         }
@@ -2414,9 +2578,11 @@ window.ATLAS = {
       "id": "euler-tour",
       "category": "graph",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "欧拉回路",
+      "nameEn": "Eulerian Path & Circuit",
       "keywords": "欧拉路径 Hierholzer",
-      "file": "07 图论/欧拉回路.md",
+      "file": "07-graph/euler-tour.md",
       "marked": false,
       "references": [
         {
@@ -2434,7 +2600,7 @@ window.ATLAS = {
         },
         {
           "title": "【模板】欧拉路径",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P7771",
           "code": "P7771"
         }
@@ -2445,9 +2611,11 @@ window.ATLAS = {
       "id": "condensation",
       "category": "graph",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "缩点",
+      "nameEn": "Graph Condensation (DAG)",
       "keywords": "SCC 缩点 DAG",
-      "file": "07 图论/缩点.md",
+      "file": "07-graph/condensation.md",
       "marked": false,
       "references": [
         {
@@ -2459,7 +2627,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】缩点",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3387",
           "code": "P3387"
         }
@@ -2470,9 +2638,11 @@ window.ATLAS = {
       "id": "scc",
       "category": "graph",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "强连通分量",
+      "nameEn": "Strongly Connected Components (SCC)",
       "keywords": "SCC 强连通",
-      "file": "07 图论/强连通分量.md",
+      "file": "07-graph/scc.md",
       "marked": false,
       "references": [
         {
@@ -2501,9 +2671,11 @@ window.ATLAS = {
       "id": "tarjan",
       "category": "graph",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "Tarjan",
+      "nameEn": "Tarjan's Algorithm",
       "keywords": "塔扬 lowlink 强连通",
-      "file": "07 图论/Tarjan.md",
+      "file": "07-graph/tarjan.md",
       "marked": false,
       "references": [
         {
@@ -2520,13 +2692,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[USACO] The Cow Prom S",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2863",
           "code": "P2863"
         },
         {
           "title": "【模板】割点（割顶）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3388",
           "code": "P3388"
         }
@@ -2537,9 +2709,11 @@ window.ATLAS = {
       "id": "cut-vertex",
       "category": "graph",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "割点",
+      "nameEn": "Articulation Points & Bridges",
       "keywords": "割顶 桥 lowlink",
-      "file": "07 图论/割点.md",
+      "file": "07-graph/cut-vertex.md",
       "marked": false,
       "references": [
         {
@@ -2551,13 +2725,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】割点（割顶）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3388",
           "code": "P3388"
         },
         {
           "title": "[POI] BLO-Blockade",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3469",
           "code": "P3469"
         }
@@ -2568,9 +2742,11 @@ window.ATLAS = {
       "id": "difference-constraints",
       "category": "graph",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "差分约束",
+      "nameEn": "Difference Constraints",
       "keywords": "不等式 SPFA",
-      "file": "07 图论/差分约束.md",
+      "file": "07-graph/difference-constraints.md",
       "marked": false,
       "references": [
         {
@@ -2582,7 +2758,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】差分约束算法",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P5960",
           "code": "P5960"
         }
@@ -2593,9 +2769,11 @@ window.ATLAS = {
       "id": "max-flow",
       "category": "graph",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "网络流",
+      "nameEn": "Maximum Flow",
       "keywords": "最大流 最小割 Dinic",
-      "file": "07 图论/网络流.md",
+      "file": "07-graph/max-flow.md",
       "marked": false,
       "references": [
         {
@@ -2607,7 +2785,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】网络最大流",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3376",
           "code": "P3376"
         },
@@ -2619,7 +2797,7 @@ window.ATLAS = {
         },
         {
           "title": "[USACO] Drainage Ditches",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2740",
           "code": "P2740"
         }
@@ -2630,9 +2808,11 @@ window.ATLAS = {
       "id": "mincost-flow",
       "category": "graph",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "费用流",
+      "nameEn": "Min-Cost Max-Flow",
       "keywords": "最小费用最大流 MCMF",
-      "file": "07 图论/费用流.md",
+      "file": "07-graph/mincost-flow.md",
       "marked": false,
       "references": [
         {
@@ -2644,7 +2824,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】最小费用最大流",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3381",
           "code": "P3381"
         }
@@ -2655,9 +2835,11 @@ window.ATLAS = {
       "id": "general-match",
       "category": "graph",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "一般图匹配",
+      "nameEn": "General Graph Matching (Blossom)",
       "keywords": "带花树 Blossom",
-      "file": "07 图论/一般图匹配.md",
+      "file": "07-graph/general-match.md",
       "marked": false,
       "references": [
         {
@@ -2669,7 +2851,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】一般图最大匹配",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P6113",
           "code": "P6113"
         }
@@ -2680,9 +2862,11 @@ window.ATLAS = {
       "id": "string-hash",
       "category": "strings",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "字符串哈希",
+      "nameEn": "String Hashing",
       "keywords": "滚动哈希 polynomial hash",
-      "file": "08 字符串/字符串哈希.md",
+      "file": "08-strings/string-hash.md",
       "marked": true,
       "references": [
         {
@@ -2694,7 +2878,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】字符串哈希",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3370",
           "code": "P3370"
         },
@@ -2711,9 +2895,11 @@ window.ATLAS = {
       "id": "kmp",
       "category": "strings",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "KMP",
+      "nameEn": "KMP Pattern Matching",
       "keywords": "前缀函数 next 数组",
-      "file": "08 字符串/KMP.md",
+      "file": "08-strings/kmp.md",
       "marked": false,
       "references": [
         {
@@ -2725,13 +2911,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】KMP",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3375",
           "code": "P3375"
         },
         {
           "title": "[POI] OKR-Periods of Words",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3435",
           "code": "P3435"
         }
@@ -2742,9 +2928,11 @@ window.ATLAS = {
       "id": "manacher",
       "category": "strings",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "Manacher",
+      "nameEn": "Manacher's Algorithm",
       "keywords": "马拉车 最长回文子串",
-      "file": "08 字符串/Manacher.md",
+      "file": "08-strings/manacher.md",
       "marked": false,
       "references": [
         {
@@ -2756,7 +2944,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】Manacher",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3805",
           "code": "P3805"
         }
@@ -2767,9 +2955,11 @@ window.ATLAS = {
       "id": "minimal-rotation",
       "category": "strings",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "最小表示法",
+      "nameEn": "Minimal String Rotation",
       "keywords": "最小循环移位 字典序",
-      "file": "08 字符串/最小表示法.md",
+      "file": "08-strings/minimal-rotation.md",
       "marked": false,
       "references": [
         {
@@ -2781,7 +2971,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "工艺（最小表示法）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1368",
           "code": "P1368"
         }
@@ -2792,9 +2982,11 @@ window.ATLAS = {
       "id": "trie",
       "category": "strings",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "字典树",
+      "nameEn": "Trie (Prefix Tree)",
       "keywords": "Trie 前缀树",
-      "file": "08 字符串/字典树.md",
+      "file": "08-strings/trie.md",
       "marked": true,
       "references": [
         {
@@ -2806,7 +2998,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】字典树",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P8306",
           "code": "P8306"
         },
@@ -2829,9 +3021,11 @@ window.ATLAS = {
       "id": "aho-corasick",
       "category": "strings",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "AC自动机",
+      "nameEn": "Aho-Corasick Automaton",
       "keywords": "Aho-Corasick 多模式匹配",
-      "file": "08 字符串/AC自动机.md",
+      "file": "08-strings/aho-corasick.md",
       "marked": false,
       "references": [
         {
@@ -2843,13 +3037,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】AC 自动机（简单版）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3808",
           "code": "P3808"
         },
         {
           "title": "【模板】AC 自动机",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P5357",
           "code": "P5357"
         }
@@ -2860,9 +3054,11 @@ window.ATLAS = {
       "id": "suffix-array",
       "category": "strings",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "后缀数组",
+      "nameEn": "Suffix Array (SA)",
       "keywords": "SA LCP",
-      "file": "08 字符串/后缀数组.md",
+      "file": "08-strings/suffix-array.md",
       "marked": false,
       "references": [
         {
@@ -2874,7 +3070,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】后缀排序",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3809",
           "code": "P3809"
         }
@@ -2885,9 +3081,11 @@ window.ATLAS = {
       "id": "suffix-automaton",
       "category": "strings",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "后缀自动机",
+      "nameEn": "Suffix Automaton (SAM)",
       "keywords": "SAM",
-      "file": "08 字符串/后缀自动机.md",
+      "file": "08-strings/suffix-automaton.md",
       "marked": false,
       "references": [
         {
@@ -2899,7 +3097,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】后缀自动机（SAM）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3804",
           "code": "P3804"
         }
@@ -2910,9 +3108,11 @@ window.ATLAS = {
       "id": "palindrome-tree",
       "category": "strings",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "回文自动机",
+      "nameEn": "Palindromic Tree (Eertree)",
       "keywords": "PAM Eertree 回文树",
-      "file": "08 字符串/回文自动机.md",
+      "file": "08-strings/palindrome-tree.md",
       "marked": false,
       "references": [
         {
@@ -2924,7 +3124,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】回文自动机（PAM）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P5496",
           "code": "P5496"
         }
@@ -2935,9 +3135,11 @@ window.ATLAS = {
       "id": "geometry-basics",
       "category": "geometry",
       "group": "",
+      "groupEn": "",
       "name": "基础计算和基本位置关系判定",
+      "nameEn": "2D Geometry Primitives",
       "keywords": "向量 点线 线段相交",
-      "file": "09 计算几何/基础计算和基本位置关系判定.md",
+      "file": "09-geometry/geometry-basics.md",
       "marked": true,
       "references": [
         {
@@ -2966,9 +3168,11 @@ window.ATLAS = {
       "id": "sweep-line",
       "category": "geometry",
       "group": "",
+      "groupEn": "",
       "name": "扫描线",
+      "nameEn": "Sweep Line",
       "keywords": "矩形面积并",
-      "file": "09 计算几何/扫描线.md",
+      "file": "09-geometry/sweep-line.md",
       "marked": false,
       "references": [
         {
@@ -2980,7 +3184,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】扫描线",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P5490",
           "code": "P5490"
         }
@@ -2991,9 +3195,11 @@ window.ATLAS = {
       "id": "cross-product",
       "category": "geometry",
       "group": "",
+      "groupEn": "",
       "name": "叉积",
+      "nameEn": "Cross Product & Orientation",
       "keywords": "外积 方向判断",
-      "file": "09 计算几何/叉积.md",
+      "file": "09-geometry/cross-product.md",
       "marked": false,
       "references": [
         {
@@ -3027,9 +3233,11 @@ window.ATLAS = {
       "id": "convex-hull",
       "category": "geometry",
       "group": "",
+      "groupEn": "",
       "name": "凸包",
+      "nameEn": "Convex Hull",
       "keywords": "Andrew Graham",
-      "file": "09 计算几何/凸包.md",
+      "file": "09-geometry/convex-hull.md",
       "marked": false,
       "references": [
         {
@@ -3041,13 +3249,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[USACO] 圈奶牛 /【模板】二维凸包",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2742",
           "code": "P2742"
         },
         {
           "title": "[USACO] Beauty Contest G（凸包直径）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1452",
           "code": "P1452"
         }
@@ -3058,9 +3266,11 @@ window.ATLAS = {
       "id": "combinations",
       "category": "combi",
       "group": "",
+      "groupEn": "",
       "name": "排列组合基础计算",
+      "nameEn": "Combinatorics Basics",
       "keywords": "组合数 二项式系数",
-      "file": "10 排列组合/排列组合基础计算.md",
+      "file": "10-combi/combinations.md",
       "marked": true,
       "references": [
         {
@@ -3078,7 +3288,7 @@ window.ATLAS = {
         },
         {
           "title": "[NOIP] 组合数问题",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2822",
           "code": "P2822"
         }
@@ -3089,9 +3299,11 @@ window.ATLAS = {
       "id": "inclusion-exclusion",
       "category": "combi",
       "group": "",
+      "groupEn": "",
       "name": "容斥",
+      "nameEn": "Inclusion-Exclusion Principle",
       "keywords": "包含排除 子集枚举",
-      "file": "10 排列组合/容斥.md",
+      "file": "10-combi/inclusion-exclusion.md",
       "marked": true,
       "references": [
         {
@@ -3109,7 +3321,7 @@ window.ATLAS = {
         },
         {
           "title": "[HAOI] 硬币购物",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1450",
           "code": "P1450"
         }
@@ -3120,9 +3332,11 @@ window.ATLAS = {
       "id": "binomial",
       "category": "combi",
       "group": "",
+      "groupEn": "",
       "name": "二项式定理",
+      "nameEn": "Binomial Theorem",
       "keywords": "二项展开 二项式系数",
-      "file": "10 排列组合/二项式定理.md",
+      "file": "10-combi/binomial.md",
       "marked": false,
       "references": [
         {
@@ -3134,7 +3348,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[NOIP] 计算系数",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1313",
           "code": "P1313"
         }
@@ -3145,9 +3359,11 @@ window.ATLAS = {
       "id": "lucas",
       "category": "combi",
       "group": "",
+      "groupEn": "",
       "name": "卢卡斯定理",
+      "nameEn": "Lucas' Theorem",
       "keywords": "Lucas 组合数取模",
-      "file": "10 排列组合/卢卡斯定理.md",
+      "file": "10-combi/lucas.md",
       "marked": false,
       "references": [
         {
@@ -3159,7 +3375,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】卢卡斯定理",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3807",
           "code": "P3807"
         }
@@ -3170,9 +3386,11 @@ window.ATLAS = {
       "id": "derangement",
       "category": "combi",
       "group": "",
+      "groupEn": "",
       "name": "错位排列",
+      "nameEn": "Derangements",
       "keywords": "错排 derangement",
-      "file": "10 排列组合/错位排列.md",
+      "file": "10-combi/derangement.md",
       "marked": false,
       "references": [
         {
@@ -3184,7 +3402,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "信封问题",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1595",
           "code": "P1595"
         },
@@ -3201,9 +3419,11 @@ window.ATLAS = {
       "id": "cantor",
       "category": "combi",
       "group": "",
+      "groupEn": "",
       "name": "康托展开",
+      "nameEn": "Cantor Expansion",
       "keywords": "全排列排名 Cantor",
-      "file": "10 排列组合/康托展开.md",
+      "file": "10-combi/cantor.md",
       "marked": false,
       "references": [
         {
@@ -3220,7 +3440,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】康托展开",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P5367",
           "code": "P5367"
         }
@@ -3231,9 +3451,11 @@ window.ATLAS = {
       "id": "inverse-cantor",
       "category": "combi",
       "group": "",
+      "groupEn": "",
       "name": "逆康托展开",
+      "nameEn": "Inverse Cantor Expansion",
       "keywords": "第k个排列 阶乘进制",
-      "file": "10 排列组合/逆康托展开.md",
+      "file": "10-combi/inverse-cantor.md",
       "marked": false,
       "references": [
         {
@@ -3261,9 +3483,11 @@ window.ATLAS = {
       "id": "gcd",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "GCD",
+      "nameEn": "Greatest Common Divisor (GCD)",
       "keywords": "最大公约数 欧几里得 辗转相除",
-      "file": "11 数学/GCD.md",
+      "file": "11-math/gcd.md",
       "marked": true,
       "references": [
         {
@@ -3281,7 +3505,7 @@ window.ATLAS = {
         },
         {
           "title": "[NOIP] 最大公约数和最小公倍数问题",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1029",
           "code": "P1029"
         }
@@ -3292,9 +3516,11 @@ window.ATLAS = {
       "id": "lcm",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "LCM",
+      "nameEn": "Least Common Multiple (LCM)",
       "keywords": "最小公倍数",
-      "file": "11 数学/LCM.md",
+      "file": "11-math/lcm.md",
       "marked": true,
       "references": [
         {
@@ -3306,7 +3532,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[NOIP] 最大公约数和最小公倍数问题",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1029",
           "code": "P1029"
         }
@@ -3317,9 +3543,11 @@ window.ATLAS = {
       "id": "primes",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "质数",
+      "nameEn": "Prime Numbers",
       "keywords": "素数 质数判定",
-      "file": "11 数学/质数.md",
+      "file": "11-math/primes.md",
       "marked": true,
       "references": [
         {
@@ -3337,7 +3565,7 @@ window.ATLAS = {
         },
         {
           "title": "【模板】线性筛",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3383",
           "code": "P3383"
         }
@@ -3348,9 +3576,11 @@ window.ATLAS = {
       "id": "factorization",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "质因子分解",
+      "nameEn": "Prime Factorization",
       "keywords": "质因数分解 试除法 Pollard Rho",
-      "file": "11 数学/质因子分解.md",
+      "file": "11-math/factorization.md",
       "marked": true,
       "references": [
         {
@@ -3384,9 +3614,11 @@ window.ATLAS = {
       "id": "unique-factorization",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "唯一分解定理",
+      "nameEn": "Fundamental Theorem of Arithmetic",
       "keywords": "算术基本定理 约数个数",
-      "file": "11 数学/唯一分解定理.md",
+      "file": "11-math/unique-factorization.md",
       "marked": true,
       "references": [
         {
@@ -3415,9 +3647,11 @@ window.ATLAS = {
       "id": "fast-power",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "快速幂",
+      "nameEn": "Binary Exponentiation",
       "keywords": "二进制幂 模幂",
-      "file": "11 数学/快速幂.md",
+      "file": "11-math/fast-power.md",
       "marked": true,
       "references": [
         {
@@ -3429,7 +3663,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】快速幂",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1226",
           "code": "P1226"
         }
@@ -3440,9 +3674,11 @@ window.ATLAS = {
       "id": "fermat",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "费马小定理",
+      "nameEn": "Fermat's Little Theorem",
       "keywords": "Fermat 素模 逆元",
-      "file": "11 数学/费马小定理.md",
+      "file": "11-math/fermat.md",
       "marked": true,
       "references": [
         {
@@ -3460,7 +3696,7 @@ window.ATLAS = {
         },
         {
           "title": "【模板】模意义下的乘法逆元",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3811",
           "code": "P3811"
         }
@@ -3471,9 +3707,11 @@ window.ATLAS = {
       "id": "inverse",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "逆元",
+      "nameEn": "Modular Multiplicative Inverse",
       "keywords": "模逆元 费马 exgcd",
-      "file": "11 数学/逆元.md",
+      "file": "11-math/inverse.md",
       "marked": true,
       "references": [
         {
@@ -3485,13 +3723,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】模意义下的乘法逆元",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3811",
           "code": "P3811"
         },
         {
           "title": "[NOIP] 同余方程",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1082",
           "code": "P1082"
         }
@@ -3502,9 +3740,11 @@ window.ATLAS = {
       "id": "eratosthenes",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "埃氏筛",
+      "nameEn": "Sieve of Eratosthenes",
       "keywords": "埃拉托斯特尼筛 筛法",
-      "file": "11 数学/埃氏筛.md",
+      "file": "11-math/eratosthenes.md",
       "marked": true,
       "references": [
         {
@@ -3527,9 +3767,11 @@ window.ATLAS = {
       "id": "linear-sieve",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "线性筛",
+      "nameEn": "Linear (Euler) Sieve",
       "keywords": "欧拉筛 筛法",
-      "file": "11 数学/线性筛.md",
+      "file": "11-math/linear-sieve.md",
       "marked": true,
       "references": [
         {
@@ -3541,7 +3783,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】线性筛",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3383",
           "code": "P3383"
         }
@@ -3552,9 +3794,11 @@ window.ATLAS = {
       "id": "counting",
       "category": "math",
       "group": "基础",
+      "groupEn": "Fundamentals",
       "name": "计数问题",
+      "nameEn": "Counting Principles",
       "keywords": "计数原理 方案数",
-      "file": "11 数学/计数问题.md",
+      "file": "11-math/counting.md",
       "marked": true,
       "references": [
         {
@@ -3588,9 +3832,11 @@ window.ATLAS = {
       "id": "euler-theorem",
       "category": "math",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "欧拉定理",
+      "nameEn": "Euler's Theorem",
       "keywords": "Euler 拓展欧拉定理",
-      "file": "11 数学/欧拉定理.md",
+      "file": "11-math/euler-theorem.md",
       "marked": false,
       "references": [
         {
@@ -3602,7 +3848,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】扩展欧拉定理",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P5091",
           "code": "P5091"
         }
@@ -3613,9 +3859,11 @@ window.ATLAS = {
       "id": "totient",
       "category": "math",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "欧拉函数",
+      "nameEn": "Euler's Totient Function",
       "keywords": "Euler phi 互质计数",
-      "file": "11 数学/欧拉函数.md",
+      "file": "11-math/totient.md",
       "marked": false,
       "references": [
         {
@@ -3633,7 +3881,7 @@ window.ATLAS = {
         },
         {
           "title": "[SDOI] 仪仗队",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2158",
           "code": "P2158"
         }
@@ -3644,9 +3892,11 @@ window.ATLAS = {
       "id": "exponent-reduction",
       "category": "math",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "欧拉降幂",
+      "nameEn": "Euler Exponent Reduction",
       "keywords": "扩展欧拉定理 幂塔",
-      "file": "11 数学/欧拉降幂.md",
+      "file": "11-math/exponent-reduction.md",
       "marked": false,
       "references": [
         {
@@ -3658,13 +3908,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】扩展欧拉定理",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P5091",
           "code": "P5091"
         },
         {
           "title": "上帝与集合的正确用法",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P4139",
           "code": "P4139"
         }
@@ -3675,9 +3925,11 @@ window.ATLAS = {
       "id": "gaussian",
       "category": "math",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "高斯消元",
+      "nameEn": "Gaussian Elimination",
       "keywords": "线性方程组 Gaussian",
-      "file": "11 数学/高斯消元.md",
+      "file": "11-math/gaussian.md",
       "marked": false,
       "references": [
         {
@@ -3689,7 +3941,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】高斯消元法",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3389",
           "code": "P3389"
         }
@@ -3700,9 +3952,11 @@ window.ATLAS = {
       "id": "matrix-power",
       "category": "math",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "矩阵快速幂",
+      "nameEn": "Matrix Exponentiation",
       "keywords": "线性递推 矩阵乘法",
-      "file": "11 数学/矩阵快速幂.md",
+      "file": "11-math/matrix-power.md",
       "marked": false,
       "references": [
         {
@@ -3719,13 +3973,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】矩阵快速幂",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3390",
           "code": "P3390"
         },
         {
           "title": "斐波那契数列",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1962",
           "code": "P1962"
         },
@@ -3742,9 +3996,11 @@ window.ATLAS = {
       "id": "crt",
       "category": "math",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "中国剩余定理",
+      "nameEn": "Chinese Remainder Theorem (CRT)",
       "keywords": "CRT 孙子定理",
-      "file": "11 数学/中国剩余定理.md",
+      "file": "11-math/crt.md",
       "marked": false,
       "references": [
         {
@@ -3756,13 +4012,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】中国剩余定理（CRT）/ 曹冲养猪",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1495",
           "code": "P1495"
         },
         {
           "title": "【模板】扩展中国剩余定理（EXCRT）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P4777",
           "code": "P4777"
         }
@@ -3773,9 +4029,11 @@ window.ATLAS = {
       "id": "floor-blocks",
       "category": "math",
       "group": "提高",
+      "groupEn": "Intermediate",
       "name": "整除分块",
+      "nameEn": "Floor Sum / Harmonic Blocks",
       "keywords": "数论分块 向下取整",
-      "file": "11 数学/整除分块.md",
+      "file": "11-math/floor-blocks.md",
       "marked": false,
       "references": [
         {
@@ -3787,7 +4045,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "[CQOI] 余数求和",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2261",
           "code": "P2261"
         }
@@ -3798,9 +4056,11 @@ window.ATLAS = {
       "id": "generating-function",
       "category": "math",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "生成函数",
+      "nameEn": "Generating Functions",
       "keywords": "母函数 OGF EGF",
-      "file": "11 数学/生成函数.md",
+      "file": "11-math/generating-function.md",
       "marked": false,
       "references": [
         {
@@ -3817,7 +4077,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "付公主的背包",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P4389",
           "code": "P4389"
         }
@@ -3828,9 +4088,11 @@ window.ATLAS = {
       "id": "mobius",
       "category": "math",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "莫比乌斯反演",
+      "nameEn": "Möbius Inversion",
       "keywords": "Möbius 莫比乌斯函数",
-      "file": "11 数学/莫比乌斯反演.md",
+      "file": "11-math/mobius.md",
       "marked": false,
       "references": [
         {
@@ -3842,13 +4104,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "YY 的 GCD",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2257",
           "code": "P2257"
         },
         {
           "title": "[POI] ZAP-Queries",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3455",
           "code": "P3455"
         }
@@ -3859,9 +4121,11 @@ window.ATLAS = {
       "id": "fft",
       "category": "math",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "FFT",
+      "nameEn": "Fast Fourier Transform (FFT)",
       "keywords": "快速傅里叶变换 多项式乘法",
-      "file": "11 数学/FFT.md",
+      "file": "11-math/fft.md",
       "marked": false,
       "references": [
         {
@@ -3873,7 +4137,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】多项式乘法（FFT）",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3803",
           "code": "P3803"
         }
@@ -3884,9 +4148,11 @@ window.ATLAS = {
       "id": "ntt",
       "category": "math",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "NTT",
+      "nameEn": "Number Theoretic Transform (NTT)",
       "keywords": "快速数论变换 多项式乘法",
-      "file": "11 数学/NTT.md",
+      "file": "11-math/ntt.md",
       "marked": false,
       "references": [
         {
@@ -3904,7 +4170,7 @@ window.ATLAS = {
         },
         {
           "title": "【模板】多项式乘法",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P3803",
           "code": "P3803"
         }
@@ -3915,9 +4181,11 @@ window.ATLAS = {
       "id": "fwt",
       "category": "math",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "FWT",
+      "nameEn": "Fast Walsh-Hadamard Transform (FWT)",
       "keywords": "快速沃尔什变换 按位卷积",
-      "file": "11 数学/FWT.md",
+      "file": "11-math/fwt.md",
       "marked": false,
       "references": [
         {
@@ -3929,7 +4197,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】快速沃尔什变换",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P4717",
           "code": "P4717"
         }
@@ -3940,9 +4208,11 @@ window.ATLAS = {
       "id": "polya",
       "category": "math",
       "group": "进阶",
+      "groupEn": "Advanced",
       "name": "Burnside 和 Pólya",
+      "nameEn": "Burnside & Pólya Enumeration",
       "keywords": "burnside和polya 波利亚 置换群",
-      "file": "11 数学/Burnside 和 Pólya.md",
+      "file": "11-math/polya.md",
       "marked": false,
       "references": [
         {
@@ -3954,7 +4224,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】Pólya 定理",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P4980",
           "code": "P4980"
         },
@@ -3971,9 +4241,11 @@ window.ATLAS = {
       "id": "game",
       "category": "games",
       "group": "",
+      "groupEn": "",
       "name": "博弈",
+      "nameEn": "Combinatorial Games",
       "keywords": "公平组合游戏 胜负态",
-      "file": "12 博弈论/博弈.md",
+      "file": "12-games/game.md",
       "marked": true,
       "references": [
         {
@@ -4007,9 +4279,11 @@ window.ATLAS = {
       "id": "nim",
       "category": "games",
       "group": "",
+      "groupEn": "",
       "name": "尼姆博弈",
+      "nameEn": "Nim Game",
       "keywords": "Nim 异或 拈",
-      "file": "12 博弈论/尼姆博弈.md",
+      "file": "12-games/nim.md",
       "marked": false,
       "references": [
         {
@@ -4021,13 +4295,13 @@ window.ATLAS = {
       "problems": [
         {
           "title": "【模板】Nim 游戏",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2197",
           "code": "P2197"
         },
         {
           "title": "取火柴游戏",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P1247",
           "code": "P1247"
         }
@@ -4038,9 +4312,11 @@ window.ATLAS = {
       "id": "bash-game",
       "category": "games",
       "group": "",
+      "groupEn": "",
       "name": "巴什博弈",
+      "nameEn": "Bash Game",
       "keywords": "Bash 取石子",
-      "file": "12 博弈论/巴什博弈.md",
+      "file": "12-games/bash-game.md",
       "marked": false,
       "references": [
         {
@@ -4074,9 +4350,11 @@ window.ATLAS = {
       "id": "wythoff",
       "category": "games",
       "group": "",
+      "groupEn": "",
       "name": "威佐夫博弈",
+      "nameEn": "Wythoff's Game",
       "keywords": "Wythoff 黄金分割",
-      "file": "12 博弈论/威佐夫博弈.md",
+      "file": "12-games/wythoff.md",
       "marked": false,
       "references": [
         {
@@ -4093,7 +4371,7 @@ window.ATLAS = {
       "problems": [
         {
           "title": "取石子游戏",
-          "source": "洛谷",
+          "source": "Luogu",
           "url": "https://www.luogu.com.cn/problem/P2252",
           "code": "P2252"
         }
@@ -4104,9 +4382,11 @@ window.ATLAS = {
       "id": "fibonacci-nim",
       "category": "games",
       "group": "",
+      "groupEn": "",
       "name": "斐波那契博弈",
+      "nameEn": "Fibonacci Nim",
       "keywords": "裴波那契博弈 Fibonacci Nim Zeckendorf",
-      "file": "12 博弈论/斐波那契博弈.md",
+      "file": "12-games/fibonacci-nim.md",
       "marked": false,
       "references": [
         {
@@ -4129,9 +4409,11 @@ window.ATLAS = {
       "id": "sg",
       "category": "games",
       "group": "",
+      "groupEn": "",
       "name": "SG定理",
+      "nameEn": "Sprague-Grundy (SG) Theorem",
       "keywords": "Sprague-Grundy SG函数 mex",
-      "file": "12 博弈论/SG定理.md",
+      "file": "12-games/sg.md",
       "marked": false,
       "references": [
         {

@@ -6,15 +6,244 @@ const topicById = new Map(topics.map(topic => [topic.id, topic]));
 const topicsByCategory = new Map(categories.map(category => [category.id, topics.filter(topic => topic.category === category.id)]));
 const searchIndex = topics.map(topic => ({
   topic,
-  name: normalizeSearch(topic.name),
+  name: normalizeSearch(topic.name + ' ' + (topic.nameEn || '')),
   id: normalizeSearch(topic.id),
   codes: topic.problems.flatMap(problem => problem.code ? [normalizeSearch(problem.code)] : []),
-  text: normalizeSearch([topic.name, topic.keywords, topic.id, categoryById.get(topic.category).name, topic.group,
+  text: normalizeSearch([topic.name, topic.nameEn || '', topic.keywords, topic.id, categoryById.get(topic.category).name,
+    categoryById.get(topic.category).nameEn || '', topic.group, topic.groupEn || '',
     ...topic.problems.flatMap(problem => [problem.title, problem.code])].join(' ')),
 }));
 const markedCount = topics.filter(topic => topic.marked).length;
 const storageSuffix = '-atlas:v1';
 const storageKey = 'algorithm' + storageSuffix;
+const LANG_KEY = 'divcon_lang_v1';
+const THEME_KEY = 'divcon_theme_v1';
+let uiLang = localStorage.getItem(LANG_KEY) || 'en';
+let uiTheme = localStorage.getItem(THEME_KEY) || 'dark';
+
+const UI = {
+  en: {
+    brandSub: 'Algorithm Atlas',
+    searchPh: 'Search topic or problem ID',
+    review: 'Review',
+    backup: 'Backup',
+    browseBranches: 'Browse Branches',
+    navMap: 'Atlas Map',
+    navTree: 'Skill Tree',
+    navCatalog: 'All Topics',
+    navBranches: 'Branches',
+    mastered: 'Mastered',
+    tabMap: 'Map',
+    tabTree: 'Tree',
+    tabCatalog: 'Catalog',
+    heroIntro: 'Algorithms, classic problems, Markdown notes, and spaced repetition.',
+    statBranches: 'Branches',
+    statTopics: 'Topics',
+    statMarked: 'Core Topics',
+    mapTitle: 'Knowledge Map',
+    mapSub: 'Pick a branch to explore its topics and practice problems.',
+    downloadClients: 'Clients',
+    mapCoreTitle: 'Algorithms',
+    mapCoreSub: 'View All',
+    coreChip: 'Core',
+    coreHint: 'Filterable in catalog and branches',
+    itemUnit: '',
+    onlyMarked: 'Core only',
+    allStates: 'All statuses',
+    todo: 'Not Started',
+    learning: 'Learning',
+    done: 'Mastered',
+    noMatchFilter: 'No topics match the current filter.',
+    allTopicsTitle: 'All Topics',
+    allTopicsSub: 'Browse notes and classic problems by branch.',
+    searchResults: 'Search Results',
+    clearSearch: 'Clear',
+    noSearchMatch: 'No matching topics found. Try an algorithm abbreviation or problem ID.',
+    reviewTitle: 'Review',
+    reviewSub: 'Recall the key idea before opening your notes.',
+    reviewDue: 'Due',
+    reviewLater: 'Scheduled',
+    reviewDone: 'All caught up',
+    reviewEmpty: 'Nothing to review yet',
+    reviewNext: 'Next review on ',
+    reviewEmptyDesc: 'Topics with notes or marked Learning / Mastered appear here automatically.',
+    browseCatalog: 'Browse Catalog',
+    reviewOtherDue: 'Other due topics',
+    reviewScheduled: 'Scheduled',
+    showNotes: 'View my notes',
+    reviewAgain: 'Again',
+    reviewRemembered: 'Remembered',
+    daysLater: 'd',
+    viewFullTopic: 'Open full topic',
+    noPersonalNotes: 'No personal notes written for this topic yet.',
+    viewInTree: 'View in Tree',
+    statusLabel: 'Status',
+    mdNotes: 'Markdown Notes',
+    edit: 'Edit',
+    preview: 'Preview',
+    downloadMd: 'Download .md',
+    importMd: 'Import .md',
+    autoSaved: 'Saved locally in browser',
+    savedLocal: 'Saved locally',
+    unsavedDraft: 'Unsaved draft — download .md',
+    references: 'References',
+    problems: 'Practice Problems',
+    subTopics: 'Subtopics',
+    openNote: 'Open Note',
+    wholeTree: 'Full Tree',
+    pickTopic: 'Pick a topic',
+    treeTitle: 'Skill Tree',
+    treeHintAll: 'Mark topics Mastered to light up leaves. Select a branch to zoom in.',
+    treeHintBranch: 'Select a leaf or topic to inspect its status.',
+    branchLabel: 'Branch',
+    topicLabel: 'Topic',
+    backupTitle: 'Note Backup',
+    backupDesc: 'Export on one device and import on another. Includes Markdown notes, progress status, and review schedules.',
+    exportBackup: 'Export Backup',
+    importBackup: 'Import Backup',
+    useText: 'Use Backup Text',
+    useTextDesc: 'Copy and paste JSON backup text directly if file transfer is inconvenient.',
+    jsonLabel: 'JSON Backup Text',
+    copyBackup: 'Copy Current Backup',
+    inspectText: 'Inspect Pasted Backup',
+    curTextLabel: 'Current Backup Text',
+    confirmImport: 'Confirm Import',
+    overwriteLocal: 'Overwrite conflicting local records',
+    applyImport: 'Apply Import',
+    cancel: 'Cancel',
+    downloadTitle: 'Download DivCon Clients',
+    releaseNotes: 'Release notes & SHA-256 checksums',
+  },
+  zh: {
+    brandSub: '算法知识图谱',
+    searchPh: '搜索知识点或题号',
+    review: '复习',
+    backup: '笔记备份',
+    browseBranches: '浏览分类',
+    navMap: '图谱总览',
+    navTree: '学习树',
+    navCatalog: '全部知识点',
+    navBranches: '知识分类',
+    mastered: '已掌握',
+    tabMap: '图谱',
+    tabTree: '学习树',
+    tabCatalog: '目录',
+    heroIntro: '查算法、练经典题，用 Markdown 记录，再按计划复习。',
+    statBranches: '个分支',
+    statTopics: '个知识点',
+    statMarked: '个核心知识点',
+    mapTitle: '知识地图',
+    mapSub: '选择一个分支，展开下属知识点。',
+    downloadClients: '下载客户端',
+    mapCoreTitle: '算法知识',
+    mapCoreSub: '查看全部',
+    coreChip: '核心',
+    coreHint: '可在目录中单独筛选',
+    itemUnit: ' 项',
+    onlyMarked: '只看核心',
+    allStates: '全部状态',
+    todo: '未开始',
+    learning: '学习中',
+    done: '已掌握',
+    noMatchFilter: '没有符合筛选条件的知识点。',
+    allTopicsTitle: '全部知识点',
+    allTopicsSub: '按知识分类查看笔记与练习。',
+    searchResults: '搜索结果',
+    clearSearch: '清除搜索',
+    noSearchMatch: '没有找到匹配的知识点。可以试试算法简称或题号。',
+    reviewTitle: '复习',
+    reviewSub: '先回想思路，再翻开笔记对照。',
+    reviewDue: '待复习',
+    reviewLater: '已排期',
+    reviewDone: '已完成当前复习',
+    reviewEmpty: '还没有复习内容',
+    reviewNext: '下次复习 ',
+    reviewEmptyDesc: '写过笔记或标记为学习中、已掌握的知识点会自动加入。',
+    browseCatalog: '浏览知识目录',
+    reviewOtherDue: '其他待复习',
+    reviewScheduled: '已排期',
+    showNotes: '查看我的笔记',
+    reviewAgain: '再看一次',
+    reviewRemembered: '记住了',
+    daysLater: ' 天后',
+    viewFullTopic: '查看完整知识点',
+    noPersonalNotes: '这个知识点还没有个人笔记。',
+    viewInTree: '在学习树中查看',
+    statusLabel: '学习状态',
+    mdNotes: 'Markdown 笔记',
+    edit: '编辑',
+    preview: '预览',
+    downloadMd: '下载 .md',
+    importMd: '导入 .md',
+    autoSaved: '自动保存到此浏览器',
+    savedLocal: '已保存到此浏览器',
+    unsavedDraft: '草稿尚未保存，请下载 .md',
+    references: '参考资料',
+    problems: '经典练习',
+    subTopics: '下属知识点',
+    openNote: '打开笔记',
+    wholeTree: '整棵树',
+    pickTopic: '选择知识点',
+    treeTitle: '学习树',
+    treeHintAll: '标为已掌握可点亮叶子。选分类可放大枝条。',
+    treeHintBranch: '选择叶子或知识点，查看学习状态。',
+    branchLabel: '知识分类',
+    topicLabel: '知识点',
+    backupTitle: '笔记备份',
+    backupDesc: '在电脑导出，在手机导入。备份包含 Markdown 笔记、学习状态与复习计划。',
+    exportBackup: '导出备份',
+    importBackup: '导入备份',
+    useText: '使用备份文本',
+    useTextDesc: '无法传文件时，可以复制备份文本，在另一台设备粘贴。',
+    jsonLabel: 'JSON 备份文本',
+    copyBackup: '复制当前备份',
+    inspectText: '检查粘贴的备份',
+    curTextLabel: '当前备份文本',
+    confirmImport: '确认导入',
+    overwriteLocal: '覆盖冲突的本机记录',
+    applyImport: '确认导入',
+    cancel: '取消导入',
+    downloadTitle: '下载 DivCon 客户端',
+    releaseNotes: '版本说明和 SHA-256 校验',
+  },
+};
+const ui = key => (UI[uiLang] || UI.en)[key] ?? key;
+const catLabel = cat => uiLang === 'en' ? (cat.nameEn || cat.name) : cat.name;
+const topicLabel = topic => uiLang === 'en' ? (topic.nameEn || topic.name) : topic.name;
+const groupLabel = (zh, en) => uiLang === 'en' ? (en || zh) : zh;
+const stateLabel = st => ui(st);
+const stateMap = () => ({ todo: ui('todo'), learning: ui('learning'), done: ui('done') });
+
+function applyThemeAndChrome() {
+  document.documentElement.setAttribute('data-theme', uiTheme);
+  document.documentElement.lang = uiLang === 'zh' ? 'zh-CN' : 'en';
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.content = uiTheme === 'dark' ? '#111317' : '#f6f7fc';
+  localStorage.setItem(THEME_KEY, uiTheme);
+  localStorage.setItem(LANG_KEY, uiLang);
+  byId('lang-button').textContent = uiLang === 'en' ? '中文' : 'EN';
+  byId('brand-sub').textContent = ui('brandSub');
+  search.placeholder = ui('searchPh');
+  byId('review-btn-text').textContent = ui('review');
+  byId('backup-btn-text').textContent = ui('backup');
+  byId('mobile-nav-text').textContent = ui('browseBranches');
+  byId('backup-title').textContent = ui('backupTitle');
+  byId('backup-desc').textContent = ui('backupDesc');
+  byId('export-backup-text').textContent = ui('exportBackup');
+  byId('import-backup-text').textContent = ui('importBackup');
+  byId('backup-text-summary').textContent = ui('useText');
+  byId('backup-text-desc').textContent = ui('useTextDesc');
+  byId('backup-text-label').textContent = ui('jsonLabel');
+  byId('copy-backup').textContent = ui('copyBackup');
+  byId('preview-backup-text').textContent = ui('inspectText');
+  byId('backup-copy-label').textContent = ui('curTextLabel');
+  byId('backup-preview-title').textContent = ui('confirmImport');
+  byId('backup-overwrite-text').textContent = ui('overwriteLocal');
+  byId('apply-backup').textContent = ui('applyImport');
+  byId('cancel-backup').textContent = ui('cancel');
+  byId('download-title').textContent = ui('downloadTitle');
+  byId('release-notes-link').textContent = ui('releaseNotes');
+}
 // Earlier app tabs rewrite the original key with only notes and states.
 const reviewStorageKey = storageKey + ':reviews';
 const stateNames = { todo: '未开始', learning: '学习中', done: '已掌握' };
@@ -66,7 +295,7 @@ const navigation = byId('navigation');
 const backupDialog = byId('backup-dialog');
 const routeFor = (type, id) => '#' + type + (id ? '/' + id : '');
 const currentStatus = topic => study.state[topic.id] || 'todo';
-const countText = number => number + ' 个知识点';
+const countText = number => uiLang === 'en' ? (number + (number === 1 ? ' topic' : ' topics')) : (number + ' 个知识点');
 const formatTint = id => '--tint:' + palette[id][0] + ';--tint-bg:' + palette[id][1];
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 let searchText = '';
@@ -321,13 +550,13 @@ function buildNavigation(route) {
   if (route.type === 'review' && !searchText) reviewLink.setAttribute('aria-current', 'page');
   else reviewLink.removeAttribute('aria-current');
   navigation.innerHTML =
-    '<a class="nav-item" href="#"' + (route.type === 'map' && !searchText ? ' aria-current="page"' : '') + '>' + icon('home') + '图谱总览</a>' +
-    '<a class="nav-item" href="#tree"' + (route.type === 'tree' && !searchText ? ' aria-current="page"' : '') + '>' + icon('tree') + '学习树</a>' +
-    '<a class="nav-item" href="#catalog"' + (route.type === 'catalog' && !searchText ? ' aria-current="page"' : '') + '>' + icon('list') + '全部知识点</a>' +
-    '<div class="nav-heading">知识分类</div>' +
+    '<a class="nav-item" href="#"' + (route.type === 'map' && !searchText ? ' aria-current="page"' : '') + '>' + icon('home') + ui('navMap') + '</a>' +
+    '<a class="nav-item" href="#tree"' + (route.type === 'tree' && !searchText ? ' aria-current="page"' : '') + '>' + icon('tree') + ui('navTree') + '</a>' +
+    '<a class="nav-item" href="#catalog"' + (route.type === 'catalog' && !searchText ? ' aria-current="page"' : '') + '>' + icon('list') + ui('navCatalog') + '</a>' +
+    '<div class="nav-heading">' + ui('navBranches') + '</div>' +
     categories.map(category =>
       '<a class="nav-item" href="' + routeFor('category', category.id) + '"' + (selectedCategory === category.id && !searchText ? ' aria-current="page"' : '') + '>' +
-      icon(category.icon) + '<span>' + category.name + '</span><span class="count">' + topicsByCategory.get(category.id).length + '</span></a>'
+      icon(category.icon) + '<span>' + encode(catLabel(category)) + '</span><span class="count">' + topicsByCategory.get(category.id).length + '</span></a>'
     ).join('');
   updateProgress();
 }
@@ -336,23 +565,23 @@ function updateProgress() {
   const done = Object.values(study.state).filter(value => value === 'done').length;
   const progress = byId('progress');
   progress.innerHTML =
-    '<div class="progress-label"><span>已掌握</span><span>' + done + ' / ' + topics.length + '</span></div>' +
-    '<div class="progress-track" role="progressbar" aria-label="已掌握知识点" aria-valuemin="0" aria-valuemax="' + topics.length +
+    '<div class="progress-label"><span>' + ui('mastered') + '</span><span>' + done + ' / ' + topics.length + '</span></div>' +
+    '<div class="progress-track" role="progressbar" aria-label="' + ui('mastered') + '" aria-valuemin="0" aria-valuemax="' + topics.length +
     '" aria-valuenow="' + done + '"><div class="progress-fill" style="width:' + (100 * done / topics.length) + '%"></div></div>';
 }
 
 function viewTabs(current) {
-  return '<div class="view-tabs" aria-label="总览显示方式">' +
-    '<a href="#"' + (current === 'map' ? ' aria-current="page"' : '') + '>' + icon('network') + ' 图谱</a>' +
-    '<a href="#tree"' + (current === 'tree' ? ' aria-current="page"' : '') + '>' + icon('tree') + ' 学习树</a>' +
-    '<a href="#catalog"' + (current === 'catalog' ? ' aria-current="page"' : '') + '>' + icon('list') + ' 目录</a></div>';
+  return '<div class="view-tabs" aria-label="View mode">' +
+    '<a href="#"' + (current === 'map' ? ' aria-current="page"' : '') + '>' + icon('network') + ' ' + ui('tabMap') + '</a>' +
+    '<a href="#tree"' + (current === 'tree' ? ' aria-current="page"' : '') + '>' + icon('tree') + ' ' + ui('tabTree') + '</a>' +
+    '<a href="#catalog"' + (current === 'catalog' ? ' aria-current="page"' : '') + '>' + icon('list') + ' ' + ui('tabCatalog') + '</a></div>';
 }
 
 function mapCard(id) {
   const category = categoryById.get(id);
   return '<a class="map-card" href="' + routeFor('category', id) + '" data-category="' + id + '" style="' + formatTint(id) + '">' +
-    '<span class="card-icon">' + icon(category.icon) + '</span><span>' + category.name +
-    '</span><small>' + topicsByCategory.get(id).length + ' 项</small></a>';
+    '<span class="card-icon">' + icon(category.icon) + '</span><span>' + encode(catLabel(category)) +
+    '</span><small>' + topicsByCategory.get(id).length + ui('itemUnit') + '</small></a>';
 }
 
 function buildMap() {
@@ -360,16 +589,16 @@ function buildMap() {
   const east = ['code', 'basic', 'sorting', 'search', 'dp', 'ds'];
   return '<section class="hero"><canvas aria-hidden="true"></canvas>' +
     '<h1>DivCon</h1>' +
-    '<p class="intro">查算法、练经典题，用 Markdown 记录，再按计划复习。</p>' +
-    '<div class="hero-totals"><div><strong>' + categories.length + '</strong><span>个分支</span></div><div><strong>' +
-    topics.length + '</strong><span>个知识点</span></div><div><strong>' + markedCount + '</strong><span>个红标知识点</span></div></div></section>' +
-    '<div class="page-heading"><div><h2>知识地图</h2><p>选择一个分支，展开下属知识点。</p></div>' +
+    '<p class="intro">' + ui('heroIntro') + '</p>' +
+    '<div class="hero-totals"><div><strong>' + categories.length + '</strong><span>' + ui('statBranches') + '</span></div><div><strong>' +
+    topics.length + '</strong><span>' + ui('statTopics') + '</span></div><div><strong>' + markedCount + '</strong><span>' + ui('statMarked') + '</span></div></div></section>' +
+    '<div class="page-heading"><div><h2>' + ui('mapTitle') + '</h2><p>' + ui('mapSub') + '</p></div>' +
     '<div class="home-actions">' + viewTabs('map') +
-    '<button class="button plain client-download" id="download-clients" type="button" aria-haspopup="dialog">' + icon('download') + ' 下载客户端</button></div></div>' +
-    '<section class="map" aria-label="十二个知识分支"><canvas aria-hidden="true"></canvas><div class="map-side">' + west.map(mapCard).join('') +
-    '</div><a class="map-core" href="#catalog">' + icon('network') + '<strong>算法知识</strong><small>查看全部</small></a>' +
+    '<button class="button plain client-download" id="download-clients" type="button" aria-haspopup="dialog">' + icon('download') + ' ' + ui('downloadClients') + '</button></div></div>' +
+    '<section class="map" aria-label="12 Algorithm Branches"><canvas aria-hidden="true"></canvas><div class="map-side">' + west.map(mapCard).join('') +
+    '</div><a class="map-core" href="#catalog">' + icon('network') + '<strong>' + ui('mapCoreTitle') + '</strong><small>' + ui('mapCoreSub') + '</small></a>' +
     '<div class="map-side">' + east.map(mapCard).join('') + '</div></section>' +
-    '<div class="map-footer"><span class="chip marked">红标</span><span>可在目录中单独筛选</span></div>';
+    '<div class="map-footer"><span class="chip marked">' + ui('coreChip') + '</span><span>' + ui('coreHint') + '</span></div>';
 }
 
 function canvasContext(canvas) {
@@ -437,13 +666,14 @@ function drawMap(highlight) {
     const rootX = (onLeft ? center.left : center.right) - frame.left;
     const dx = (x - rootX) * .61;
     const active = card === highlight;
-    ctx.strokeStyle = active ? palette[card.dataset.category][0] : '#a193d0a8';
+    const isDark = uiTheme === 'dark';
+    ctx.strokeStyle = active ? (isDark ? '#7ea8e8' : palette[card.dataset.category][0]) : (isDark ? '#323c4e' : '#a193d0a8');
     ctx.lineWidth = active ? 2.4 : 1.45;
     ctx.beginPath();
     ctx.moveTo(rootX, rootY);
     ctx.bezierCurveTo(rootX + dx, rootY, x - dx, y, x, y);
     ctx.stroke();
-    ctx.fillStyle = active ? palette[card.dataset.category][0] : '#a597d2';
+    ctx.fillStyle = active ? (isDark ? '#7ea8e8' : palette[card.dataset.category][0]) : (isDark ? '#4a5870' : '#a597d2');
     ctx.beginPath();
     ctx.arc(x, y, 2.2, 0, Math.PI * 2);
     ctx.fill();
@@ -464,7 +694,7 @@ function activateMap() {
 }
 
 function breadcrumb(parts) {
-  return '<nav class="breadcrumb" aria-label="当前位置"><a href="#">知识地图</a>' +
+  return '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#">' + ui('mapTitle') + '</a>' +
     parts.map(part => icon('chevron') + (part.href ? '<a href="' + part.href + '">' + encode(part.text) + '</a>' : '<span aria-current="page">' + encode(part.text) + '</span>')).join('') + '</nav>';
 }
 
@@ -475,7 +705,7 @@ function stateSelect(id, selected, options, label) {
 
 function filterControls(count) {
   return '<div class="filter-bar"><label class="filter"><input type="checkbox" id="marked-filter"' +
-    (markedOnly ? ' checked' : '') + '> 只看红标</label>' + stateSelect('state-filter', statusFilter, { all: '全部状态', ...stateNames }, '筛选学习状态') +
+    (markedOnly ? ' checked' : '') + '> ' + ui('onlyMarked') + '</label>' + stateSelect('state-filter', statusFilter, { all: ui('allStates'), ...stateMap() }, ui('statusLabel')) +
     '<span class="filter-count">' + countText(count) + '</span></div>';
 }
 
@@ -485,19 +715,21 @@ function filterTopics(list) {
 
 function topicRow(topic, includePath = false, destination = 'topic') {
   const status = currentStatus(topic);
+  const gText = groupLabel(topic.group, topic.groupEn);
   return '<a class="topic-row' + (topic.parent ? ' child' : '') + '" href="' + routeFor(destination, topic.id) + '"><span class="row-icon">' +
-    icon(topic.parent ? 'child' : 'file') + '</span><span class="item-name">' + encode(topic.name) + '</span>' +
-    (includePath ? '<span class="item-path">' + categoryById.get(topic.category).name + (topic.group ? ' / ' + topic.group : '') + '</span>' : '') +
+    icon(topic.parent ? 'child' : 'file') + '</span><span class="item-name">' + encode(topicLabel(topic)) + '</span>' +
+    (includePath ? '<span class="item-path">' + encode(catLabel(categoryById.get(topic.category))) + (gText ? ' / ' + encode(gText) : '') + '</span>' : '') +
     '<span class="row-status"></span>' +
-    (topic.marked ? '<span class="chip marked">红标</span>' : '') +
-    (status !== 'todo' ? '<span class="chip ' + status + '">' + stateNames[status] + '</span>' : '') + '</a>';
+    (topic.marked ? '<span class="chip marked">' + ui('coreChip') + '</span>' : '') +
+    (status !== 'todo' ? '<span class="chip ' + status + '">' + stateLabel(status) + '</span>' : '') + '</a>';
 }
 
 function groupListing(list) {
   const groups = new Map();
   for (const topic of list) {
-    if (!groups.has(topic.group)) groups.set(topic.group, []);
-    groups.get(topic.group).push(topic);
+    const key = groupLabel(topic.group, topic.groupEn);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(topic);
   }
   return Array.from(groups, ([name, items]) =>
     '<section class="topic-group">' + (name ? '<h3>' + encode(name) + '</h3>' : '') +
@@ -511,7 +743,7 @@ function empty(message) {
 
 function buildCatalog() {
   const filtered = markedOnly || statusFilter !== 'all';
-  return '<div class="page-heading"><div><h1>全部知识点</h1><p>按知识分类查看笔记与练习。</p></div>' + viewTabs('catalog') + '</div>' +
+  return '<div class="page-heading"><div><h1>' + ui('allTopicsTitle') + '</h1><p>' + ui('allTopicsSub') + '</p></div>' + viewTabs('catalog') + '</div>' +
     filterControls(filterTopics(topics).length) +
     (categories.map(category => {
       const list = filterTopics(topicsByCategory.get(category.id));
@@ -519,19 +751,20 @@ function buildCatalog() {
       const remember = filtered ? '' : ' data-catalog-category="' + category.id + '"';
       const open = filtered || expandedCatalog.has(category.id) ? ' open' : '';
       return '<details class="section-card"' + remember + open + '><summary>' +
-        icon('chevron') + icon(category.icon) + category.name + '<span class="count">' + countText(list.length) +
+        icon('chevron') + icon(category.icon) + encode(catLabel(category)) + '<span class="count">' + countText(list.length) +
         '</span></summary><div class="group-content">' + groupListing(list) + '</div></details>';
-    }).join('') || empty('没有符合筛选条件的知识点。'));
+    }).join('') || empty(ui('noMatchFilter')));
 }
 
 function buildCategory(id) {
   const category = categoryById.get(id);
   const all = topicsByCategory.get(id);
   const list = filterTopics(all);
-  return breadcrumb([{ text: category.name }]) + '<header class="section-card category-banner" style="' + formatTint(id) + '">' +
-    '<span class="title-icon">' + icon(category.icon) + '</span><div><h1>' + category.name + '</h1><p>' +
-    countText(all.length) + ' · ' + all.filter(item => item.marked).length + ' 个红标</p></div></header>' +
-    filterControls(list.length) + (list.length ? '<div class="section-card"><div>' + groupListing(list) + '</div></div>' : empty('没有符合筛选条件的知识点。'));
+  const markedInCat = all.filter(item => item.marked).length;
+  return breadcrumb([{ text: catLabel(category) }]) + '<header class="section-card category-banner" style="' + formatTint(id) + '">' +
+    '<span class="title-icon">' + icon(category.icon) + '</span><div><h1>' + encode(catLabel(category)) + '</h1><p>' +
+    countText(all.length) + ' · ' + markedInCat + (uiLang === 'en' ? ' core' : ' 个核心') + '</p></div></header>' +
+    filterControls(list.length) + (list.length ? '<div class="section-card"><div>' + groupListing(list) + '</div></div>' : empty(ui('noMatchFilter')));
 }
 
 function normalizeSearch(value) {
@@ -555,9 +788,9 @@ function buildResults(route) {
   const matches = lookup(searchText);
   const list = filterTopics(matches);
   const destination = route.type === 'tree' ? 'tree' : 'topic';
-  return '<div class="page-heading"><div><h1>搜索结果</h1><p>“' + encode(searchText) + '” 匹配 ' + countText(matches.length) + '</p></div>' +
-    '<button class="button plain" type="button" id="clear-search">' + icon('x') + ' 清除搜索</button></div>' + filterControls(list.length) +
-    (list.length ? '<div class="topic-list">' + list.map(topic => topicRow(topic, true, destination)).join('') + '</div>' : empty('没有找到匹配的知识点。可以试试算法简称或题号。'));
+  return '<div class="page-heading"><div><h1>' + ui('searchResults') + '</h1><p>“' + encode(searchText) + '” · ' + countText(matches.length) + '</p></div>' +
+    '<button class="button plain" type="button" id="clear-search">' + icon('x') + ' ' + ui('clearSearch') + '</button></div>' + filterControls(list.length) +
+    (list.length ? '<div class="topic-list">' + list.map(topic => topicRow(topic, true, destination)).join('') + '</div>' : empty(ui('noSearchMatch')));
 }
 
 function noteText(topic) {
@@ -581,18 +814,18 @@ function buildReview() {
   nextReviewDue = later.length ? study.reviews[later[0].id].due : undefined;
   scheduleReviewRefresh();
   const card = topic ? buildReviewCard(topic) : '<div class="section-card review-empty"><span class="review-symbol">' + icon('review') +
-    '</span><h2>' + (later.length ? '已完成当前复习' : '还没有复习内容') + '</h2><p>' +
-    (later.length ? '下次复习 ' + reviewDateFormat.format(study.reviews[later[0].id].due) : '写过笔记或标记为学习中、已掌握的知识点会自动加入。') +
-    '</p><a class="button plain" href="#catalog">浏览知识目录</a></div>';
-  const more = due.length > 1 ? '<details class="review-list section-card"><summary>' + icon('chevron') + '其他待复习</summary><ul>' +
+    '</span><h2>' + (later.length ? ui('reviewDone') : ui('reviewEmpty')) + '</h2><p>' +
+    (later.length ? ui('reviewNext') + reviewDateFormat.format(study.reviews[later[0].id].due) : ui('reviewEmptyDesc')) +
+    '</p><a class="button plain" href="#catalog">' + ui('browseCatalog') + '</a></div>';
+  const more = due.length > 1 ? '<details class="review-list section-card"><summary>' + icon('chevron') + ui('reviewOtherDue') + '</summary><ul>' +
     due.filter(item => item !== topic).map(item => '<li><button type="button" data-review-select="' + item.id + '">' +
-      encode(item.name) + icon('chevron') + '</button></li>').join('') + '</ul></details>' : '';
-  const laterList = later.length ? '<details class="review-list section-card"><summary>' + icon('chevron') + '已排期</summary><ul>' +
-    later.map(item => '<li><a href="' + routeFor('topic', item.id) + '"><span>' + encode(item.name) + '</span><span>' +
+      encode(topicLabel(item)) + icon('chevron') + '</button></li>').join('') + '</ul></details>' : '';
+  const laterList = later.length ? '<details class="review-list section-card"><summary>' + icon('chevron') + ui('reviewScheduled') + '</summary><ul>' +
+    later.map(item => '<li><a href="' + routeFor('topic', item.id) + '"><span>' + encode(topicLabel(item)) + '</span><span>' +
       reviewDateFormat.format(study.reviews[item.id].due) + '</span></a></li>').join('') + '</ul></details>' : '';
-  return '<section class="review-view" aria-labelledby="review-title"><header class="review-header"><div><h1 id="review-title" tabindex="-1">复习</h1>' +
-    '<p>先回想思路，再翻开笔记对照。</p></div><div class="review-totals"><span><strong>' + due.length +
-    '</strong> 待复习</span><span><strong>' + later.length + '</strong> 已排期</span></div></header>' + card + more + laterList + '</section>';
+  return '<section class="review-view" aria-labelledby="review-title"><header class="review-header"><div><h1 id="review-title" tabindex="-1">' + ui('reviewTitle') + '</h1>' +
+    '<p>' + ui('reviewSub') + '</p></div><div class="review-totals"><span><strong>' + due.length +
+    '</strong> ' + ui('reviewDue') + '</span><span><strong>' + later.length + '</strong> ' + ui('reviewLater') + '</span></div></header>' + card + more + laterList + '</section>';
 }
 
 function scheduleReviewRefresh() {
@@ -626,13 +859,13 @@ function refreshDueReviews() {
 function buildReviewCard(topic) {
   const category = categoryById.get(topic.category);
   const expectedStep = nextReviewStep(study.reviews[topic.id]);
-  return '<article class="review-card section-card"><p class="review-category">' + icon(category.icon) + ' ' + category.name + '</p>' +
-    '<h2 id="review-topic" tabindex="-1">' + encode(topic.name) + '</h2><details class="review-note"><summary>' + icon('chevron') +
-    '查看我的笔记</summary><div id="review-note-content" class="note-preview"></div></details>' +
-    '<div class="review-actions"><button class="button plain" type="button" data-review-grade="again" data-topic="' + topic.id + '">再看一次 <small>1 天后</small></button>' +
+  return '<article class="review-card section-card"><p class="review-category">' + icon(category.icon) + ' ' + encode(catLabel(category)) + '</p>' +
+    '<h2 id="review-topic" tabindex="-1">' + encode(topicLabel(topic)) + '</h2><details class="review-note"><summary>' + icon('chevron') +
+    ui('showNotes') + '</summary><div id="review-note-content" class="note-preview"></div></details>' +
+    '<div class="review-actions"><button class="button plain" type="button" data-review-grade="again" data-topic="' + topic.id + '">' + ui('reviewAgain') + ' <small>1' + ui('daysLater') + '</small></button>' +
     '<button class="button primary" type="button" data-review-grade="remembered" data-topic="' + topic.id +
-    '">记住了 <small>' + reviewIntervals[expectedStep] + ' 天后</small></button></div>' +
-    '<a class="review-topic-link" href="' + routeFor('topic', topic.id) + '">查看完整知识点 ' + icon('chevron') +
+    '">' + ui('reviewRemembered') + ' <small>' + reviewIntervals[expectedStep] + ui('daysLater') + '</small></button></div>' +
+    '<a class="review-topic-link" href="' + routeFor('topic', topic.id) + '">' + ui('viewFullTopic') + ' ' + icon('chevron') +
     '</a></article>';
 }
 
@@ -642,7 +875,7 @@ function nextReviewStep(previous) {
 
 function resourceCard(title, iconName, list, isProblem) {
   return '<section class="resource-card"><div class="resource-heading"><h2>' + icon(iconName) + encode(title) +
-    '</h2>' + (isProblem ? '<span class="resource-label">' + list.length + ' 道</span>' : '') + '</div><ul class="resource-list">' +
+    '</h2>' + (isProblem ? '<span class="resource-label">' + list.length + (uiLang === 'en' ? '' : ' 道') + '</span>' : '') + '</div><ul class="resource-list">' +
     list.map(item => '<li><a class="resource-link" href="' + encode(item.url) + '" target="_blank" rel="noopener noreferrer"><span><span class="resource-source">' +
       encode(item.source + (item.code ? ' · ' + item.code : '')) + '</span><strong>' + encode(item.title) + '</strong></span>' + icon('link') + '</a></li>').join('') +
     '</ul></section>';
@@ -652,22 +885,23 @@ function buildTopic(topic) {
   const category = categoryById.get(topic.category);
   const parent = topicById.get(topic.parent);
   const children = topics.filter(item => item.parent === topic.id);
-  const path = [{ text: category.name, href: routeFor('category', category.id) }];
-  if (parent) path.push({ text: parent.name, href: routeFor('topic', parent.id) });
-  path.push({ text: topic.name });
-  return breadcrumb(path) + '<header class="topic-heading"><div><div class="topic-title"><h1>' + encode(topic.name) + '</h1>' +
-    (topic.marked ? '<span class="chip marked">红标</span>' : '') + '</div><p>' +
-    encode([category.name, topic.group].filter(Boolean).join(' · ')) + '</p></div>' +
+  const path = [{ text: catLabel(category), href: routeFor('category', category.id) }];
+  if (parent) path.push({ text: topicLabel(parent), href: routeFor('topic', parent.id) });
+  path.push({ text: topicLabel(topic) });
+  const gText = groupLabel(topic.group, topic.groupEn);
+  return breadcrumb(path) + '<header class="topic-heading"><div><div class="topic-title"><h1>' + encode(topicLabel(topic)) + '</h1>' +
+    (topic.marked ? '<span class="chip marked">' + ui('coreChip') + '</span>' : '') + '</div><p>' +
+    encode([catLabel(category), gText, uiLang === 'en' ? topic.name : topic.nameEn].filter(Boolean).join(' · ')) + '</p></div>' +
     '<div class="topic-controls"><a class="button plain" href="' + routeFor('tree', topic.id) + '">' + icon('tree') +
-    ' 在学习树中查看</a><label class="filter">学习状态 ' + stateSelect('topic-state', currentStatus(topic), stateNames, '学习状态') + '</label></div></header>' +
+    ' ' + ui('viewInTree') + '</a><label class="filter">' + ui('statusLabel') + ' ' + stateSelect('topic-state', currentStatus(topic), stateMap(), ui('statusLabel')) + '</label></div></header>' +
     '<div class="topic-area"><section class="paper"><div class="paper-head"><h2>' + icon('file') +
-    'Markdown 笔记</h2><div class="editor-tabs" aria-label="笔记视图"><button type="button" id="edit-note">编辑</button>' +
-    '<button type="button" id="preview-note">预览</button></div></div><textarea class="note-field" id="note-field" aria-label="' +
-    encode(topic.name) + '的 Markdown 笔记" spellcheck="false"></textarea><div class="note-preview" id="note-preview" hidden></div>' +
-    '<div class="paper-footer"><button class="button plain" id="download-md" type="button">' + icon('download') + ' 下载 .md</button>' +
-    '<button class="button plain" id="import-md" type="button">' + icon('upload') + ' 导入 .md</button><span class="saved" id="save-feedback" aria-live="polite">自动保存到此浏览器</span></div></section>' +
-    '<aside class="resource-stack" id="topic-resources" aria-label="参考资料与经典练习" hidden></aside></div>' +
-    (children.length ? '<section class="topic-links"><h2>下属知识点</h2><div class="topic-list">' + children.map(item => topicRow(item)).join('') + '</div></section>' : '');
+    ui('mdNotes') + '</h2><div class="editor-tabs" aria-label="Note mode"><button type="button" id="edit-note">' + ui('edit') + '</button>' +
+    '<button type="button" id="preview-note">' + ui('preview') + '</button></div></div><textarea class="note-field" id="note-field" aria-label="' +
+    encode(topicLabel(topic)) + '" spellcheck="false"></textarea><div class="note-preview" id="note-preview" hidden></div>' +
+    '<div class="paper-footer"><button class="button plain" id="download-md" type="button">' + icon('download') + ' ' + ui('downloadMd') + '</button>' +
+    '<button class="button plain" id="import-md" type="button">' + icon('upload') + ' ' + ui('importMd') + '</button><span class="saved" id="save-feedback" aria-live="polite">' + ui('autoSaved') + '</span></div></section>' +
+    '<aside class="resource-stack" id="topic-resources" aria-label="Resources" hidden></aside></div>' +
+    (children.length ? '<section class="topic-links"><h2>' + ui('subTopics') + '</h2><div class="topic-list">' + children.map(item => topicRow(item)).join('') + '</div></section>' : '');
 }
 
 function safeMarkdown(value) {
@@ -707,8 +941,8 @@ function showTopicResources(topic, preview) {
   const shown = new Set(preview.hidden ? [] : Array.from(preview.querySelectorAll('a[href]'), link => link.href));
   const references = topic.references.filter(item => !shown.has(new URL(item.url).href));
   const problems = topic.problems.filter(item => !shown.has(new URL(item.url).href));
-  resources.innerHTML = (references.length ? resourceCard('参考资料', 'book', references, false) : '') +
-    (problems.length ? resourceCard('经典练习', 'target', problems, true) : '');
+  resources.innerHTML = (references.length ? resourceCard(ui('references'), 'book', references, false) : '') +
+    (problems.length ? resourceCard(ui('problems'), 'target', problems, true) : '');
   resources.hidden = !references.length && !problems.length;
   resources.parentElement.classList.toggle('topic-area--reading', resources.hidden);
 }
@@ -797,9 +1031,9 @@ function render(options = {}) {
     main.innerHTML = buildMap();
     activateMap();
   }
-  const title = searchText ? '搜索' : route.type === 'topic' ? topicById.get(route.id).name :
-    route.type === 'category' ? categoryById.get(route.id).name : route.type === 'review' ? '复习' :
-    route.type === 'tree' ? '学习树' : '';
+  const title = searchText ? ui('searchResults') : route.type === 'topic' ? topicLabel(topicById.get(route.id)) :
+    route.type === 'category' ? catLabel(categoryById.get(route.id)) : route.type === 'review' ? ui('reviewTitle') :
+    route.type === 'tree' ? ui('treeTitle') : '';
   document.title = title ? title + ' · DivCon' : 'DivCon';
   if (options.top) window.scrollTo(0, 0);
   if (options.focus) main.focus({ preventScroll: true });
@@ -1097,4 +1331,16 @@ window.addEventListener('storage', event => {
   render();
 });
 
+byId('lang-button').addEventListener('click', () => {
+  uiLang = uiLang === 'en' ? 'zh' : 'en';
+  applyThemeAndChrome();
+  render();
+});
+byId('theme-button').addEventListener('click', () => {
+  uiTheme = uiTheme === 'dark' ? 'light' : 'dark';
+  applyThemeAndChrome();
+  render();
+});
+
+applyThemeAndChrome();
 render();

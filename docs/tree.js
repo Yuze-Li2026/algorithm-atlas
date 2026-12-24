@@ -24,7 +24,7 @@ function treeTransform(branch) {
 function treeLeaf(topic, branch, selected) {
   const [x, y, tilt] = window.ATLAS.tree[topic.id];
   const status = currentStatus(topic);
-  const label = topic.name + ' · ' + stateNames[status];
+  const label = topicLabel(topic) + ' · ' + stateLabel(status);
   const visible = !branch || branch === topic.category;
   return '<a class="tree-leaf' + (status === 'done' ? ' tree-leaf-done' : '') + (selected === topic.id ? ' tree-leaf-current' : '') +
     (visible ? '' : ' tree-leaf-away') + '" href="' + routeFor('tree', topic.id) + '" data-tree-leaf="' + topic.id +
@@ -37,26 +37,26 @@ function treeDetail({ topic }) {
   if (!topic) return '';
   const status = currentStatus(topic);
   return '<section class="tree-detail" id="tree-detail" tabindex="-1" aria-labelledby="tree-detail-title"><div>' +
-    '<p>' + encode(categoryById.get(topic.category).name) + ' · ' + stateNames[status] + '</p>' +
-    '<h2 id="tree-detail-title">' + encode(topic.name) + '</h2></div>' +
-    '<a href="' + routeFor('topic', topic.id) + '" class="button plain">打开笔记 ' + icon('chevron') + '</a></section>';
+    '<p>' + encode(catLabel(categoryById.get(topic.category))) + ' · ' + stateLabel(status) + '</p>' +
+    '<h2 id="tree-detail-title">' + encode(topicLabel(topic)) + '</h2></div>' +
+    '<a href="' + routeFor('topic', topic.id) + '" class="button plain">' + ui('openNote') + ' ' + icon('chevron') + '</a></section>';
 }
 
 function buildTree(route) {
   const { branch, topic } = route;
   const done = topics.filter(item => currentStatus(item) === 'done').length;
-  const branches = { '': '整棵树', ...Object.fromEntries(categories.map(category => [category.id, encode(category.name)])) };
-  const topicOptions = branch ? { '': '选择知识点', ...Object.fromEntries(
-    topicsByCategory.get(branch).map(item => [item.id, encode(item.name)])) } : null;
-  return '<div class="page-heading tree-heading"><h1>学习树</h1>' + viewTabs('tree') + '</div>' +
-    '<div class="tree-panel"><div class="tree-settings"><div class="tree-progress"><span>已掌握</span>' +
+  const branches = { '': ui('wholeTree'), ...Object.fromEntries(categories.map(category => [category.id, encode(catLabel(category))])) };
+  const topicOptions = branch ? { '': ui('pickTopic'), ...Object.fromEntries(
+    topicsByCategory.get(branch).map(item => [item.id, encode(topicLabel(item))])) } : null;
+  return '<div class="page-heading tree-heading"><h1>' + ui('treeTitle') + '</h1>' + viewTabs('tree') + '</div>' +
+    '<div class="tree-panel"><div class="tree-settings"><div class="tree-progress"><span>' + ui('mastered') + '</span>' +
     '<div class="tree-total"><strong>' + done + '</strong><span> / ' + topics.length + '</span></div>' +
-    '<div class="tree-progress-track" role="progressbar" aria-label="已掌握知识点" aria-valuemin="0" aria-valuemax="' + topics.length +
+    '<div class="tree-progress-track" role="progressbar" aria-label="' + ui('mastered') + '" aria-valuemin="0" aria-valuemax="' + topics.length +
     '" aria-valuenow="' + done + '"><div style="width:' + (100 * done / topics.length) + '%"></div></div></div>' +
-    '<p class="tree-instructions">' + (branch ? '选择叶子或知识点，查看学习状态。' : '标为已掌握可点亮叶子。选分类可放大枝条。') + '</p>' +
-    '<div class="tree-selects"><label>知识分类' + stateSelect('tree-category', branch, branches, '知识分类') + '</label>' +
-    (topicOptions ? '<label>知识点' + stateSelect('tree-topic', topic?.id || '', topicOptions, '树上的知识点') + '</label>' : '') + '</div></div>' +
-    '<div class="tree-stage' + (branch ? ' tree-stage-focused' : '') + '" id="tree-stage" aria-label="学习进度图"><div class="tree-scene"' + treeTransform(branch) + '>' +
+    '<p class="tree-instructions">' + (branch ? ui('treeHintBranch') : ui('treeHintAll')) + '</p>' +
+    '<div class="tree-selects"><label>' + ui('branchLabel') + stateSelect('tree-category', branch, branches, ui('branchLabel')) + '</label>' +
+    (topicOptions ? '<label>' + ui('topicLabel') + stateSelect('tree-topic', topic?.id || '', topicOptions, ui('topicLabel')) + '</label>' : '') + '</div></div>' +
+    '<div class="tree-stage' + (branch ? ' tree-stage-focused' : '') + '" id="tree-stage" aria-label="' + ui('treeTitle') + '"><div class="tree-scene"' + treeTransform(branch) + '>' +
     topics.map(item => treeLeaf(item, branch, topic?.id)).join('') + '</div>' +
     '<div class="tree-tooltip" id="tree-tooltip" aria-hidden="true" hidden><strong></strong><span></span></div></div>' +
     treeDetail(route) + '</div>';
@@ -76,8 +76,8 @@ function showTreeTooltip(stage, tooltip, leaf) {
   const topic = topicById.get(leaf.dataset.treeLeaf);
   const rect = stage.getBoundingClientRect();
   const marker = leaf.getBoundingClientRect();
-  tooltip.firstElementChild.textContent = topic.name;
-  tooltip.lastElementChild.textContent = categoryById.get(topic.category).name + ' · ' + stateNames[currentStatus(topic)];
+  tooltip.firstElementChild.textContent = topicLabel(topic);
+  tooltip.lastElementChild.textContent = catLabel(categoryById.get(topic.category)) + ' · ' + stateLabel(currentStatus(topic));
   tooltip.hidden = false;
   const x = marker.left - rect.left + marker.width / 2;
   const y = marker.top - rect.top + marker.height / 2;
