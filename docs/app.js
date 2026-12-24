@@ -18,8 +18,14 @@ const storageSuffix = '-atlas:v1';
 const storageKey = 'algorithm' + storageSuffix;
 const LANG_KEY = 'divcon_lang_v1';
 const THEME_KEY = 'divcon_theme_v1';
-let uiLang = localStorage.getItem(LANG_KEY) || 'en';
-let uiTheme = localStorage.getItem(THEME_KEY) || 'dark';
+function readPref(key, fallback) {
+  try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+}
+function writePref(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+let uiLang = readPref(LANG_KEY, 'en');
+let uiTheme = readPref(THEME_KEY, 'dark');
 
 const UI = {
   en: {
@@ -219,8 +225,8 @@ function applyThemeAndChrome() {
   document.documentElement.lang = uiLang === 'zh' ? 'zh-CN' : 'en';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.content = uiTheme === 'dark' ? '#111317' : '#f6f7fc';
-  localStorage.setItem(THEME_KEY, uiTheme);
-  localStorage.setItem(LANG_KEY, uiLang);
+  writePref(THEME_KEY, uiTheme);
+  writePref(LANG_KEY, uiLang);
   byId('lang-button').textContent = uiLang === 'en' ? '中文' : 'EN';
   byId('brand-sub').textContent = ui('brandSub');
   search.placeholder = ui('searchPh');

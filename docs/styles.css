@@ -492,4 +492,6 @@ details.section-card summary .count { margin-left: auto; color: var(--faint); fo
 [data-theme="dark"] .toast { background: #1e2430; border: 1px solid #333e52; color: var(--ink); }
 @media (max-width: 620px) {
   .topbar { grid-template-columns: minmax(0, 1fr) auto auto auto auto; }
+  .brand-text small { display: none; }
+  #review-button, #backup-button, #lang-button, #theme-button { min-height: 38px; padding-inline: 7px; font-size: 13px; }
 }
