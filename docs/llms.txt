@@ -1,0 +1,28 @@
+# DivCon (algorithm-atlas)
+
+> Interactive Data Structures & Algorithms learning atlas covering 12 branches and 135 topics with Markdown note templates, curated classic problems, interactive skill tree, and spaced repetition.
+
+- Live Web App (PWA, offline-capable): https://yuze-li2026.github.io/algorithm-atlas/
+- GitHub Repository: https://github.com/Yuze-Li2026/algorithm-atlas
+- Native Installers (Android APK & Windows x64 MSI): https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest
+- License: MIT
+
+## 12 Branches (135 Topics)
+1. Programming Foundations
+2. Core Algorithms (Binary Search, Greedy, Prefix Sum, Two Pointers, Bitwise)
+3. Sorting (Merge Sort, Quicksort, Bucket Sort)
+4. Search (DFS, BFS, Backtracking, Pruning)
+5. Dynamic Programming (Linear, Knapsack, Interval, Tree, Bitmask DP)
+6. Data Structures (DSU, Heap, Fenwick Tree, Segment Tree)
+7. Graph Theory (Shortest Path, MST, Topological Sort, SCC)
+8. Strings (KMP, Trie, Hashing)
+9. Computational Geometry
+10. Combinatorics
+11. Mathematics & Number Theory
+12. Game Theory (Nim, Sprague-Grundy)
+
+## Related Self-Study Repositories by Yuze-Li2026
+- MIT 6.042J Discrete Mathematics: https://github.com/Yuze-Li2026/discrete-mathematics
+- MIT 18.06 Linear Algebra Knowledge Graph: https://github.com/Yuze-Li2026/linear-algebra-map
+- Statistical Learning Method (Li Hang) in Pure NumPy: https://github.com/Yuze-Li2026/stat-learning-numpy
+- Machine Learning Dojo (15 Pure-NumPy Units, Linear Regression to Micro-GPT): https://github.com/Yuze-Li2026/machine-learning-dojo
