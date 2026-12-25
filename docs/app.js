@@ -117,7 +117,7 @@ const UI = {
     overwriteLocal: 'Overwrite conflicting local records',
     applyImport: 'Apply Import',
     cancel: 'Cancel',
-    downloadTitle: 'Download DivCon Clients',
+    downloadTitle: 'Download Offline Clients',
     releaseNotes: 'Release notes & SHA-256 checksums',
     offlineBanner: 'Offline mode · Graph, notes, and review remain available.',
     updateReady: 'A new version is ready.',
@@ -131,7 +131,7 @@ const UI = {
     msgReviewDays: ' day(s).',
     msgReviewSaveFail: 'Could not save review progress. Please export a backup.',
     msgBackupEmpty: 'This backup contains no records to import.',
-    msgBackupBad: 'Could not read backup. Please use a complete DivCon JSON backup.',
+    msgBackupBad: 'Could not read backup. Please use a complete Algorithm Atlas JSON backup.',
     msgBackupExported: 'JSON backup generated. Check your downloads.',
     msgBackupCopied: 'Backup text copied to clipboard.',
     msgBackupManualCopy: 'Please use your system copy shortcut to copy the selected text.',
@@ -232,7 +232,7 @@ const UI = {
     overwriteLocal: '覆盖冲突的本机记录',
     applyImport: '确认导入',
     cancel: '取消导入',
-    downloadTitle: '下载 DivCon 客户端',
+    downloadTitle: '下载离线客户端',
     releaseNotes: '版本说明和 SHA-256 校验',
     offlineBanner: '离线模式 · 图谱、笔记和复习可用，外部链接需要联网。',
     updateReady: '新版已准备好。',
@@ -246,7 +246,7 @@ const UI = {
     msgReviewDays: ' 天后。',
     msgReviewSaveFail: '无法保存复习记录，请导出备份。',
     msgBackupEmpty: '这份备份没有可导入的记录。',
-    msgBackupBad: '无法读取备份。请使用 DivCon 或旧版图谱导出的完整 JSON。',
+    msgBackupBad: '无法读取备份。请使用算法知识图谱导出的完整 JSON 备份。',
     msgBackupExported: '已生成 JSON 备份。请在下载中查找。',
     msgBackupCopied: '备份文本已复制。',
     msgBackupManualCopy: '请使用系统的复制功能复制已选中的文本。',
@@ -1101,7 +1101,8 @@ function render(options = {}) {
   const title = searchText ? ui('searchResults') : route.type === 'topic' ? topicLabel(topicById.get(route.id)) :
     route.type === 'category' ? catLabel(categoryById.get(route.id)) : route.type === 'review' ? ui('reviewTitle') :
     route.type === 'tree' ? ui('treeTitle') : '';
-  document.title = title ? title + ' · DivCon' : 'DivCon';
+  const siteName = uiLang === 'zh' ? '算法知识图谱' : 'Algorithm Atlas';
+  document.title = title ? title + ' · ' + siteName : siteName;
   if (options.top) window.scrollTo(0, 0);
   if (options.focus) main.focus({ preventScroll: true });
   if (options.control) byId(options.control)?.focus();
@@ -1279,7 +1280,7 @@ backupDialog.addEventListener('close', () => {
   backupText.closest('details').open = false;
 });
 byId('export-backup').addEventListener('click', async () => {
-  const result = await download('DivCon-backup.json', backupJSON(), 'application/json');
+  const result = await download('algorithm-atlas-backup.json', backupJSON(), 'application/json');
   const message = result === 'download' ? ui('msgBackupExported') : exportMessage(result);
   if (backupDialog.open) backupFeedback.textContent = message;
   else showToast(message);

@@ -5,7 +5,7 @@
 <line x1="1" y1="57" x2="1119" y2="57" stroke="#e4ded3" stroke-width="1.2"/>
 <rect x="24" y="15" width="26" height="26" rx="5" fill="#1b3b6f"/>
 <text x="37" y="33.5" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-style="italic" font-weight="700" font-size="15.5" fill="#ffffff">Δ</text>
-<text x="60" y="29" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-weight="700" font-size="15.5" fill="#1c1917">DivCon (algorithm-atlas) · Interactive Algorithms &amp; Data Structures Atlas</text>
+<text x="60" y="29" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-weight="700" font-size="15.5" fill="#1c1917">Algorithm Atlas · Interactive Data Structures &amp; Algorithms Map</text>
 <text x="60" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78716c">12 大知识分支 · 135 知识点学习树 · Markdown 笔记模板 · 间隔复习 · 离线多端客户端</text>
 <rect x="950.7" y="18" width="145.3" height="22" rx="4" fill="#f4f1ea" stroke="#e4ded3" stroke-width="1"/>
 <text x="1023.4" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.8" fill="#0f766e">WEB · ANDROID · WIN</text>

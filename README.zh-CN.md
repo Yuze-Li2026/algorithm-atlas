@@ -1,4 +1,4 @@
-# DivCon · 算法与数据结构交互知识图谱
+# 算法知识图谱（algorithm-atlas）
 
 > [English](README.md) · **中文** · [在线网页版 (GitHub Pages)](https://yuze-li2026.github.io/algorithm-atlas/) · [下载客户端 (Release)](https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest)
 
@@ -20,7 +20,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divcon-12-branches-dark.svg" />
-  <img src="assets/divcon-12-branches.svg" alt="DivCon 12-Branch 135-Topic Algorithm Atlas" width="100%" />
+  <img src="assets/divcon-12-branches.svg" alt="Algorithm Atlas 12-Branch 135-Topic Knowledge Map" width="100%" />
 </picture>
 
 ## 覆盖的 12 大算法与数据结构分支（135 知识点）
@@ -70,7 +70,7 @@ GitHub Pages 从 `main` 分支的 `docs/` 发布。修改网站文件后，运�
 | --- | --- | --- |
 | 数学基础 | [discrete-mathematics](https://github.com/Yuze-Li2026/discrete-mathematics) | MIT 6.042J 离散数学 25 讲中文讲义、速查表、习题与 Python 校验脚本 |
 | 数学基础 | [linear-algebra-map](https://github.com/Yuze-Li2026/linear-algebra-map) | MIT 18.06（Gilbert Strang）线性代数 30 篇 Obsidian 知识图谱与前置依赖有向图 |
-| 算法与数据结构 | [algorithm-atlas](https://github.com/Yuze-Li2026/algorithm-atlas) | DivCon 交互式算法学习图谱（12 分支、135 知识点、间隔复习、Web / Android / Windows） |
+| 算法与数据结构 | [algorithm-atlas](https://github.com/Yuze-Li2026/algorithm-atlas) | 交互式算法与数据结构知识图谱（12 分支、135 知识点、间隔复习、Web / Android / Windows） |
 | 统计学习 | [stat-learning-numpy](https://github.com/Yuze-Li2026/stat-learning-numpy) | 李航《统计学习方法》（第 2 版）19 章纯 NumPy 从零复现、推导笔记与测试套件 |
 | 现代 ML 与 LLM | [machine-learning-dojo](https://github.com/Yuze-Li2026/machine-learning-dojo) | 15 个递进式纯 NumPy 实操单元（线性回归至 Micro-GPT）与 Pyodide 在线计算可视化 |
 
