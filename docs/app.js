@@ -270,7 +270,7 @@ function applyThemeAndChrome() {
   document.documentElement.setAttribute('data-theme', uiTheme);
   document.documentElement.lang = uiLang === 'zh' ? 'zh-CN' : 'en';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.content = uiTheme === 'dark' ? '#111317' : '#f6f7fc';
+  if (metaTheme) metaTheme.content = uiTheme === 'dark' ? '#111317' : '#f8f7f3';
   writePref(THEME_KEY, uiTheme);
   writePref(LANG_KEY, uiLang);
   byId('lang-button').textContent = uiLang === 'en' ? '中文' : 'EN';
@@ -684,7 +684,7 @@ function drawHero() {
   const y = height * .57;
   const size = Math.min(width * .27, height * .66);
   const isDark = uiTheme === 'dark';
-  ctx.strokeStyle = isDark ? 'rgba(126, 168, 232, 0.14)' : 'rgba(148, 184, 236, 0.16)';
+  ctx.strokeStyle = isDark ? 'rgba(126, 168, 232, 0.14)' : 'rgba(27, 59, 111, 0.09)';
   ctx.lineWidth = 1;
   for (let scale = .47; scale <= 1.36; scale += .22) {
     ctx.beginPath();
@@ -694,7 +694,7 @@ function drawHero() {
   const coords = [[.18, .55], [.3, .28], [.43, .66], [.55, .18], [.54, .49], [.62, .86],
     [.73, .34], [.75, .57], [.88, .19], [.91, .69], [.8, .88], [.97, .44]];
   const edges = [[0,1],[0,2],[1,3],[1,4],[2,4],[2,5],[3,6],[4,6],[4,7],[5,7],[5,10],[6,7],[6,8],[7,9],[7,10],[8,11],[9,11],[9,10]];
-  ctx.strokeStyle = isDark ? 'rgba(126, 168, 232, 0.28)' : 'rgba(148, 184, 236, 0.34)';
+  ctx.strokeStyle = isDark ? 'rgba(126, 168, 232, 0.28)' : 'rgba(27, 59, 111, 0.20)';
   for (const [from, to] of edges) {
     ctx.beginPath();
     ctx.moveTo(coords[from][0] * width, coords[from][1] * height);
@@ -702,11 +702,13 @@ function drawHero() {
     ctx.stroke();
   }
   coords.forEach(([px, py], index) => {
-    const radius = index === 7 ? 6.5 : index % 3 === 0 ? 3.7 : 2.5;
+    const radius = index === 7 ? 5.5 : index % 3 === 0 ? 3.2 : 2.3;
     ctx.beginPath();
-    ctx.fillStyle = index === 7 ? '#cfe0fa' : '#8cb4ec';
-    ctx.shadowColor = '#7ea8e8';
-    ctx.shadowBlur = index === 7 ? 14 : 5;
+    ctx.fillStyle = isDark
+      ? (index === 7 ? '#cfe0fa' : '#8cb4ec')
+      : (index === 7 ? '#1b3b6f' : '#6c8ab5');
+    ctx.shadowColor = isDark ? '#7ea8e8' : 'rgba(27, 59, 111, 0.28)';
+    ctx.shadowBlur = isDark ? (index === 7 ? 14 : 5) : (index === 7 ? 8 : 0);
     ctx.arc(px * width, py * height, radius, 0, 2 * Math.PI);
     ctx.fill();
   });
