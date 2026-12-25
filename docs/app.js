@@ -17,7 +17,7 @@ const markedCount = topics.filter(topic => topic.marked).length;
 const storageSuffix = '-atlas:v1';
 const storageKey = 'algorithm' + storageSuffix;
 const LANG_KEY = 'divcon_lang_v1';
-const THEME_KEY = 'divcon_theme_v1';
+const THEME_KEY = 'divcon_theme_v2';
 function readPref(key, fallback) {
   try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
 }
@@ -25,7 +25,7 @@ function writePref(key, value) {
   try { localStorage.setItem(key, value); } catch {}
 }
 let uiLang = readPref(LANG_KEY, 'en');
-let uiTheme = readPref(THEME_KEY, 'dark');
+let uiTheme = readPref(THEME_KEY, 'light');
 
 const UI = {
   en: {
@@ -684,7 +684,7 @@ function drawHero() {
   const y = height * .57;
   const size = Math.min(width * .27, height * .66);
   const isDark = uiTheme === 'dark';
-  ctx.strokeStyle = isDark ? 'rgba(126, 168, 232, 0.14)' : '#c9b1ff2b';
+  ctx.strokeStyle = isDark ? 'rgba(126, 168, 232, 0.14)' : 'rgba(148, 184, 236, 0.16)';
   ctx.lineWidth = 1;
   for (let scale = .47; scale <= 1.36; scale += .22) {
     ctx.beginPath();
@@ -694,7 +694,7 @@ function drawHero() {
   const coords = [[.18, .55], [.3, .28], [.43, .66], [.55, .18], [.54, .49], [.62, .86],
     [.73, .34], [.75, .57], [.88, .19], [.91, .69], [.8, .88], [.97, .44]];
   const edges = [[0,1],[0,2],[1,3],[1,4],[2,4],[2,5],[3,6],[4,6],[4,7],[5,7],[5,10],[6,7],[6,8],[7,9],[7,10],[8,11],[9,11],[9,10]];
-  ctx.strokeStyle = isDark ? 'rgba(126, 168, 232, 0.28)' : '#c0aaff62';
+  ctx.strokeStyle = isDark ? 'rgba(126, 168, 232, 0.28)' : 'rgba(148, 184, 236, 0.34)';
   for (const [from, to] of edges) {
     ctx.beginPath();
     ctx.moveTo(coords[from][0] * width, coords[from][1] * height);
@@ -704,8 +704,8 @@ function drawHero() {
   coords.forEach(([px, py], index) => {
     const radius = index === 7 ? 6.5 : index % 3 === 0 ? 3.7 : 2.5;
     ctx.beginPath();
-    ctx.fillStyle = isDark ? (index === 7 ? '#adc9f5' : '#7ea8e8') : (index === 7 ? '#e5d5ff' : '#c7afff');
-    ctx.shadowColor = isDark ? '#7ea8e8' : '#c6a0ff';
+    ctx.fillStyle = index === 7 ? '#cfe0fa' : '#8cb4ec';
+    ctx.shadowColor = '#7ea8e8';
     ctx.shadowBlur = index === 7 ? 14 : 5;
     ctx.arc(px * width, py * height, radius, 0, 2 * Math.PI);
     ctx.fill();
@@ -730,13 +730,13 @@ function drawMap(highlight) {
     const dx = (x - rootX) * .61;
     const active = card === highlight;
     const isDark = uiTheme === 'dark';
-    ctx.strokeStyle = active ? (isDark ? '#7ea8e8' : palette[card.dataset.category][0]) : (isDark ? '#323c4e' : '#a193d0a8');
+    ctx.strokeStyle = active ? (isDark ? '#7ea8e8' : '#1b3b6f') : (isDark ? '#323c4e' : '#c6bfb0');
     ctx.lineWidth = active ? 2.4 : 1.45;
     ctx.beginPath();
     ctx.moveTo(rootX, rootY);
     ctx.bezierCurveTo(rootX + dx, rootY, x - dx, y, x, y);
     ctx.stroke();
-    ctx.fillStyle = active ? (isDark ? '#7ea8e8' : palette[card.dataset.category][0]) : (isDark ? '#4a5870' : '#a597d2');
+    ctx.fillStyle = active ? (isDark ? '#7ea8e8' : '#1b3b6f') : (isDark ? '#4a5870' : '#a8a091');
     ctx.beginPath();
     ctx.arc(x, y, 2.2, 0, Math.PI * 2);
     ctx.fill();
