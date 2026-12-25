@@ -2,8 +2,8 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'algorithm-atlas:' + scope.href + ':';
-const cacheName = cachePrefix + '07dc495a16bd2bbb';
-const shell = new Map(Object.entries({"index.html":"sha256-3NpGq+yoXyraKJlda4fMz1+IgY7f960pRpJvWU2oIVc=","styles.css":"sha256-9KV7rbJ7m62h+cgHc0EK7gdZE4sRhLQQXP/NP1Rn/68=","app.js":"sha256-fZzRSg1AbcvAG60WkLOSaXSrkAb66HPe3lKG0nrqlvE=","data.js":"sha256-G2s2/flFT7SeIBAF+uiQepWdGi9622Gw+P0FFKJ+3oE=","tree.js":"sha256-r65olSk6rbuuPweV0KUP8UKctsnCYibedK15kJlzeQM=","learning-tree.png":"sha256-B5HUd+M+ZI8vKjBNsb0AdtV8gVnPeJECPwIV9UlozA0=","marked.js":"sha256-DberyCa1rHb27RGVGuNAdLpQQ4zm6o1SiJIDd55cu60=","pwa.js":"sha256-VTGqbeozmnImDhZ3sXcr7s5s80NrrAw34kB+LvvxBnM=","icon.svg":"sha256-+YcUzg+SaG9pJM1aWuUskwurWFwHF6HEEJHHDZOlEyA="})
+const cacheName = cachePrefix + 'b503e1629f5fd810';
+const shell = new Map(Object.entries({"index.html":"sha256-3NpGq+yoXyraKJlda4fMz1+IgY7f960pRpJvWU2oIVc=","styles.css":"sha256-9KV7rbJ7m62h+cgHc0EK7gdZE4sRhLQQXP/NP1Rn/68=","app.js":"sha256-fZzRSg1AbcvAG60WkLOSaXSrkAb66HPe3lKG0nrqlvE=","data.js":"sha256-G2s2/flFT7SeIBAF+uiQepWdGi9622Gw+P0FFKJ+3oE=","tree.js":"sha256-r65olSk6rbuuPweV0KUP8UKctsnCYibedK15kJlzeQM=","learning-tree.png":"sha256-B5HUd+M+ZI8vKjBNsb0AdtV8gVnPeJECPwIV9UlozA0=","marked.js":"sha256-DberyCa1rHb27RGVGuNAdLpQQ4zm6o1SiJIDd55cu60=","pwa.js":"sha256-mxCKvo9TDzMV3JWqn9Ffxr6kos4W0pso5JE/kSiO5ZE=","icon.svg":"sha256-+YcUzg+SaG9pJM1aWuUskwurWFwHF6HEEJHHDZOlEyA="})
   .map(([file, integrity]) => [new URL(file, scope).href, integrity]));
 const indexUrl = new URL('index.html', scope).href;
 const shellRequest = url => new Request(url, { cache: 'reload', integrity: shell.get(url) });
@@ -13,6 +13,7 @@ self.addEventListener('install', event => {
     const cache = await caches.open(cacheName);
     try {
       await cache.addAll(Array.from(shell.keys(), shellRequest));
+      await self.skipWaiting();
     } catch (error) {
       await caches.delete(cacheName);
       throw error;

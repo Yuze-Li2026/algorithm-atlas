@@ -13,6 +13,7 @@ self.addEventListener('install', event => {
     const cache = await caches.open(cacheName);
     try {
       await cache.addAll(Array.from(shell.keys(), shellRequest));
+      await self.skipWaiting();
     } catch (error) {
       await caches.delete(cacheName);
       throw error;

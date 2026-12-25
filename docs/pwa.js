@@ -11,6 +11,7 @@ if (isWeb && window.isSecureContext && 'serviceWorker' in navigator) {
   const updateButton = document.getElementById('apply-app-update');
   let registration;
   let reloadOnUpdate = false;
+  const hadController = Boolean(serviceWorker.controller);
 
   function showAppStatus() {
     const online = navigator.onLine;
@@ -33,6 +34,11 @@ if (isWeb && window.isSecureContext && 'serviceWorker' in navigator) {
     waiting.postMessage('activate-atlas-update');
   });
   serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !reloadOnUpdate) {
+      reloadOnUpdate = true;
+      location.reload();
+      return;
+    }
     if (reloadOnUpdate) location.reload();
     else showAppStatus();
   });
