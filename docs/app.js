@@ -416,19 +416,19 @@ function isRecord(value) {
 function validateStudy(value, strict = false) {
   if (!isRecord(value) || !isRecord(value.notes) || !isRecord(value.state) ||
       (strict && own(value, 'reviews') && !isRecord(value.reviews))) {
-    throw new Error('备份文件格式不匹配');
+    throw new Error(uiLang === 'en' ? 'Backup file format mismatch' : '备份文件格式不匹配');
   }
   const result = newStudy();
   for (const [id, note] of Object.entries(value.notes)) {
     if (!topicById.has(id)) continue;
     if (typeof note === 'string') result.notes[id] = reorderLegacyNote(note);
-    else if (strict) throw new Error('笔记内容格式不匹配');
+    else if (strict) throw new Error(uiLang === 'en' ? 'Note payload format mismatch' : '笔记内容格式不匹配');
   }
   for (const [id, status] of Object.entries(value.state)) {
     if (!topicById.has(id)) continue;
     if (typeof status === 'string' && own(stateNames, status)) {
       if (status !== 'todo') result.state[id] = status;
-    } else if (strict) throw new Error('学习状态格式不匹配');
+    } else if (strict) throw new Error(uiLang === 'en' ? 'Progress status format mismatch' : '学习状态格式不匹配');
   }
   result.reviews = validateReviews(value.reviews, strict);
   return result;
@@ -441,7 +441,7 @@ function validateReviews(value, strict = false) {
     if (isRecord(record) && Number.isInteger(record.step) && record.step >= 0 && record.step < reviewIntervals.length &&
         Number.isSafeInteger(record.due) && record.due > 0 && record.due <= 8.64e15) {
       result[id] = { step: record.step, due: record.due };
-    } else if (strict) throw new Error('复习计划格式不匹配');
+    } else if (strict) throw new Error(uiLang === 'en' ? 'Review schedule format mismatch' : '复习计划格式不匹配');
   }
   return result;
 }

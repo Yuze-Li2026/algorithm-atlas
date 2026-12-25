@@ -60,7 +60,7 @@ kbd { display: grid; place-items: center; width: 20px; height: 22px; border: 1px
 #review-button[aria-current="page"] { color: var(--accent-deep); background: var(--wash); border-color: #ddd5ff; }
 .icon-button { width: 36px; min-height: 36px; padding: 0; }
 .shell { display: grid; grid-template-columns: 228px minmax(0, 1fr); min-height: calc(100dvh - var(--bar-total) - var(--safe-bottom)); }
-.sidebar { position: sticky; top: var(--bar-total); align-self: start; height: calc(100dvh - var(--bar-total) - var(--safe-bottom)); overflow: auto; padding: 20px 13px 15px; background: white; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.sidebar { position: sticky; top: var(--bar-total); align-self: start; height: calc(100dvh - var(--bar-total) - var(--safe-bottom)); overflow: auto; padding: 20px 13px 15px; background: var(--white); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
 #navigation { display: grid; gap: 3px; }
 .nav-heading { margin: 17px 10px 5px; color: var(--faint); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
 .nav-item { padding: 7px 9px; min-height: 36px; display: flex; align-items: center; gap: 10px; font-size: 14px; border: 1px solid transparent; border-radius: 8px; color: #3d4159; }
@@ -435,6 +435,14 @@ details.section-card summary .count { margin-left: auto; color: var(--faint); fo
 
 .compact-btn { padding-inline: 10px; font-size: 13px; }
 
+[data-theme="dark"] button:focus-visible,
+[data-theme="dark"] a:focus-visible,
+[data-theme="dark"] summary:focus-visible,
+[data-theme="dark"] select:focus-visible,
+[data-theme="dark"] input:focus-visible,
+[data-theme="dark"] textarea:focus-visible { outline-color: var(--accent); }
+[data-theme="dark"] .sidebar { background: var(--white); border-right-color: var(--line); }
+[data-theme="dark"] .mobile-toggle { color: var(--ink); }
 [data-theme="dark"] .brand-mark { background: #1b365d; box-shadow: none; }
 [data-theme="dark"] .searchbox { background: #111317; border-color: var(--line); color: var(--muted); }
 [data-theme="dark"] .searchbox:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(126, 168, 232, 0.15); }
@@ -449,6 +457,12 @@ details.section-card summary .count { margin-left: auto; color: var(--faint); fo
 [data-theme="dark"] .nav-item:hover { background: #1b202a; color: var(--ink); }
 [data-theme="dark"] .nav-item[aria-current="page"] { color: var(--accent-deep); background: var(--wash); border-color: #2f405c; }
 [data-theme="dark"] .nav-item > .count, [data-theme="dark"] .nav-item .icon { color: var(--faint); }
+[data-theme="dark"] .view-tabs a:hover, [data-theme="dark"] .editor-tabs button:hover { color: var(--ink); }
+[data-theme="dark"] .topic-row.child .row-icon { color: var(--accent); }
+[data-theme="dark"] .tree-stage-focused { background: #0c0e13; }
+[data-theme="dark"] .tree-progress-track { background: #262e3d; }
+[data-theme="dark"] .tree-progress-track > div { background: linear-gradient(90deg, #5a87d6, #7ea8e8); }
+[data-theme="dark"] .tree-detail a.button { background: var(--wash); color: var(--accent-deep); border-color: #2f405c; }
 [data-theme="dark"] .progress-track { background: #222834; }
 [data-theme="dark"] .progress-fill { background: var(--accent); }
 [data-theme="dark"] .hero { background: #161920; border-color: var(--line); box-shadow: none; }
