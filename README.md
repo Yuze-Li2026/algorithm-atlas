@@ -9,7 +9,10 @@
 
 An offline-capable interactive **Data Structures & Algorithms** knowledge graph covering **12 branches and 135 topics**, combining structured Markdown note templates, curated classic practice problems (Luogu, CSES, LeetCode, AOJ), an interactive skill-tree view, and built-in **spaced repetition** (1 / 3 / 7 / 14 / 30 day review intervals).
 
-![DivCon 12-Branch 135-Topic Algorithm Atlas](assets/divcon-12-branches.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divcon-12-branches-dark.svg" />
+  <img src="assets/divcon-12-branches.svg" alt="DivCon 12-Branch 135-Topic Algorithm Atlas" width="100%" />
+</picture>
 
 ## 12 Algorithm & Data Structure Branches (135 Topics)
 

@@ -18,7 +18,10 @@
 - 浏览器暂时无法写入时，未保存的草稿仍可在当前标签页编辑。关闭或刷新前，可下载该篇 `.md` 或导出整份备份。
 - [浏览 135 篇 Markdown 模板](notes)，可以用任意文本编辑器或 Markdown 编辑器填写。
 
-![DivCon 12-Branch 135-Topic Algorithm Atlas](assets/divcon-12-branches.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divcon-12-branches-dark.svg" />
+  <img src="assets/divcon-12-branches.svg" alt="DivCon 12-Branch 135-Topic Algorithm Atlas" width="100%" />
+</picture>
 
 ## 覆盖的 12 大算法与数据结构分支（135 知识点）
 

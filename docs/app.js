@@ -119,6 +119,29 @@ const UI = {
     cancel: 'Cancel',
     downloadTitle: 'Download DivCon Clients',
     releaseNotes: 'Release notes & SHA-256 checksums',
+    offlineBanner: 'Offline mode · Graph, notes, and review remain available.',
+    updateReady: 'A new version is ready.',
+    reloadBtn: 'Reload',
+    msgSaved: 'File saved.',
+    msgCancelled: 'Save cancelled.',
+    msgError: 'Could not save file. Please retry.',
+    msgBusy: 'Please finish the current save first.',
+    msgCantAutoSave: 'Could not auto-save. Please export a backup.',
+    msgReviewSaved: 'Review logged. Next review in ',
+    msgReviewDays: ' day(s).',
+    msgReviewSaveFail: 'Could not save review progress. Please export a backup.',
+    msgBackupEmpty: 'This backup contains no records to import.',
+    msgBackupBad: 'Could not read backup. Please use a complete DivCon JSON backup.',
+    msgBackupExported: 'JSON backup generated. Check your downloads.',
+    msgBackupCopied: 'Backup text copied to clipboard.',
+    msgBackupManualCopy: 'Please use your system copy shortcut to copy the selected text.',
+    msgBackupFileErr: 'Could not open file. Try pasting backup text instead.',
+    msgBackupChanged: 'Local records changed before confirmation. Please review conflicts again.',
+    msgBackupSaveFail: 'Could not save backup locally. Keep your original backup file.',
+    msgConfirmOverwriteMd: 'Overwrite this note with the imported Markdown?',
+    msgMdImported: 'Markdown imported.',
+    msgMdDraft: 'Markdown opened. Download to keep your draft.',
+    msgMdErr: 'Could not read Markdown file.',
   },
   zh: {
     brandSub: '算法知识图谱',
@@ -211,6 +234,29 @@ const UI = {
     cancel: '取消导入',
     downloadTitle: '下载 DivCon 客户端',
     releaseNotes: '版本说明和 SHA-256 校验',
+    offlineBanner: '离线模式 · 图谱、笔记和复习可用，外部链接需要联网。',
+    updateReady: '新版已准备好。',
+    reloadBtn: '刷新更新',
+    msgSaved: '文件已保存。',
+    msgCancelled: '已取消保存。',
+    msgError: '无法保存文件，请重试。',
+    msgBusy: '请先完成正在进行的保存。',
+    msgCantAutoSave: '无法自动保存，请导出备份。',
+    msgReviewSaved: '复习已记录，下次在 ',
+    msgReviewDays: ' 天后。',
+    msgReviewSaveFail: '无法保存复习记录，请导出备份。',
+    msgBackupEmpty: '这份备份没有可导入的记录。',
+    msgBackupBad: '无法读取备份。请使用 DivCon 或旧版图谱导出的完整 JSON。',
+    msgBackupExported: '已生成 JSON 备份。请在下载中查找。',
+    msgBackupCopied: '备份文本已复制。',
+    msgBackupManualCopy: '请使用系统的复制功能复制已选中的文本。',
+    msgBackupFileErr: '无法打开文件，可以试试粘贴备份文本。',
+    msgBackupChanged: '本机记录在确认前发生了变化，请重新检查冲突。',
+    msgBackupSaveFail: '本机无法保存这份备份。请保留备份原文件。',
+    msgConfirmOverwriteMd: '用导入的 Markdown 覆盖这篇笔记？',
+    msgMdImported: '已导入 Markdown',
+    msgMdDraft: 'Markdown 已打开，请下载以保留草稿。',
+    msgMdErr: '无法读取 Markdown 文件。',
   },
 };
 const ui = key => (UI[uiLang] || UI.en)[key] ?? key;
@@ -249,6 +295,16 @@ function applyThemeAndChrome() {
   byId('cancel-backup').textContent = ui('cancel');
   byId('download-title').textContent = ui('downloadTitle');
   byId('release-notes-link').textContent = ui('releaseNotes');
+  byId('backup-button').setAttribute('aria-label', ui('backupTitle'));
+  const offEl = byId('offline-status');
+  if (offEl) offEl.textContent = ui('offlineBanner');
+  const updEl = byId('update-msg');
+  if (updEl) updEl.textContent = ui('updateReady');
+  const applyUpd = byId('apply-app-update');
+  if (applyUpd) applyUpd.textContent = ui('reloadBtn');
+}
+function formatReviewDate(ts) {
+  return new Intl.DateTimeFormat(uiLang === 'zh' ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }).format(ts);
 }
 // Earlier app tabs rewrite the original key with only notes and states.
 const reviewStorageKey = storageKey + ':reviews';
@@ -528,10 +584,10 @@ function completeFileExport(result) {
 
 function exportMessage(result) {
   return {
-    saved: '文件已保存。',
-    cancelled: '已取消保存。',
-    error: '无法保存文件，请重试。',
-    busy: '请先完成正在进行的保存。',
+    saved: ui('msgSaved'),
+    cancelled: ui('msgCancelled'),
+    error: ui('msgError'),
+    busy: ui('msgBusy'),
   }[result];
 }
 
@@ -627,7 +683,8 @@ function drawHero() {
   const x = width * .75;
   const y = height * .57;
   const size = Math.min(width * .27, height * .66);
-  ctx.strokeStyle = '#c9b1ff2b';
+  const isDark = uiTheme === 'dark';
+  ctx.strokeStyle = isDark ? 'rgba(126, 168, 232, 0.14)' : '#c9b1ff2b';
   ctx.lineWidth = 1;
   for (let scale = .47; scale <= 1.36; scale += .22) {
     ctx.beginPath();
@@ -637,7 +694,7 @@ function drawHero() {
   const coords = [[.18, .55], [.3, .28], [.43, .66], [.55, .18], [.54, .49], [.62, .86],
     [.73, .34], [.75, .57], [.88, .19], [.91, .69], [.8, .88], [.97, .44]];
   const edges = [[0,1],[0,2],[1,3],[1,4],[2,4],[2,5],[3,6],[4,6],[4,7],[5,7],[5,10],[6,7],[6,8],[7,9],[7,10],[8,11],[9,11],[9,10]];
-  ctx.strokeStyle = '#c0aaff62';
+  ctx.strokeStyle = isDark ? 'rgba(126, 168, 232, 0.28)' : '#c0aaff62';
   for (const [from, to] of edges) {
     ctx.beginPath();
     ctx.moveTo(coords[from][0] * width, coords[from][1] * height);
@@ -647,9 +704,9 @@ function drawHero() {
   coords.forEach(([px, py], index) => {
     const radius = index === 7 ? 6.5 : index % 3 === 0 ? 3.7 : 2.5;
     ctx.beginPath();
-    ctx.fillStyle = index === 7 ? '#e5d5ff' : '#c7afff';
-    ctx.shadowColor = '#c6a0ff';
-    ctx.shadowBlur = index === 7 ? 17 : 6;
+    ctx.fillStyle = isDark ? (index === 7 ? '#adc9f5' : '#7ea8e8') : (index === 7 ? '#e5d5ff' : '#c7afff');
+    ctx.shadowColor = isDark ? '#7ea8e8' : '#c6a0ff';
+    ctx.shadowBlur = index === 7 ? 14 : 5;
     ctx.arc(px * width, py * height, radius, 0, 2 * Math.PI);
     ctx.fill();
   });
@@ -821,14 +878,14 @@ function buildReview() {
   scheduleReviewRefresh();
   const card = topic ? buildReviewCard(topic) : '<div class="section-card review-empty"><span class="review-symbol">' + icon('review') +
     '</span><h2>' + (later.length ? ui('reviewDone') : ui('reviewEmpty')) + '</h2><p>' +
-    (later.length ? ui('reviewNext') + reviewDateFormat.format(study.reviews[later[0].id].due) : ui('reviewEmptyDesc')) +
+    (later.length ? ui('reviewNext') + formatReviewDate(study.reviews[later[0].id].due) : ui('reviewEmptyDesc')) +
     '</p><a class="button plain" href="#catalog">' + ui('browseCatalog') + '</a></div>';
   const more = due.length > 1 ? '<details class="review-list section-card"><summary>' + icon('chevron') + ui('reviewOtherDue') + '</summary><ul>' +
     due.filter(item => item !== topic).map(item => '<li><button type="button" data-review-select="' + item.id + '">' +
       encode(topicLabel(item)) + icon('chevron') + '</button></li>').join('') + '</ul></details>' : '';
   const laterList = later.length ? '<details class="review-list section-card"><summary>' + icon('chevron') + ui('reviewScheduled') + '</summary><ul>' +
     later.map(item => '<li><a href="' + routeFor('topic', item.id) + '"><span>' + encode(topicLabel(item)) + '</span><span>' +
-      reviewDateFormat.format(study.reviews[item.id].due) + '</span></a></li>').join('') + '</ul></details>' : '';
+      formatReviewDate(study.reviews[item.id].due) + '</span></a></li>').join('') + '</ul></details>' : '';
   return '<section class="review-view" aria-labelledby="review-title"><header class="review-header"><div><h1 id="review-title" tabindex="-1">' + ui('reviewTitle') + '</h1>' +
     '<p>' + ui('reviewSub') + '</p></div><div class="review-totals"><span><strong>' + due.length +
     '</strong> ' + ui('reviewDue') + '</span><span><strong>' + later.length + '</strong> ' + ui('reviewLater') + '</span></div></header>' + card + more + laterList + '</section>';
@@ -920,7 +977,7 @@ function safeMarkdown(value) {
     if (!safeUrl(token.href)) return label;
     return '<a href="' + encode(token.href) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
   };
-  renderer.image = token => encode(token.text || '图片');
+  renderer.image = token => encode(token.text || 'Image');
   return window.marked.parse(value, { renderer });
 }
 
@@ -938,7 +995,7 @@ function wireReview() {
     if (!panel.parentElement.open || panel.hasChildNodes()) return;
     const note = study.notes[topic.id];
     if (note?.trim()) renderNotePreview(panel, topic, note);
-    else panel.textContent = '这个知识点还没有个人笔记。';
+    else panel.textContent = ui('noPersonalNotes');
   });
 }
 
@@ -966,18 +1023,18 @@ function showNoteMode(topic) {
 
 function saveTopicText(topic, value) {
   const saved = saveChange('notes', topic.id, value === topic.template ? undefined : value);
-  byId('save-feedback').textContent = saved ? '已保存到此浏览器' : '草稿尚未保存，请下载 .md';
+  byId('save-feedback').textContent = saved ? ui('savedLocal') : ui('unsavedDraft');
   return saved;
 }
 
 function wireTopic(topic) {
   const field = byId('note-field');
   field.value = noteText(topic);
-  if (own(pendingChanges.notes, topic.id)) byId('save-feedback').textContent = '草稿尚未保存，请下载 .md';
+  if (own(pendingChanges.notes, topic.id)) byId('save-feedback').textContent = ui('unsavedDraft');
   field.addEventListener('input', () => saveTopicText(topic, field.value));
   byId('topic-state').addEventListener('change', event => {
     const status = event.target.value;
-    if (!saveChange('state', topic.id, status === 'todo' ? undefined : status)) showToast('无法自动保存，请导出备份。');
+    if (!saveChange('state', topic.id, status === 'todo' ? undefined : status)) showToast(ui('msgCantAutoSave'));
     updateProgress();
   });
   byId('edit-note').addEventListener('click', () => {
@@ -1052,7 +1109,6 @@ function clearSearch() {
 }
 
 document.querySelectorAll('[data-icon]').forEach(element => { element.innerHTML = icon(element.dataset.icon); });
-byId('backup-button').setAttribute('aria-label', '笔记备份');
 byId('mobile-nav').addEventListener('click', () => {
   const open = byId('sidebar').classList.toggle('open');
   byId('mobile-nav').setAttribute('aria-expanded', String(open));
@@ -1142,7 +1198,7 @@ main.addEventListener('click', event => {
   const saved = saveChange('reviews', id, { step, due: Date.now() + days * dayInMilliseconds });
   activeReviewId = undefined;
   render({ top: true, control: reviewQueues().due.length ? 'review-topic' : 'review-title' });
-  showToast(saved ? '复习已记录，下次在 ' + days + ' 天后。' : '无法保存复习记录，请导出备份。');
+  showToast(saved ? ui('msgReviewSaved') + days + ui('msgReviewDays') : ui('msgReviewSaveFail'));
 });
 
 const backupFeedback = byId('backup-feedback');
@@ -1183,8 +1239,11 @@ function showBackupPreview(current) {
   if (signature !== previewConflicts) backupOverwrite.checked = false;
   previewConflicts = signature;
   const counts = backupFields.map(field => Object.keys(pendingBackup[field]).length);
-  byId('backup-summary').textContent = counts[0] + ' 篇笔记、' + counts[1] + ' 项学习状态、' + counts[2] + ' 项复习计划。' +
-    (conflicts.length ? '其中 ' + conflicts.length + ' 项与本机记录冲突，默认保留本机记录。' : '');
+  byId('backup-summary').textContent = uiLang === 'en'
+    ? `${counts[0]} note(s), ${counts[1]} status record(s), ${counts[2]} review schedule(s).` +
+      (conflicts.length ? ` ${conflicts.length} conflict(s) with local data — local records kept by default.` : '')
+    : counts[0] + ' 篇笔记、' + counts[1] + ' 项学习状态、' + counts[2] + ' 项复习计划。' +
+      (conflicts.length ? '其中 ' + conflicts.length + ' 项与本机记录冲突，默认保留本机记录。' : '');
   byId('backup-conflict').hidden = !conflicts.length;
   backupPreview.hidden = false;
 }
@@ -1192,10 +1251,10 @@ function showBackupPreview(current) {
 function stageBackup(raw) {
   try {
     const value = JSON.parse(raw.replace(/^\uFEFF/, ''));
-    if (value?.version !== 1) throw new Error('备份版本不匹配');
+    if (value?.version !== 1) throw new Error('Invalid backup version');
     const incoming = validateStudy(value, true);
     if (!backupFields.some(field => Object.keys(incoming[field]).length)) {
-      backupFeedback.textContent = '这份备份没有可导入的记录。';
+      backupFeedback.textContent = ui('msgBackupEmpty');
       return;
     }
     pendingBackup = incoming;
@@ -1203,7 +1262,7 @@ function stageBackup(raw) {
     showBackupPreview(loadStudy());
     byId('backup-preview-title').focus();
   } catch {
-    backupFeedback.textContent = '无法读取备份。请使用 DivCon 或旧版图谱导出的完整 JSON。';
+    backupFeedback.textContent = ui('msgBackupBad');
   }
 }
 
@@ -1216,8 +1275,8 @@ backupDialog.addEventListener('close', () => {
   backupText.closest('details').open = false;
 });
 byId('export-backup').addEventListener('click', async () => {
-  const result = await download('DivCon-笔记备份.json', backupJSON(), 'application/json');
-  const message = result === 'download' ? '已生成 JSON 备份。请在下载中查找。' : exportMessage(result);
+  const result = await download('DivCon-backup.json', backupJSON(), 'application/json');
+  const message = result === 'download' ? ui('msgBackupExported') : exportMessage(result);
   if (backupDialog.open) backupFeedback.textContent = message;
   else showToast(message);
 });
@@ -1228,14 +1287,14 @@ byId('copy-backup').addEventListener('click', async () => {
   backupCopyText.value = '';
   try {
     await navigator.clipboard.writeText(content);
-    if (backupDialog.open && read === backupRead) backupFeedback.textContent = '备份文本已复制。';
+    if (backupDialog.open && read === backupRead) backupFeedback.textContent = ui('msgBackupCopied');
   } catch {
     if (!backupDialog.open || read !== backupRead) return;
     backupCopyText.value = content;
     backupCopyPanel.hidden = false;
     backupCopyText.focus();
     backupCopyText.select();
-    backupFeedback.textContent = '请使用系统的复制功能复制已选中的文本。';
+    backupFeedback.textContent = ui('msgBackupManualCopy');
   }
 });
 byId('preview-backup-text').addEventListener('click', () => {
@@ -1253,7 +1312,7 @@ byId('backup-file').addEventListener('change', async event => {
     const raw = await file.text();
     if (backupDialog.open && read === backupRead) stageBackup(raw);
   } catch {
-    if (backupDialog.open && read === backupRead) backupFeedback.textContent = '无法打开文件，可以试试粘贴备份文本。';
+    if (backupDialog.open && read === backupRead) backupFeedback.textContent = ui('msgBackupFileErr');
   }
 });
 byId('cancel-backup').addEventListener('click', () => {
@@ -1265,7 +1324,7 @@ byId('apply-backup').addEventListener('click', () => {
   study = loadStudy();
   if (backupOverwrite.checked && JSON.stringify(backupConflicts(study)) !== previewConflicts) {
     showBackupPreview(study);
-    backupFeedback.textContent = '本机记录在确认前发生了变化，请重新检查冲突。';
+    backupFeedback.textContent = ui('msgBackupChanged');
     byId('backup-preview-title').focus();
     return;
   }
@@ -1288,7 +1347,7 @@ byId('apply-backup').addEventListener('click', () => {
     }
   }
   if (added && !saveImportedStudy(merged, changed)) {
-    backupFeedback.textContent = '本机无法保存这份备份。请保留备份原文件。';
+    backupFeedback.textContent = ui('msgBackupSaveFail');
     return;
   }
   if (changed.has('reviews')) pendingChanges.reviews = Object.create(null);
@@ -1300,8 +1359,9 @@ byId('apply-backup').addEventListener('click', () => {
   resetBackupPreview();
   render();
   byId('import-backup').focus();
-  backupFeedback.textContent = (added ? '已导入 ' + added + ' 项记录。' : '没有需要更新的记录。') +
-    (retained ? '保留了 ' + retained + ' 项有冲突的本机记录。' : '');
+  backupFeedback.textContent = uiLang === 'en'
+    ? (added ? `Imported ${added} record(s).` : 'No records needed updating.') + (retained ? ` Retained ${retained} conflicting local record(s).` : '')
+    : (added ? '已导入 ' + added + ' 项记录。' : '没有需要更新的记录。') + (retained ? '保留了 ' + retained + ' 项有冲突的本机记录。' : '');
 });
 byId('markdown-file').addEventListener('change', async event => {
   const file = event.target.files[0];
@@ -1313,13 +1373,13 @@ byId('markdown-file').addEventListener('change', async event => {
     const route = readRoute();
     if (route.type !== 'topic' || route.id !== topic.id || searchText) return;
     study = loadStudy();
-    if (hasBackupConflict('notes', topic.id, value, study) && !confirm('用导入的 Markdown 覆盖这篇笔记？')) return;
+    if (hasBackupConflict('notes', topic.id, value, study) && !confirm(ui('msgConfirmOverwriteMd'))) return;
     byId('note-field').value = value;
     const saved = saveTopicText(topic, value);
     showNoteMode(topic);
-    showToast(saved ? '已导入 Markdown' : 'Markdown 已打开，请下载以保留草稿。');
+    showToast(saved ? ui('msgMdImported') : ui('msgMdDraft'));
   } catch {
-    showToast('无法读取 Markdown 文件。');
+    showToast(ui('msgMdErr'));
   }
 });
 window.addEventListener('storage', event => {
