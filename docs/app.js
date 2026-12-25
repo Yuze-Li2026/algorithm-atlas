@@ -274,7 +274,9 @@ function applyThemeAndChrome() {
   writePref(THEME_KEY, uiTheme);
   writePref(LANG_KEY, uiLang);
   byId('lang-button').textContent = uiLang === 'en' ? '中文' : 'EN';
-  byId('brand-sub').textContent = ui('brandSub');
+  const brandTitle = byId('brand-title');
+  if (brandTitle) brandTitle.textContent = uiLang === 'en' ? 'Algorithm Atlas' : '算法知识图谱';
+  byId('brand-sub').textContent = uiLang === 'en' ? '12 Branches · 135 Topics' : '12 分支 · 135 知识点';
   search.placeholder = ui('searchPh');
   byId('review-btn-text').textContent = ui('review');
   byId('backup-btn-text').textContent = ui('backup');
@@ -649,12 +651,10 @@ function mapCard(id) {
 function buildMap() {
   const west = ['games', 'math', 'combi', 'geometry', 'strings', 'graph'];
   const east = ['code', 'basic', 'sorting', 'search', 'dp', 'ds'];
-  return '<section class="hero"><canvas aria-hidden="true"></canvas>' +
-    '<h1>DivCon</h1>' +
-    '<p class="intro">' + ui('heroIntro') + '</p>' +
-    '<div class="hero-totals"><div><strong>' + categories.length + '</strong><span>' + ui('statBranches') + '</span></div><div><strong>' +
-    topics.length + '</strong><span>' + ui('statTopics') + '</span></div><div><strong>' + markedCount + '</strong><span>' + ui('statMarked') + '</span></div></div></section>' +
-    '<div class="page-heading"><div><h2>' + ui('mapTitle') + '</h2><p>' + ui('mapSub') + '</p></div>' +
+  const statsLine = uiLang === 'en'
+    ? `${categories.length} Branches · ${topics.length} Topics · ${markedCount} Core Topics — ${ui('mapSub')}`
+    : `${categories.length} 个分支 · ${topics.length} 个知识点 · ${markedCount} 个核心主题 — ${ui('mapSub')}`;
+  return '<div class="page-heading page-heading--top"><div><h1>' + ui('mapTitle') + '</h1><p>' + statsLine + '</p></div>' +
     '<div class="home-actions">' + viewTabs('map') +
     '<button class="button plain client-download" id="download-clients" type="button" aria-haspopup="dialog">' + icon('download') + ' ' + ui('downloadClients') + '</button></div></div>' +
     '<section class="map" aria-label="12 Algorithm Branches"><canvas aria-hidden="true"></canvas><div class="map-side">' + west.map(mapCard).join('') +
@@ -748,12 +748,14 @@ function drawMap(highlight) {
 function activateMap() {
   const hero = main.querySelector('.hero');
   const map = main.querySelector('.map');
-  const repaint = () => { drawHero(); drawMap(map.querySelector('.map-card:hover, .map-card:focus-visible')); };
-  for (const event of ['pointerover', 'pointerout', 'focusin', 'focusout']) map.addEventListener(event, () => requestAnimationFrame(repaint));
+  const repaint = () => { if (hero) drawHero(); if (map) drawMap(map.querySelector('.map-card:hover, .map-card:focus-visible')); };
+  if (map) {
+    for (const event of ['pointerover', 'pointerout', 'focusin', 'focusout']) map.addEventListener(event, () => requestAnimationFrame(repaint));
+  }
   if (typeof ResizeObserver === 'function') {
     resizeWatcher = new ResizeObserver(repaint);
-    resizeWatcher.observe(hero);
-    resizeWatcher.observe(map);
+    if (hero) resizeWatcher.observe(hero);
+    if (map) resizeWatcher.observe(map);
   }
   repaint();
 }
