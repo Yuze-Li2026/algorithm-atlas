@@ -276,7 +276,7 @@ function applyThemeAndChrome() {
   byId('lang-button').textContent = uiLang === 'en' ? '中文' : 'EN';
   const brandTitle = byId('brand-title');
   if (brandTitle) brandTitle.textContent = uiLang === 'en' ? 'Algorithm Atlas' : '算法知识图谱';
-  byId('brand-sub').textContent = uiLang === 'en' ? 'Data structures & algorithms' : '数据结构与算法';
+  byId('brand-sub').textContent = uiLang === 'en' ? '12 Branches · 135 Topics' : '12 分支 · 135 知识点';
   byId('review-button').setAttribute('aria-label', ui('review'));
   byId('review-button').title = ui('review');
   byId('backup-button').setAttribute('aria-label', ui('backup'));
@@ -652,28 +652,16 @@ function mapCard(id) {
     '</span><small>' + topicsByCategory.get(id).length + ui('itemUnit') + '</small></a>';
 }
 
-function buildStudyStart() {
-  return '<section class="study-start" aria-labelledby="study-start"><div>' +
-    '<div class="study-kicker">' + (uiLang === 'en' ? 'Study route · MIT OCW' : '学习主线 · MIT OCW') + '</div>' +
-    '<h2 id="study-start">' + (uiLang === 'en' ? 'Start learning' : '开始学习') + '</h2>' +
-    '<p>' + (uiLang === 'en'
-      ? 'Use MIT 6.006 as the primary course. This unofficial AI-assisted atlas indexes reference materials, note templates and practice problems. Marking a topic is not proof of mastery.'
-      : '以 MIT 6.006 为课程主线。本非官方 AI 辅助图谱索引参考资料、笔记模板与练习。标记进度不代表掌握。') + '</p></div>' +
-    '<div class="study-actions"><a href="https://github.com/Yuze-Li2026/algorithm-atlas/blob/main/STUDY_GUIDE.md" target="_blank" rel="noopener noreferrer">' +
-    (uiLang === 'en' ? 'Study and assessment route' : '学习路线与验收') + '</a>' +
-    '<a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/" target="_blank" rel="noopener noreferrer">' +
-    (uiLang === 'en' ? 'First task: MIT 6.006 Problem Set 0' : '首项任务：MIT 6.006 先修诊断') + '</a></div></section>';
-}
-
 function buildMap() {
   const west = ['games', 'math', 'combi', 'geometry', 'strings', 'graph'];
   const east = ['code', 'basic', 'sorting', 'search', 'dp', 'ds'];
   const statsLine = uiLang === 'en'
-    ? `${categories.length} branches · ${topics.length} topic references and practice templates`
-    : `${categories.length} 个分支 · ${topics.length} 个知识点索引与练习模板`;
+    ? `${categories.length} Branches · ${topics.length} Reference Topics · ${markedCount} Core Topics — ${ui('mapSub')}`
+    : `${categories.length} 个分支 · ${topics.length} 个知识点索引 · ${markedCount} 个核心主题 — ${ui('mapSub')}`;
   return '<div class="page-heading page-heading--top"><div><h1>' + ui('mapTitle') + '</h1><p>' + statsLine + '</p></div>' +
-    '<div class="home-actions">' + viewTabs('map') + '</div></div>' +
-    buildStudyStart() + '<p class="map-section-title">' + (uiLang === 'en' ? 'Browse branches' : '知识分支') + '</p><section class="map" aria-label="12 Algorithm Branches"><canvas aria-hidden="true"></canvas><div class="map-side">' + west.map(mapCard).join('') +
+    '<div class="home-actions">' + viewTabs('map') +
+    '<a class="button plain" id="study-start" href="https://github.com/Yuze-Li2026/algorithm-atlas/blob/main/STUDY_GUIDE.md" target="_blank" rel="noopener noreferrer">' + (uiLang === 'en' ? 'Study guide' : '学习路线') + '</a></div></div>' +
+    '<section class="map" aria-label="12 Algorithm Branches"><canvas aria-hidden="true"></canvas><div class="map-side">' + west.map(mapCard).join('') +
     '</div><a class="map-core" href="#catalog">' + icon('network') + '<strong>' + ui('mapCoreTitle') + '</strong><small>' + ui('mapCoreSub') + '</small></a>' +
     '<div class="map-side">' + east.map(mapCard).join('') + '</div></section>' +
     '<div class="map-footer"><span class="chip marked">' + ui('coreChip') + '</span><span>' + ui('coreHint') + '</span></div>';
@@ -748,13 +736,13 @@ function drawMap(highlight) {
     const dx = (x - rootX) * .61;
     const active = card === highlight;
     const isDark = uiTheme === 'dark';
-    ctx.strokeStyle = active ? (isDark ? '#a5c8e7' : '#315d87') : (isDark ? '#536477' : '#bccbd7');
+    ctx.strokeStyle = active ? (isDark ? '#7ea8e8' : '#1b3b6f') : (isDark ? '#323c4e' : '#c6bfb0');
     ctx.lineWidth = active ? 2.4 : 1.45;
     ctx.beginPath();
     ctx.moveTo(rootX, rootY);
     ctx.bezierCurveTo(rootX + dx, rootY, x - dx, y, x, y);
     ctx.stroke();
-    ctx.fillStyle = active ? (isDark ? '#a5c8e7' : '#315d87') : (isDark ? '#65788d' : '#a7b9c8');
+    ctx.fillStyle = active ? (isDark ? '#7ea8e8' : '#1b3b6f') : (isDark ? '#4a5870' : '#a8a091');
     ctx.beginPath();
     ctx.arc(x, y, 2.2, 0, Math.PI * 2);
     ctx.fill();
