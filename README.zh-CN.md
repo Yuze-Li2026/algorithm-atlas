@@ -1,10 +1,13 @@
 # 算法知识图谱（algorithm-atlas）
 
-> [English](README.md) · **中文** · [在线网页版 (GitHub Pages)](https://yuze-li2026.github.io/algorithm-atlas/)
+> [English](README.md) · **中文** · [在线网页版 (GitHub Pages)](https://yuze-li2026.github.io/algorithm-atlas/) · [下载客户端 (Release)](https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest)
 
-算法与数据结构学习索引及笔记工具，包含 135 个主题。每个知识点链接参考资料与练习，并提供空白笔记模板；它不是完整教材。
+[![Live PWA](https://img.shields.io/badge/Live%20PWA-GitHub%20Pages-0f766e.svg)](https://yuze-li2026.github.io/algorithm-atlas/)
+[![CI](https://github.com/Yuze-Li2026/algorithm-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/algorithm-atlas/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Yuze-Li2026/algorithm-atlas?color=9a3412)](https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1b3b6f.svg)](LICENSE)
 
-**从这里开始：** [学习路线与验收](STUDY_GUIDE.md)。先学 MIT 6.006 的基础主线，再用 Jeff Erickson 的教材进阶，并通过在线判题、书面证明和独立实现验收。该项目非官方课程，使用 AI 辅助整理与维护；尚未完成所有节点的逐项人工评审。
+可交互的算法学习图谱，覆盖 12 个分支和 135 个知识点。每个知识点有一篇 Markdown 笔记模板、专题参考资料及 1–3 道经典练习。
 
 - 按知识点、算法简称或题号搜索，可筛选红标与学习状态。
 - 「学习树」把知识点映射到 135 片叶子。将知识点标记为「已掌握」即可点亮对应叶子；选择分类可以放大枝条。树形视图中搜索可直接定位到叶子。
@@ -14,6 +17,11 @@
 - 导入支持旧版图谱的 JSON，写入前会显示记录数量和冲突。默认保留有冲突的本机记录，确认勾选后可覆盖。
 - 浏览器暂时无法写入时，未保存的草稿仍可在当前标签页编辑。关闭或刷新前，可下载该篇 `.md` 或导出整份备份。
 - [浏览 135 篇 Markdown 模板](notes)，可以用任意文本编辑器或 Markdown 编辑器填写。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divcon-12-branches-dark.svg" />
+  <img src="assets/divcon-12-branches.svg" alt="Algorithm Atlas 12-Branch 135-Topic Knowledge Map" width="100%" />
+</picture>
 
 ## 覆盖的 12 大算法与数据结构分支（135 知识点）
 
@@ -32,9 +40,13 @@
 | 11 | 数学 | 数论、欧几里得与扩展欧几里得、快速幂、素数筛、线性代数基础 |
 | 12 | 博弈论 | 巴什博弈、尼姆博弈、SG 函数 |
 
-## 离线客户端
+## 安装客户端
 
-历史 Android / Windows 安装包暂不推荐，等待基于当前 Markdown 渲染器重新构建并验证。已有客户端请先导出笔记与学习进度，不要清理原有数据。网页版仍支持离线缓存。历史发行记录保留。
+- 网页首页的「下载客户端」直接提供 Android APK 和 Windows x64 MSI。
+- **Android** 使用签名 APK，支持 Android 8.0 及以上和兼容的 Android System WebView。
+- **Windows** 使用 x64 MSI，按当前用户安装。应用在独立窗口打开，使用系统的 Microsoft Edge WebView2 Runtime。
+- 客户端自带图谱、学习树、搜索和笔记所用的资源，首次启动即可离线使用。网页版和客户端各自保存数据，可通过「笔记备份」导出和导入同一格式的 JSON。
+- [客户端构建说明](native/README.md)
 
 ## 网页离线使用
 
@@ -48,11 +60,11 @@
 
 GitHub Pages 从 `main` 分支的 `docs/` 发布。修改网站文件后，运行 `node build.mjs` 生成带新缓存版本的 `docs/sw.js`，并将它和网站文件一起提交。
 
-原生客户端需重新构建并测试后再恢复下载入口。
+发布新版客户端时，同步更新 `docs/index.html` 下载窗口里的版本、两个安装包直链和发行页链接。
 
 ## 关联开源 CS & AI 自学体系
 
-以下项目为自学路径的部分资料，不代表完整课程或个人成果：
+以下开源项目共同构成从**数学基础 → 算法与数据结构 → 统计学习 → 现代机器学习与大模型核心**的完整自学路径：
 
 | 学习阶段 | 开源仓库 | 核心内容与形态 |
 | --- | --- | --- |

@@ -38,7 +38,7 @@ const UI = {
     navTree: 'Skill Tree',
     navCatalog: 'All Topics',
     navBranches: 'Branches',
-    mastered: 'Marked reviewed',
+    mastered: 'Mastered',
     tabMap: 'Map',
     tabTree: 'Tree',
     tabCatalog: 'Catalog',
@@ -58,10 +58,10 @@ const UI = {
     allStates: 'All statuses',
     todo: 'Not Started',
     learning: 'Learning',
-    done: 'Marked reviewed',
+    done: 'Mastered',
     noMatchFilter: 'No topics match the current filter.',
     allTopicsTitle: 'All Topics',
-    allTopicsSub: 'Browse learning references, note templates, and practice problems by branch.',
+    allTopicsSub: 'Browse notes and classic problems by branch.',
     searchResults: 'Search Results',
     clearSearch: 'Clear',
     noSearchMatch: 'No matching topics found. Try an algorithm abbreviation or problem ID.',
@@ -72,7 +72,7 @@ const UI = {
     reviewDone: 'All caught up',
     reviewEmpty: 'Nothing to review yet',
     reviewNext: 'Next review on ',
-    reviewEmptyDesc: 'Topics with notes or marked Learning / Marked reviewed appear here automatically.',
+    reviewEmptyDesc: 'Topics with notes or marked Learning / Mastered appear here automatically.',
     browseCatalog: 'Browse Catalog',
     reviewOtherDue: 'Other due topics',
     reviewScheduled: 'Scheduled',
@@ -99,7 +99,7 @@ const UI = {
     wholeTree: 'Full Tree',
     pickTopic: 'Pick a topic',
     treeTitle: 'Skill Tree',
-    treeHintAll: 'Mark topics reviewed to light up leaves. Select a branch to zoom in.',
+    treeHintAll: 'Mark topics Mastered to light up leaves. Select a branch to zoom in.',
     treeHintBranch: 'Select a leaf or topic to inspect its status.',
     branchLabel: 'Branch',
     topicLabel: 'Topic',
@@ -153,7 +153,7 @@ const UI = {
     navTree: '学习树',
     navCatalog: '全部知识点',
     navBranches: '知识分类',
-    mastered: '已复习',
+    mastered: '已掌握',
     tabMap: '图谱',
     tabTree: '学习树',
     tabCatalog: '目录',
@@ -173,10 +173,10 @@ const UI = {
     allStates: '全部状态',
     todo: '未开始',
     learning: '学习中',
-    done: '已复习',
+    done: '已掌握',
     noMatchFilter: '没有符合筛选条件的知识点。',
     allTopicsTitle: '全部知识点',
-    allTopicsSub: '按知识分类查看参考资料、笔记模板和练习。',
+    allTopicsSub: '按知识分类查看笔记与练习。',
     searchResults: '搜索结果',
     clearSearch: '清除搜索',
     noSearchMatch: '没有找到匹配的知识点。可以试试算法简称或题号。',
@@ -187,7 +187,7 @@ const UI = {
     reviewDone: '已完成当前复习',
     reviewEmpty: '还没有复习内容',
     reviewNext: '下次复习 ',
-    reviewEmptyDesc: '写过笔记或标记为学习中、已复习的知识点会自动加入。',
+    reviewEmptyDesc: '写过笔记或标记为学习中、已掌握的知识点会自动加入。',
     browseCatalog: '浏览知识目录',
     reviewOtherDue: '其他待复习',
     reviewScheduled: '已排期',
@@ -214,7 +214,7 @@ const UI = {
     wholeTree: '整棵树',
     pickTopic: '选择知识点',
     treeTitle: '学习树',
-    treeHintAll: '标为已复习可点亮叶子。选分类可放大枝条。',
+    treeHintAll: '标为已掌握可点亮叶子。选分类可放大枝条。',
     treeHintBranch: '选择叶子或知识点，查看学习状态。',
     branchLabel: '知识分类',
     topicLabel: '知识点',
@@ -277,10 +277,6 @@ function applyThemeAndChrome() {
   const brandTitle = byId('brand-title');
   if (brandTitle) brandTitle.textContent = uiLang === 'en' ? 'Algorithm Atlas' : '算法知识图谱';
   byId('brand-sub').textContent = uiLang === 'en' ? '12 Branches · 135 Topics' : '12 分支 · 135 知识点';
-  byId('review-button').setAttribute('aria-label', ui('review'));
-  byId('review-button').title = ui('review');
-  byId('backup-button').setAttribute('aria-label', ui('backup'));
-  byId('backup-button').title = ui('backup');
   search.placeholder = ui('searchPh');
   byId('review-btn-text').textContent = ui('review');
   byId('backup-btn-text').textContent = ui('backup');
@@ -299,6 +295,8 @@ function applyThemeAndChrome() {
   byId('backup-overwrite-text').textContent = ui('overwriteLocal');
   byId('apply-backup').textContent = ui('applyImport');
   byId('cancel-backup').textContent = ui('cancel');
+  byId('download-title').textContent = ui('downloadTitle');
+  byId('release-notes-link').textContent = ui('releaseNotes');
   byId('backup-button').setAttribute('aria-label', ui('backupTitle'));
   const offEl = byId('offline-status');
   if (offEl) offEl.textContent = ui('offlineBanner');
@@ -312,7 +310,7 @@ function formatReviewDate(ts) {
 }
 // Earlier app tabs rewrite the original key with only notes and states.
 const reviewStorageKey = storageKey + ':reviews';
-const stateNames = { todo: '未开始', learning: '学习中', done: '已复习' };
+const stateNames = { todo: '未开始', learning: '学习中', done: '已掌握' };
 const reviewIntervals = [1, 3, 7, 14, 30];
 const dayInMilliseconds = 24 * 60 * 60 * 1000;
 const reviewDateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric' });
@@ -526,9 +524,7 @@ function warnUnsaved(event) {
 }
 
 function updateUnsavedWarning() {
-  window.atlasHasUnsavedChanges = backupFields.some(field => Object.keys(pendingChanges[field]).length);
-  window.dispatchEvent(new Event('atlas-draft-state'));
-  if (window.atlasHasUnsavedChanges) {
+  if (backupFields.some(field => Object.keys(pendingChanges[field]).length)) {
     window.addEventListener('beforeunload', warnUnsaved);
   } else {
     window.removeEventListener('beforeunload', warnUnsaved);
@@ -656,11 +652,11 @@ function buildMap() {
   const west = ['games', 'math', 'combi', 'geometry', 'strings', 'graph'];
   const east = ['code', 'basic', 'sorting', 'search', 'dp', 'ds'];
   const statsLine = uiLang === 'en'
-    ? `${categories.length} Branches · ${topics.length} Reference Topics · ${markedCount} Core Topics — ${ui('mapSub')}`
-    : `${categories.length} 个分支 · ${topics.length} 个知识点索引 · ${markedCount} 个核心主题 — ${ui('mapSub')}`;
+    ? `${categories.length} Branches · ${topics.length} Topics · ${markedCount} Core Topics — ${ui('mapSub')}`
+    : `${categories.length} 个分支 · ${topics.length} 个知识点 · ${markedCount} 个核心主题 — ${ui('mapSub')}`;
   return '<div class="page-heading page-heading--top"><div><h1>' + ui('mapTitle') + '</h1><p>' + statsLine + '</p></div>' +
     '<div class="home-actions">' + viewTabs('map') +
-    '<a class="button plain" id="study-start" href="https://github.com/Yuze-Li2026/algorithm-atlas/blob/main/STUDY_GUIDE.md" target="_blank" rel="noopener noreferrer">' + (uiLang === 'en' ? 'Study guide' : '学习路线') + '</a></div></div>' +
+    '<button class="button plain client-download" id="download-clients" type="button" aria-haspopup="dialog">' + icon('download') + ' ' + ui('downloadClients') + '</button></div></div>' +
     '<section class="map" aria-label="12 Algorithm Branches"><canvas aria-hidden="true"></canvas><div class="map-side">' + west.map(mapCard).join('') +
     '</div><a class="map-core" href="#catalog">' + icon('network') + '<strong>' + ui('mapCoreTitle') + '</strong><small>' + ui('mapCoreSub') + '</small></a>' +
     '<div class="map-side">' + east.map(mapCard).join('') + '</div></section>' +
@@ -976,64 +972,21 @@ function buildTopic(topic) {
 }
 
 function safeMarkdown(value) {
-  const fragment = document.createDocumentFragment();
-  if (!window.marked) {
-    const pre = document.createElement('pre');
-    pre.textContent = value;
-    fragment.append(pre);
-    return fragment;
-  }
-  function safeHref(value) {
-    const raw = String(value || '').trim();
-    if (raw.startsWith('#')) return raw;
-    try {
-      const url = new URL(raw);
-      return ['http:', 'https:', 'mailto:'].includes(url.protocol) ? url.href : null;
-    } catch { return null; }
-  }
+  if (!window.marked) return '<pre>' + encode(value) + '</pre>';
   const renderer = new window.marked.Renderer();
+  const safeUrl = href => /^(?:https?:\/\/|mailto:|#)/i.test(href);
   renderer.html = token => encode(token.text);
-  renderer.image = token => encode(token.text || 'Image');
   renderer.link = function (token) {
     const label = this.parser.parseInline(token.tokens);
-    const href = safeHref(token.href);
-    return href ? '<a href="' + encode(href) + '">' + label + '</a>' : label;
+    if (!safeUrl(token.href)) return label;
+    return '<a href="' + encode(token.href) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
   };
-  // A detached template is inert. Re-create only supported elements and safe
-  // attributes as DOM nodes rather than attaching the parser's HTML.
-  const template = document.createElement('template');
-  template.innerHTML = window.marked.parse(value, { renderer });
-  const allowed = new Set(['p','h1','h2','h3','h4','h5','h6','ul','ol','li','blockquote',
-    'pre','code','em','strong','del','br','hr','a','table','thead','tbody','tr','th','td','input']);
-  function append(node, target) {
-    if (node.nodeType === Node.TEXT_NODE) { target.append(document.createTextNode(node.nodeValue)); return; }
-    if (node.nodeType !== Node.ELEMENT_NODE) return;
-    const tag = node.localName;
-    if (!allowed.has(tag) || node.namespaceURI !== 'http://www.w3.org/1999/xhtml') {
-      target.append(document.createTextNode(node.textContent));
-      return;
-    }
-    if (tag === 'input' && node.getAttribute('type') !== 'checkbox') return;
-    const clean = document.createElement(tag);
-    if (tag === 'input') {
-      clean.type = 'checkbox'; clean.disabled = true; clean.checked = node.hasAttribute('checked');
-    } else if (tag === 'a') {
-      const href = safeHref(node.getAttribute('href'));
-      if (href) { clean.href = href; clean.target = '_blank'; clean.rel = 'noopener noreferrer'; }
-    } else if (tag === 'ol' && /^-?\d{1,8}$/.test(node.getAttribute('start') || '')) {
-      clean.start = Number(node.getAttribute('start'));
-    } else if ((tag === 'th' || tag === 'td') && ['left','right','center'].includes(node.getAttribute('align'))) {
-      clean.align = node.getAttribute('align');
-    }
-    for (const child of node.childNodes) append(child, clean);
-    target.append(clean);
-  }
-  for (const child of template.content.childNodes) append(child, fragment);
-  return fragment;
+  renderer.image = token => encode(token.text || 'Image');
+  return window.marked.parse(value, { renderer });
 }
 
 function renderNotePreview(preview, topic, value) {
-  preview.replaceChildren(safeMarkdown(value));
+  preview.innerHTML = safeMarkdown(value);
   const title = preview.firstElementChild;
   if (title?.matches('h1') && title.textContent === topic.name) title.hidden = true;
 }
@@ -1178,7 +1131,7 @@ search.form.addEventListener('submit', event => {
   if (first) first.click();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !backupDialog.open &&
+  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !backupDialog.open && !byId('download-dialog').open &&
       !event.target.closest('input, textarea, select, [contenteditable]')) {
     event.preventDefault();
     search.focus();
@@ -1190,6 +1143,10 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('click', event => {
   if (event.defaultPrevented) return;
+  if (event.target.closest('#download-clients')) {
+    byId('download-dialog').showModal();
+    return;
+  }
   if (event.target.closest('#clear-search')) {
     clearSearch();
     render({ top: true });

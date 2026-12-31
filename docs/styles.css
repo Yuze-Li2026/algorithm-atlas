@@ -514,11 +514,3 @@ details.section-card summary .count { margin-left: auto; color: var(--faint); fo
   .brand-text small { display: none; }
   #review-button, #backup-button, #lang-button, #theme-button { min-height: 38px; padding-inline: 7px; font-size: 13px; }
 }
-
-/* Preserve the original atlas; avoid clipping the brand on narrow mobile headers. */
-@media (max-width:620px) {
-  .brand { min-width:0; }
-  .brand-text strong { font-size:15px; line-height:1.18; white-space:normal; }
-  #review-button,#backup-button,#lang-button,#theme-button { min-width:34px; min-height:36px; padding-inline:6px; }
-  #review-btn-text,#backup-btn-text { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-}
