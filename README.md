@@ -1,6 +1,6 @@
 # Algorithm Atlas — Interactive Data Structures & Algorithms Map
 
-> **English** · [中文](README.zh-CN.md) · [Open Live Web App (GitHub Pages)](https://yuze-li2026.github.io/algorithm-atlas/) · [Download Android APK & Windows MSI](https://github.com/Yuze-Li2026/algorithm-atlas/releases/latest)
+> **English** · [中文](README.zh-CN.md) · [Open Live Web App (GitHub Pages)](https://yuze-li2026.github.io/algorithm-atlas/)
 
 A reference index and note-taking tool for data structures and algorithms. The catalog includes 135 topics and links to source materials and practice problems; it is not a complete course.
 
@@ -28,7 +28,7 @@ A reference index and note-taking tool for data structures and algorithms. The c
 - **Interactive Skill Tree & Fast Search**: Search by topic name, abbreviation, or problem ID; track mastery status visually across 135 leaves.
 - **Structured Markdown Notes**: 135 ready-to-edit templates under `notes/` with `.md` and JSON backup import/export.
 - **Spaced Repetition Review**: Built-in active recall loop scheduling reviews at 1, 3, 7, 14, and 30 days.
-- **Offline Web PWA + Native Desktop/Mobile**: Works directly at https://yuze-li2026.github.io/algorithm-atlas/, or consult the available Android and Windows releases.
+- **Offline web PWA**: Use the web app; the historical Android and Windows binaries are not recommended until rebuilt and verified with the current Markdown renderer. If you used a native client, export your notes and progress before migrating. Release history is retained.
 
 ## Related learning resources
 
