@@ -648,6 +648,19 @@ function mapCard(id) {
     '</span><small>' + topicsByCategory.get(id).length + ui('itemUnit') + '</small></a>';
 }
 
+function buildStudyStart() {
+  return '<section class="section-card" aria-labelledby="study-start"><div class="group-content">' +
+    '<h2 id="study-start">' + (uiLang === 'en' ? 'Start learning' : '开始学习') + '</h2>' +
+    '<p>' + (uiLang === 'en'
+      ? 'Use MIT 6.006 for a structured course, and this unofficial AI-assisted atlas as a practice index. A marked topic is not proof of mastery.'
+      : '以 MIT 6.006 为课程主线，本非官方 AI 辅助图谱作为练习索引。标记学习进度不代表掌握。') + '</p>' +
+    '<p><a class="resource-link" href="https://github.com/Yuze-Li2026/algorithm-atlas/blob/main/STUDY_GUIDE.md" target="_blank" rel="noopener noreferrer">' +
+    (uiLang === 'en' ? 'Study and assessment route' : '学习路线与验收') + '</a></p>' +
+    '<p><a class="resource-link" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/" target="_blank" rel="noopener noreferrer">' +
+    (uiLang === 'en' ? 'First task: MIT 6.006 Problem Set 0 (prerequisites)' : '首项任务：MIT 6.006 Problem Set 0（先修诊断）') + '</a></p>' +
+    '</div></section>';
+}
+
 function buildMap() {
   const west = ['games', 'math', 'combi', 'geometry', 'strings', 'graph'];
   const east = ['code', 'basic', 'sorting', 'search', 'dp', 'ds'];
@@ -657,7 +670,7 @@ function buildMap() {
   return '<div class="page-heading page-heading--top"><div><h1>' + ui('mapTitle') + '</h1><p>' + statsLine + '</p></div>' +
     '<div class="home-actions">' + viewTabs('map') +
     '<button class="button plain client-download" id="download-clients" type="button" aria-haspopup="dialog">' + icon('download') + ' ' + ui('downloadClients') + '</button></div></div>' +
-    '<section class="map" aria-label="12 Algorithm Branches"><canvas aria-hidden="true"></canvas><div class="map-side">' + west.map(mapCard).join('') +
+    buildStudyStart() + '<section class="map" aria-label="12 Algorithm Branches"><canvas aria-hidden="true"></canvas><div class="map-side">' + west.map(mapCard).join('') +
     '</div><a class="map-core" href="#catalog">' + icon('network') + '<strong>' + ui('mapCoreTitle') + '</strong><small>' + ui('mapCoreSub') + '</small></a>' +
     '<div class="map-side">' + east.map(mapCard).join('') + '</div></section>' +
     '<div class="map-footer"><span class="chip marked">' + ui('coreChip') + '</span><span>' + ui('coreHint') + '</span></div>';
